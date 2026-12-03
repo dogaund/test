@@ -52,7 +52,7 @@
       "label": "nvidia",
       "protocol": "openai",
       "baseUrl": "https://integrate.api.nvidia.com/v1",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_NVIDIA_1",
       "apiKey": "",
       "model": "minimaxai/minimax-m3",
       "enabled": true,
@@ -458,13 +458,13 @@
       "keys": [
         {
           "id": "kdmsaf76rj0",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_NVIDIA_1",
           "apiKey": "",
           "enabled": true
         },
         {
           "id": "knv002",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_NVIDIA_2",
           "apiKey": "",
           "enabled": true
         }
@@ -495,7 +495,7 @@
       "label": "google",
       "protocol": "openai",
       "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_GOOGLE_1",
       "apiKey": "",
       "model": "gemini-3.6-flash",
       "enabled": true,
@@ -536,7 +536,7 @@
       "keys": [
         {
           "id": "kdmsouw5vt0",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_GOOGLE_1",
           "apiKey": "",
           "enabled": true
         }
@@ -567,7 +567,7 @@
       "label": "groq",
       "protocol": "openai",
       "baseUrl": "https://api.groq.com/openai/v1",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_GROQ_1",
       "apiKey": "",
       "model": "openai/gpt-oss-120b",
       "enabled": true,
@@ -755,7 +755,7 @@
       "keys": [
         {
           "id": "kdmrxqvytn1",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_GROQ_1",
           "apiKey": "",
           "enabled": true
         }
@@ -786,7 +786,7 @@
       "label": "mistral",
       "protocol": "openai",
       "baseUrl": "https://api.mistral.ai/v1",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_MISTRAL_1",
       "apiKey": "",
       "model": "mistral-large-latest",
       "enabled": true,
@@ -811,7 +811,7 @@
       "keys": [
         {
           "id": "kdmsqi6nsr0",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_MISTRAL_1",
           "apiKey": "",
           "enabled": true
         }
@@ -845,7 +845,7 @@
       "label": "cerebras",
       "protocol": "openai",
       "baseUrl": "https://api.cerebras.ai/v1",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_CEREBRAS_1",
       "apiKey": "",
       "model": "gpt-oss-120b",
       "enabled": true,
@@ -883,7 +883,7 @@
       "keys": [
         {
           "id": "kdmsqi6nsr0",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_CEREBRAS_1",
           "apiKey": "",
           "enabled": true
         }
@@ -919,7 +919,7 @@
       "label": "z",
       "protocol": "openai",
       "baseUrl": "https://api.z.ai/api/paas/v4",
-      "apiKeyEnv": "",
+      "apiKeyEnv": "HUB_KEY_Z_1",
       "apiKey": "",
       "model": "glm-4.7-flash",
       "enabled": true,
@@ -943,7 +943,7 @@
       "keys": [
         {
           "id": "kdmsqi6nsr0",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_Z_1",
           "apiKey": "",
           "enabled": true
         }
@@ -1005,9 +1005,11 @@
         {
           "id": "ktriklz001",
           "apiKey": "",
-          "enabled": true
+          "enabled": true,
+          "apiKeyEnv": "HUB_KEY_TRIKLZ_1"
         }
-      ]
+      ],
+      "apiKeyEnv": "HUB_KEY_TRIKLZ_1"
     },
     {
       "id": "dahl",
@@ -1076,13 +1078,13 @@
       "keys": [
         {
           "id": "kdahl001",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_DAHL_1",
           "apiKey": "",
           "enabled": true
         },
         {
           "id": "kdahl002",
-          "apiKeyEnv": "",
+          "apiKeyEnv": "HUB_KEY_DAHL_2",
           "apiKey": "",
           "enabled": true
         }

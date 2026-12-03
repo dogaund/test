@@ -65,7 +65,7 @@ function replayClient(trajectory: Trajectory, scrub: (t: string) => string, relo
 
 function replayHost(trajectory: Trajectory, onWrite: (args: Record<string, unknown>) => void, relocateText: (t: string) => string = t => t) {
   const queues = new Map<string, RecordedTool[]>([...trajectory.tools].map(([k, v]) => [k, [...v]]))
-  let unknownTools = 0
+  const unknownTools = 0
   let recordingGaps = 0
   const responders: Record<string, (args: Record<string, unknown>) => HostToolResult> = {}
   for (const name of queues.keys()) {
