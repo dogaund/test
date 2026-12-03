@@ -45,7 +45,7 @@ const HUB_URL = String(option("--hub-url", process.env.MCP_HUB_URL || "http://12
 const LOG_DIR = resolve(ROOT, String(option("--log-dir", "logs")))
 const MANAGE_HUB = option("--manage-hub", false) === true
 const EXTRA_ARGS = []
-for (const extra of [["--reps"], ["--inter-run-delay-ms"], ["--max-runs"], ["--seed"], ["--provider"]]) {
+for (const extra of [["--reps"], ["--inter-run-delay-ms"], ["--max-runs"], ["--seed"], ["--provider"], ["--calibration"]]) {
   const v = option(extra[0], undefined)
   if (v !== undefined && v !== true) EXTRA_ARGS.push(extra[0], String(v))
 }
@@ -64,7 +64,7 @@ function qlog(experiment, event, detail) {
 // ---------- результат эксперимента ----------
 function resultPath(x) {
   // у X9-экспериментов файл называется X9.result.json (имя эксперимента, не каталога)
-  const inner = x.startsWith("X9") ? "X9" : x
+  const inner = x
   return resolve(OUT, x, `${inner}.result.json`)
 }
 function isDone(x) { return existsSync(resultPath(x)) }
@@ -142,7 +142,7 @@ function runExperiment(x) {
     const logFile = resolve(LOG_DIR, `s21-queue-${x}.log`)
     const args = ["scripts/arch7-live-ab.mjs", "--config", cfg, "--experiment", x, "--output", outDir, ...EXTRA_ARGS]
     // докат, если есть runs.json прошлой попытки, а result.json нет
-    if (!isDone(x) && existsSync(resolve(outDir, `${x.startsWith("X9") ? "X9" : x}.runs.json`))) args.push("--resume", outDir)
+    if (!isDone(x) && existsSync(resolve(outDir, `${x}.runs.json`))) args.push("--resume", outDir)
     qlog(x, "start", `node ${args.join(" ")} → ${logFile}`)
     const t0 = Date.now()
     const out = openSync(logFile, "a")

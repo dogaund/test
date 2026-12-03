@@ -1,0 +1,77 @@
+name: ab-dahl
+# Живой A/B только на ключах dahl. Эксперименты строго по одному (--lanes 1).
+# Задача GitHub живёт ≤6 ч, поэтому прогон идёт цепочкой: каждые ~5.5 ч
+# результаты сохраняются в ветку ab-results, и workflow перезапускает сам себя;
+# очередь пропускает готовые эксперименты и докатывает прерванный (--resume).
+on:
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "номер звена цепочки"
+        default: "1"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ab-dahl
+  cancel-in-progress: false
+env:
+  OUT: reports/arch7-ab/ci-dahl
+  ARCH7_AB_INTER_RUN_DELAY_MS: "15000"
+  HUB_KEY_DAHL_1: ${{ secrets.HUB_KEY_DAHL_1 }}
+  HUB_KEY_DAHL_2: ${{ secrets.HUB_KEY_DAHL_2 }}
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: only dahl, dahl configs
+        run: |
+          node -e 'const fs=require("fs");const p="llm-providers.json";const j=JSON.parse(fs.readFileSync(p));for(const x of j.providers)x.enabled=x.id==="dahl";fs.writeFileSync(p,JSON.stringify(j,null,2))'
+          for f in bench/arch7-ab.config.*.dahl.json; do cp "$f" "${f%.dahl.json}.json"; done
+      - name: restore previous results
+        run: |
+          mkdir -p "$OUT"
+          if git fetch --depth=1 origin ab-results 2>/dev/null; then
+            git --work-tree="$OUT" checkout origin/ab-results -- . || true
+            git reset -q
+          fi
+          ls -R "$OUT" | head -50
+      - run: pnpm build
+      - name: queue (sequential)
+        id: q
+        run: |
+          set +e
+          CAL="$PWD/$OUT/X0/X0.result.json"
+          timeout 325m bash -c '
+            node scripts/arch7-ab-queue.mjs --experiments X0,X2 --lanes 1 --reps 5 --manage-hub --out "$OUT" --calibration "'"$CAL"'" ;
+            node scripts/arch7-ab-queue.mjs --experiments X1,X3,X4,X5,X6,X7,X8,X9-explore-scout,X9-phase-checkpoint,X10,X11,X12 --lanes 1 --manage-hub --out "$OUT" --calibration "'"$CAL"'"
+          '
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: save results to ab-results
+        if: always()
+        run: |
+          cp -r logs "$OUT/logs-chain-${{ inputs.chain }}" 2>/dev/null || true
+          cd "$OUT"
+          git init -q && git checkout -q -b ab-results
+          git add -A
+          git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "ab-dahl chain ${{ inputs.chain }}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ab-results
+      - name: next chain link
+        if: always()
+        run: |
+          n=0
+          for x in X0 X2 X1 X3 X4 X5 X6 X7 X8 X9-explore-scout X9-phase-checkpoint X10 X11 X12; do
+            [ -f "$OUT/$x/$x.result.json" ] || n=$((n+1))
+          done
+          echo "not done: $n"
+          if [ "$n" -gt 0 ] && [ "${{ inputs.chain }}" -lt 12 ]; then
+            gh workflow run ab-dahl.yml -f chain=$(( ${{ inputs.chain }} + 1 )) --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
