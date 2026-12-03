@@ -1,0 +1,33 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.design-cache/
+.v0-trash/
+.vercel/
+
+# Environment variables
+.env*.local
+
+# Common ignores
+node_modules
+.next/
+.DS_Store
+.env
+.env.*
+!.env.example
+.mcp-hub/*
+!.mcp-hub/settings.json
+!.mcp-hub/badges.json
+!.mcp-hub/bench-runs.json
+.mcp-hub-cache/
+# Ревизия c8: резервные копии автообновлятора — рантайм-артефакт, не исходники
+# (заккоммиченные rollback-копии ломали `pnpm lint` старыми компонентами).
+.mcp-hub-updater/
+.cache/
+*.tsbuildinfo
+*.log
+coverage/
+# ARCH5 §4.3: локальные отчёты pnpm bench:economy (не входят в release-files.json)
+reports/local/

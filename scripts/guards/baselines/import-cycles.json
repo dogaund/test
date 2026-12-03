@@ -1,0 +1,33 @@
+{
+  "_comment": "ARCH7 R25 (§5.1): рёбра-значения внутри компонент сильной связности lib/** на момент этапа 7.0 (tz18-arch7-s0). Новые рёбра в цикле запрещены; список может только сокращаться (гард предупреждает об устаревших рёбрах).",
+  "edges": [
+    "lib/mcp-hub/agent/classify.ts -> lib/mcp-hub/agent/core/web-gates.ts",
+    "lib/mcp-hub/agent/classify.ts -> lib/mcp-hub/agent/session-utils.ts",
+    "lib/mcp-hub/agent/core/chat-repository.ts -> lib/mcp-hub/agent/core/goal/machine.ts",
+    "lib/mcp-hub/agent/core/chat-repository.ts -> lib/mcp-hub/agent/store.ts",
+    "lib/mcp-hub/agent/core/goal-decision.ts -> lib/mcp-hub/agent/core/goal/texts.ts",
+    "lib/mcp-hub/agent/core/goal/machine.ts -> lib/mcp-hub/agent/core/goal/predicates.ts",
+    "lib/mcp-hub/agent/core/goal/machine.ts -> lib/mcp-hub/agent/core/goal/texts.ts",
+    "lib/mcp-hub/agent/core/goal/machine.ts -> lib/mcp-hub/agent/core/records.ts",
+    "lib/mcp-hub/agent/core/goal/predicates.ts -> lib/mcp-hub/agent/core/records.ts",
+    "lib/mcp-hub/agent/core/goal/texts.ts -> lib/mcp-hub/agent/core/web-gates.ts",
+    "lib/mcp-hub/agent/core/records.ts -> lib/mcp-hub/agent/classify.ts",
+    "lib/mcp-hub/agent/core/web-gates.ts -> lib/mcp-hub/agent/core/goal-decision.ts",
+    "lib/mcp-hub/agent/core/web-gates.ts -> lib/mcp-hub/agent/core/records.ts",
+    "lib/mcp-hub/agent/core/web-gates.ts -> lib/mcp-hub/agent/loop-guard.ts",
+    "lib/mcp-hub/agent/loop-guard.ts -> lib/mcp-hub/agent/classify.ts",
+    "lib/mcp-hub/agent/physical-compaction.ts -> lib/mcp-hub/observation-call.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/agent/core/goal/machine.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/agent/core/goal/texts.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/agent/core/records.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/agent/core/web-gates.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/agent/store.ts",
+    "lib/mcp-hub/agent/session-utils.ts -> lib/mcp-hub/delegate/llm-client.ts",
+    "lib/mcp-hub/agent/store.ts -> lib/mcp-hub/agent/core/chat-repository.ts",
+    "lib/mcp-hub/agent/store.ts -> lib/mcp-hub/agent/core/goal/machine.ts",
+    "lib/mcp-hub/delegate/capabilities/runtime.ts -> lib/mcp-hub/history-summary.ts",
+    "lib/mcp-hub/delegate/llm-client.ts -> lib/mcp-hub/delegate/capabilities/runtime.ts",
+    "lib/mcp-hub/history-summary.ts -> lib/mcp-hub/agent/physical-compaction.ts",
+    "lib/mcp-hub/observation-call.ts -> lib/mcp-hub/agent/classify.ts"
+  ]
+}

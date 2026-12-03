@@ -1,0 +1,11 @@
+{
+  "id": "context-revisions",
+  "group": "context",
+  "variant": "revisions",
+  "seed": 103,
+  "timeoutSeconds": 3600,
+  "maxIterations": 120,
+  "minIterations": 60,
+  "minFiles": 30,
+  "fixtureCommit": "278d523c5b634df6eb23ad12ce0e24c1eb34f836"
+}

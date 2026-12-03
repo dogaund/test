@@ -1,0 +1,50 @@
+{
+  "_note": "X11 (methodology: null в scripts/arch7-ab-lib.mjs — НЕ флаг lib/mcp-hub/defaults/experiments.ts). Хук PostToolBatch с линтером против проверки после каждой правки. Обе руки через project.settings.hooks (MCP_BENCH_HOOKS → PATCH /api/agent/projects/:id) и settings.experiments (S21 Д16 — рука доставляется в хаб настройкой проекта, env-переменная клиента до процесса хаба не доходила). S21, Д4: рука A — PostToolUse-хук на apply_patch|edit_file|write_file с ТА ЖЕ командой проверки node --check байт-в-байт, что у B (в s20 у A хука не было → verifyOutputTokens(A)=0, валидных пар 0, метрика не измерялась). Рука B — без изменений (PostToolBatch). Остальные методики ядра 7.6 — DEFAULT_EXPERIMENTS в обеих руках, это НЕ часть исследуемой переменной X11.",
+  "providers": [
+    {
+      "id": "google",
+      "supportsCache": true,
+      "model": "gemini-3.6-flash",
+      "cache": {
+        "write": {
+          "k": 1.0,
+          "ttlMinutes": 60
+        },
+        "read": {
+          "k": 0.1
+        }
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_HOOKS": "{\"PostToolUse\": [{\"matcher\": \"apply_patch|edit_file|write_file\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | xargs -r -n1 node --check\", \"timeout\": 60}]}]}"
+      }
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_HOOKS": "{\"PostToolBatch\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | xargs -r -n1 node --check\", \"timeout\": 60}]}]}"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_note": "dahl-перемер s21+: X12 (methodology: null — это НЕ флаг lib/mcp-hub/defaults/experiments.ts, а базовый режим чата). Режим E (economy/tokenEconomy=true) против Q (quality/tokenEconomy=false) после 7.6. Переключатель — РЕАЛЬНЫЙ и уже существующий: bench/hub-agent.mjs:24, `tokenEconomy: process.env.MCP_BENCH_MODE!=='quality'`. A=Q (MCP_BENCH_MODE=quality), B=E (MCP_BENCH_MODE=economy, то есть любое значение != 'quality'). Методики ядра 7.6 держим на DEFAULT_EXPERIMENTS в обеих руках — варьируется только режим E/Q.",
+  "providers": [
+    {
+      "id": "dahl",
+      "supportsCache": true,
+      "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "cache": {
+        "write": {
+          "k": 1.0,
+          "ttlMinutes": 5
+        },
+        "read": {
+          "k": 1.0
+        },
+        "tariffNote": "dahl: $0.02 per 1M tokens (in + out + cached) — кэш оплачивается как вход (ревизия №2); TTL хаба — effectiveCacheTtlSeconds (300 с)"
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_CACHE_PROVIDERS": "dahl"
+      },
+      "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "economy",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_CACHE_PROVIDERS": "dahl"
+      },
+      "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
+    }
+  }
+}

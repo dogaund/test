@@ -1,0 +1,90 @@
+{
+  "_comment": "Ручные дополнения и ИСПРАВЛЕНИЯ к снимку models.dev. Источник — карточки build.nvidia.com/models (проверено 02.08.2026), а для моделей без карточки — живой замер через хаб (см. пометки measured в записях). Файл НЕ перезаписывается scripts/update-models-registry.mjs и имеет приоритет над снимком. Две группы записей: (1) модели, которых в снимке нет; (2) модели, у которых снимок противоречит карточке в опасную сторону (завышение) — правка обязана жить ЗДЕСЬ, а не в llm-providers.json: normalizeModels перекрывает контекст/выход записью реестра при каждой загрузке (Д46). Занижения снимка против карточки НЕ правим: завышение кончается ошибкой на живом запросе, занижение — только потерей ёмкости (см. lookupModel, консервативный консенсус).",
+  "_capabilityProfiles": [],
+  "nvidia": {
+    "name": "NVIDIA",
+    "models": {
+      "nvidia/llama-3.1-nemoguard-8b-content-safety": {
+        "context": 131072,
+        "output": 4096
+      },
+      "nvidia/llama-3.1-nemoguard-8b-topic-control": {
+        "context": 131072,
+        "output": 4096
+      },
+      "nvidia/nemotron-3.5-content-safety": {
+        "context": 131072,
+        "output": 4096,
+        "vision": true
+      },
+      "google/diffusiongemma-26b-a4b-it": {
+        "context": 262144,
+        "output": 32768,
+        "vision": true,
+        "reasoning": true,
+        "tools": true
+      },
+      "nvidia/ising-calibration-1.5-31b": {
+        "context": 128000,
+        "output": 8192,
+        "vision": true
+      },
+      "nvidia/riva-translate-4b-instruct-v2": {
+        "context": 8192,
+        "output": 4096
+      },
+      "nvidia/nemotron-mini-4b-instruct": {
+        "context": 4096,
+        "output": 2048
+      },
+      "nvidia/riva-translate-4b-instruct-v1.1": {
+        "_measured": "06.08.2026, живой замер: провайдер отбивает задачи с инструментами HTTP 400 \"auto\" tool choice requires --enable-auto-tool-choice. Снимок models.dev флага tools не давал, но при его отсутствии normalizeModels считает «умеет» — и стенд гнал в переводную модель задачи с инструментами. Ставим явный false.",
+        "context": 8192,
+        "output": 4096,
+        "tools": false
+      },
+      "nvidia/llama-3.1-nemotron-nano-vl-8b-v1": {
+        "_measured": "06.08.2026, живой замер. Снимок models.dev завышал ОБА лимита: context 32768 (реально 16384 суммарно) и output 16384 (реально 8192). Из-за output == context хаб просил на выход всё окно целиком, и КАЖДЫЙ запрос падал ещё до генерации: HTTP 400 'maximum context length is 16384 tokens. However, you requested 16991 tokens (607 in the messages, 16384 in the completion)'. После правки модель отвечает. Своей карточки у модели нет (nvidia-specs.json: не отдаётся), поэтому сверить снимок было не с чем — единственный источник истины здесь замер. tools НАМЕРЕННО оставлен true: замер показал, что инструменты модель принимает (задачи format/json проходят), не поддерживается лишь tool_choice=auto — провайдер отбивает его HTTP 400 '\"auto\" tool choice requires --enable-auto-tool-choice'. Это узкое ограничение эндпоинта, а не отсутствие инструментов; supportsTools:false запретил бы модель целиком и потерял бы 4 рабочие задачи из 6. Вдобавок он всё равно не сработал бы здесь: в llm-providers.json стоит явный supportsTools:true, а явное значение конфига главнее реестра (providers-config.ts:179).",
+        "context": 16384,
+        "output": 8192,
+        "vision": true,
+        "reasoning": true
+      },
+      "nvidia/nemotron-nano-12b-v2-vl": {
+        "context": 128000,
+        "output": 16384,
+        "vision": true
+      },
+      "nvidia/nemotron-3-super-120b-a12b": {
+        "context": 262144,
+        "output": 32768
+      },
+      "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+        "context": 1000000,
+        "output": 8192,
+        "vision": true,
+        "reasoning": true,
+        "tools": true
+      },
+      "nvidia/nvidia-nemotron-nano-9b-v2": {
+        "context": 131072,
+        "output": 32768
+      }
+    }
+  },
+  "groq": {
+    "name": "Groq",
+    "_comment": "Снимок models.dev отдаёт output:131072 = context — заведомо невыполнимо. Резерв на выход учитывается в квоте TPM, а на бесплатном тарифе Groq TPM=6000, поэтому запрос с max_tokens=127k возвращал 413 'Request too large ... Limit 6000, Requested 127036' на КАЖДОМ вызове. 8192 — реальный max_completion_tokens этой модели у Groq (проверено живым запросом 02.08.2026).",
+    "models": {
+      "llama-3.1-8b-instant": {
+        "context": 131072,
+        "output": 8192,
+        "tools": true
+      },
+      "allam-2-7b": {
+        "context": 4096,
+        "output": 2048
+      }
+    }
+  }
+}

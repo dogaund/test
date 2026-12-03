@@ -1,0 +1,332 @@
+{
+  "combo": {
+    "context": "economy",
+    "completion": "persist",
+    "access": "normal"
+  },
+  "scenario": "write",
+  "turns": [
+    {
+      "events": [
+        {
+          "type": "turn-start",
+          "kind": "user"
+        },
+        {
+          "contextMode": "economy",
+          "continueAcrossTurns": true,
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "hooks": [],
+          "maxIterations": 24,
+          "reasoningEffort": null,
+          "type": "effective-config"
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "first",
+          "type": "request-usage"
+        },
+        {
+          "type": "tool-start",
+          "name": "fs__write_file"
+        },
+        {
+          "type": "tool-end",
+          "name": "fs__write_file",
+          "ok": true,
+          "result": {
+            "len": 144,
+            "sha": "d237993c77f57297",
+            "head": "записано\n[микро-проверка синтаксиса: OK — 1 файл(ов) проверены сразу после правк"
+          }
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "tool-round",
+          "type": "request-usage"
+        },
+        {
+          "type": "note",
+          "text": {
+            "len": 122,
+            "sha": "2a3283a469d1995f",
+            "head": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть; + eff"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "len": 109,
+            "sha": "f44c9e8cbc8c2c99",
+            "head": "режим «Добиваться окончания»: критерии цели подтверждены фактами — работа принят"
+          }
+        },
+        {
+          "type": "goal",
+          "kind": "code-change",
+          "status": "verified",
+          "reasons": [],
+          "report": {
+            "len": 122,
+            "sha": "2a3283a469d1995f",
+            "head": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть; + eff"
+          }
+        },
+        {
+          "type": "done",
+          "status": "idle",
+          "turnOutcome": "completed",
+          "commitStatus": "committed",
+          "goalStatus": "verified"
+        }
+      ],
+      "requests": 2
+    }
+  ],
+  "requests": [
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file",
+        "fs__write_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1049,
+            "sha": "38efc3b00bdd1cd2",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 29,
+            "sha": "f53d57fa41b2d59f",
+            "head": "создай b.ts с экспортом b = 2"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file",
+        "fs__write_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 44,
+        "sha": "61ef67c7c8913b65",
+        "head": "<state>\n\nИзменено в этом ходе: b.ts\n</state>"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1049,
+            "sha": "38efc3b00bdd1cd2",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 29,
+            "sha": "f53d57fa41b2d59f",
+            "head": "создай b.ts с экспортом b = 2"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__write_file",
+              "args": {
+                "content": "export const b = 2\n",
+                "path": "<DIR>/b.ts"
+              }
+            }
+          ],
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 144,
+            "sha": "d237993c77f57297",
+            "head": "записано\n[микро-проверка синтаксиса: OK — 1 файл(ов) проверены сразу после правк"
+          },
+          "toolName": "fs__write_file",
+          "marks": [
+            "economyAt",
+            "economySource"
+          ]
+        }
+      ]
+    }
+  ],
+  "host": [
+    {
+      "name": "fs__write_file",
+      "args": {
+        "content": "export const b = 2\n",
+        "path": "<DIR>/b.ts"
+      }
+    }
+  ],
+  "chat": {
+    "goalSummary": {
+      "accepted": true,
+      "decision": "verified",
+      "failures": 0,
+      "kicks": 0,
+      "reason": null,
+      "resolution": null,
+      "retry": false,
+      "specKind": "code-change",
+      "stagnant": 0,
+      "status": "done"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "создай b.ts с экспортом b = 2"
+      },
+      {
+        "role": "system-note",
+        "text": {
+          "len": 122,
+          "sha": "2a3283a469d1995f",
+          "head": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть; + eff"
+        }
+      },
+      {
+        "role": "system-note",
+        "text": "режим «Добиваться окончания»: критерии цели подтверждены фактами — работа принята без дополнительной проверки"
+      },
+      {
+        "endReason": "persist-satisfied",
+        "model": "prov/m1",
+        "protocolMessages": [
+          {
+            "content": "",
+            "economySource": "<H1>",
+            "role": "assistant",
+            "toolCalls": [
+              {
+                "arguments": {
+                  "content": "export const b = 2\n",
+                  "path": "<DIR>/b.ts"
+                },
+                "name": "fs__write_file"
+              }
+            ]
+          },
+          {
+            "content": {
+              "len": 144,
+              "sha": "d237993c77f57297",
+              "head": "записано\n[микро-проверка синтаксиса: OK — 1 файл(ов) проверены сразу после правк"
+            },
+            "economyAt": "<EPOCH>",
+            "economyError": false,
+            "economySource": "<H2>",
+            "role": "tool",
+            "toolCallId": "c1",
+            "toolName": "fs__write_file"
+          },
+          {
+            "content": "Готово: создал b.ts с экспортом b = 2.",
+            "role": "assistant"
+          }
+        ],
+        "role": "assistant",
+        "text": "Готово: создал b.ts с экспортом b = 2.",
+        "toolCalls": [
+          {
+            "args": "{\"path\":\"<DIR>/b.ts\",\"content\":\"export const b = 2\\n\"}",
+            "callId": "c1",
+            "effects": [
+              {
+                "afterSha": "<H3>",
+                "beforeSha": null,
+                "changed": true,
+                "path": "<DIR>/b.ts",
+                "source": "tool"
+              }
+            ],
+            "isError": false,
+            "name": "fs__write_file",
+            "result": {
+              "len": 144,
+              "sha": "d237993c77f57297",
+              "head": "записано\n[микро-проверка синтаксиса: OK — 1 файл(ов) проверены сразу после правк"
+            }
+          }
+        ]
+      }
+    ],
+    "persistMode": true,
+    "runStatus": "idle",
+    "tokenEconomy": true
+  },
+  "files": {
+    "a.ts": {
+      "len": 19,
+      "sha": "a3b135bcfeaabda5",
+      "head": "export const a = 1\n"
+    },
+    "b.ts": {
+      "len": 19,
+      "sha": "70e328b58e3b0eb4",
+      "head": "export const b = 2\n"
+    }
+  }
+}

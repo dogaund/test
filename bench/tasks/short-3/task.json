@@ -1,0 +1,8 @@
+{
+  "id": "short-3",
+  "group": "short",
+  "seed": 19,
+  "timeoutSeconds": 300,
+  "maxIterations": 8,
+  "fixtureCommit": "10017af8e34fc0544ecb062bf99bb32b0fb2b42d"
+}

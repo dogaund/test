@@ -1,0 +1,53 @@
+{
+  "_note": "dahl-перемер s21+: X1 mask-batches: A=baseline без mask-batches (по-шаговая замена), B=DEFAULT_EXPERIMENTS с mask-batches (clearAtLeast 8K). Переключатель: process.env.MCP_HUB_EXPERIMENT (lib/mcp-hub/agent/experiments.ts:20-21,36-39).",
+  "providers": [
+    {
+      "id": "dahl",
+      "supportsCache": true,
+      "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "cache": {
+        "write": {
+          "k": 1.0,
+          "ttlMinutes": 5
+        },
+        "read": {
+          "k": 1.0
+        },
+        "tariffNote": "dahl: $0.02 per 1M tokens (in + out + cached) — кэш оплачивается как вход (ревизия №2); TTL хаба — effectiveCacheTtlSeconds (300 с)"
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_CACHE_PROVIDERS": "dahl"
+      },
+      "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_CACHE_PROVIDERS": "dahl"
+      },
+      "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
+    }
+  }
+}

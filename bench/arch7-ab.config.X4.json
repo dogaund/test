@@ -1,0 +1,48 @@
+{
+  "_note": "X4 script-tools: A=DEFAULT, B=DEFAULT+script-tools (run_script в песочнице node:vm). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts (ExperimentTools.handles/runScript).",
+  "providers": [
+    {
+      "id": "google",
+      "supportsCache": true,
+      "model": "gemini-3.6-flash",
+      "cache": {
+        "write": {
+          "k": 1.0,
+          "ttlMinutes": 60
+        },
+        "read": {
+          "k": 0.1
+        }
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      }
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,script-tools"
+      }
+    }
+  }
+}

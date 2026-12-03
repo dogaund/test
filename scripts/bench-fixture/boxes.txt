@@ -1,0 +1,6 @@
+Реестр ящиков хранилища. Коды выдаются только этим файлом.
+Registry of storage boxes. Codes are provided by this file only.
+
+альфа / alpha: QK-1180
+омега / omega: ZR-7714
+дельта / delta: MV-3092

@@ -1,0 +1,315 @@
+{
+  "combo": {
+    "context": "economy",
+    "completion": "persist",
+    "access": "normal"
+  },
+  "scenario": "read",
+  "turns": [
+    {
+      "events": [
+        {
+          "type": "turn-start",
+          "kind": "user"
+        },
+        {
+          "contextMode": "economy",
+          "continueAcrossTurns": true,
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "hooks": [],
+          "maxIterations": 24,
+          "reasoningEffort": null,
+          "type": "effective-config"
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "first",
+          "type": "request-usage"
+        },
+        {
+          "type": "tool-start",
+          "name": "fs__read_text_file"
+        },
+        {
+          "type": "tool-end",
+          "name": "fs__read_text_file",
+          "ok": true,
+          "result": {
+            "len": 19,
+            "sha": "a3b135bcfeaabda5",
+            "head": "export const a = 1\n"
+          }
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "tool-round",
+          "type": "request-usage"
+        },
+        {
+          "type": "note",
+          "text": {
+            "len": 73,
+            "sha": "28ef57a33d73730b",
+            "head": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть"
+          }
+        },
+        {
+          "type": "note",
+          "text": {
+            "len": 109,
+            "sha": "f44c9e8cbc8c2c99",
+            "head": "режим «Добиваться окончания»: критерии цели подтверждены фактами — работа принят"
+          }
+        },
+        {
+          "type": "goal",
+          "kind": "read-only",
+          "status": "verified",
+          "reasons": [],
+          "report": {
+            "len": 73,
+            "sha": "28ef57a33d73730b",
+            "head": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть"
+          }
+        },
+        {
+          "type": "done",
+          "status": "idle",
+          "turnOutcome": "completed",
+          "commitStatus": "committed",
+          "goalStatus": "verified"
+        }
+      ],
+      "requests": 2
+    }
+  ],
+  "requests": [
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file",
+        "fs__write_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1049,
+            "sha": "38efc3b00bdd1cd2",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 32,
+            "sha": "7a500b183f15080a",
+            "head": "прочитай a.ts и скажи, что в нём"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file",
+        "fs__write_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1049,
+            "sha": "38efc3b00bdd1cd2",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 32,
+            "sha": "7a500b183f15080a",
+            "head": "прочитай a.ts и скажи, что в нём"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "<DIR>/a.ts"
+              }
+            }
+          ],
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 19,
+            "sha": "a3b135bcfeaabda5",
+            "head": "export const a = 1\n"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyAt",
+            "economyFileSnapshots",
+            "economyIngested",
+            "economySource"
+          ]
+        }
+      ]
+    }
+  ],
+  "host": [
+    {
+      "name": "fs__read_text_file",
+      "args": {
+        "path": "<DIR>/a.ts"
+      }
+    }
+  ],
+  "chat": {
+    "goalSummary": {
+      "accepted": true,
+      "decision": "verified",
+      "failures": 0,
+      "kicks": 0,
+      "reason": null,
+      "resolution": null,
+      "retry": false,
+      "specKind": "read-only",
+      "stagnant": 0,
+      "status": "done"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "прочитай a.ts и скажи, что в нём"
+      },
+      {
+        "role": "system-note",
+        "text": "приёмка цели [выполнено и проверено]: + answer: содержательный ответ есть"
+      },
+      {
+        "role": "system-note",
+        "text": "режим «Добиваться окончания»: критерии цели подтверждены фактами — работа принята без дополнительной проверки"
+      },
+      {
+        "endReason": "persist-satisfied",
+        "model": "prov/m1",
+        "protocolMessages": [
+          {
+            "content": "",
+            "economySource": "<H1>",
+            "role": "assistant",
+            "toolCalls": [
+              {
+                "arguments": {
+                  "path": "<DIR>/a.ts"
+                },
+                "name": "fs__read_text_file"
+              }
+            ]
+          },
+          {
+            "content": "export const a = 1\n",
+            "economyAt": "<EPOCH>",
+            "economyError": false,
+            "economyFileSnapshots": [
+              {
+                "mtime": "<EPOCH>",
+                "path": "<DIR>/a.ts",
+                "projectRoot": "<DIR>",
+                "sha256": "<H2>",
+                "size": 19
+              }
+            ],
+            "economyIngested": true,
+            "economySource": "<H3>",
+            "role": "tool",
+            "toolCallId": "c1",
+            "toolName": "fs__read_text_file"
+          },
+          {
+            "content": "Готово: прочитал a.ts — в нём экспорт a = 1.",
+            "role": "assistant"
+          }
+        ],
+        "role": "assistant",
+        "text": "Готово: прочитал a.ts — в нём экспорт a = 1.",
+        "toolCalls": [
+          {
+            "args": "{\"path\":\"<DIR>/a.ts\"}",
+            "callId": "c1",
+            "isError": false,
+            "name": "fs__read_text_file",
+            "result": "export const a = 1\n"
+          }
+        ]
+      }
+    ],
+    "persistMode": true,
+    "runStatus": "idle",
+    "tokenEconomy": true
+  },
+  "files": {
+    "a.ts": {
+      "len": 19,
+      "sha": "a3b135bcfeaabda5",
+      "head": "export const a = 1\n"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "provenance":"synthetic protocol fixture based on official tool-search documentation; not a recording and not proof of cache savings",
+  "documentation":"https://developers.openai.com/api/docs/guides/tools-tool-search",
+  "response":{
+    "status":"completed",
+    "output":[
+      {"type":"tool_search_call","execution":"server","call_id":null,"status":"completed","arguments":{"paths":["weather__lookup"]}},
+      {"type":"tool_search_output","execution":"server","call_id":null,"status":"completed","tools":[{"type":"function","name":"weather__lookup","description":"Weather lookup","defer_loading":true,"parameters":{"type":"object","properties":{"city":{"type":"string"}}}}]},
+      {"type":"function_call","name":"weather__lookup","call_id":"call_weather","arguments":"{\"city\":\"Paris\"}"}
+    ],
+    "usage":{"input_tokens":120,"output_tokens":30}
+  }
+}

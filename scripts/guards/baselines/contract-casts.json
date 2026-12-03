@@ -1,0 +1,5 @@
+{
+  "_comment": "ARCH7 R24 (§5.2): число приведений as never / as unknown as в tests/** и verify-scripts/** (каждое — с пометкой contract-cast). Может только уменьшаться: переводите стенды на tests/helpers/builders.ts и уменьшайте max.",
+  "max": 357,
+  "count": 357
+}

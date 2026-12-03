@@ -1,0 +1,15 @@
+packages:
+  - '.'
+overrides:
+  hono: 4.12.25
+onlyBuiltDependencies:
+  - better-sqlite3
+  - onnxruntime-node
+  - sharp
+allowBuilds:
+  better-sqlite3: true
+  onnxruntime-node: true
+  sharp: true
+  msw: true
+  protobufjs: true
+  unrs-resolver: true

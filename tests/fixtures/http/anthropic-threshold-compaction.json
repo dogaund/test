@@ -1,0 +1,46 @@
+{
+  "name": "anthropic-threshold-compaction",
+  "request": {
+    "url": "https://api.anthropic.com/v1/messages",
+    "headers": {
+      "anthropic-beta": "compact-2026-01-12,context-management-2025-06-27"
+    },
+    "bodyShape": {
+      "context_management.edits[*].type": [
+        "clear_thinking_20251015",
+        "compact_20260112"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "msg_x",
+      "type": "message",
+      "role": "assistant",
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "ok"
+        }
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 400,
+        "iterations": [
+          {
+            "type": "compaction",
+            "input_tokens": 150000,
+            "output_tokens": 3000
+          },
+          {
+            "type": "message",
+            "input_tokens": 9000,
+            "output_tokens": 400
+          }
+        ]
+      }
+    }
+  }
+}

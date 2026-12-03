@@ -1,0 +1,77 @@
+{
+  "_comment": "Санитизированный коммитящийся снимок каталога инструментов (аудит тестов ARCH4 §2): реалистичные имена/описания серверов MCP без ключей, путей и машинных деталей. Ожидания — в tests/tool-safety.test.ts (независимые списки разрешённого и отклонённого).",
+  "serena": {
+    "tools": [
+      { "name": "find_symbol", "description": "Find a symbol definition by name across the project" },
+      { "name": "find_referencing_symbols", "description": "Find all references to a symbol" },
+      { "name": "replace_symbol_body", "description": "Replace the body of an existing symbol" },
+      { "name": "insert_after_symbol", "description": "Insert code after a given symbol" },
+      { "name": "create_text_file", "description": "Create a new text file with the given content" },
+      { "name": "read_file", "description": "Read a text file from the project" },
+      { "name": "list_dir", "description": "List directory contents" },
+      { "name": "search_for_pattern", "description": "Search file contents with a regex pattern" },
+      { "name": "execute_shell_command", "description": "Execute a shell command in the project root" },
+      { "name": "get_symbols_overview", "description": "Show an overview of symbols in a file" }
+    ]
+  },
+  "filesystem": {
+    "tools": [
+      { "name": "read_file", "description": "Read the complete contents of a file" },
+      { "name": "read_multiple_files", "description": "Read multiple files at once" },
+      { "name": "write_file", "description": "Create or overwrite a file with new content" },
+      { "name": "edit_file", "description": "Make line-based edits to a text file" },
+      { "name": "create_directory", "description": "Create a new directory" },
+      { "name": "list_directory", "description": "Get a detailed listing of a directory" },
+      { "name": "move_file", "description": "Move or rename a file" },
+      { "name": "search_files", "description": "Recursively search for files matching a pattern" },
+      { "name": "get_file_info", "description": "Retrieve metadata about a file" },
+      { "name": "list_allowed_directories", "description": "List the directories this server may access" }
+    ]
+  },
+  "chrome-devtools": {
+    "tools": [
+      { "name": "navigate_page", "description": "Navigate the page to a URL" },
+      { "name": "take_screenshot", "description": "Capture a screenshot of the page" },
+      { "name": "evaluate_script", "description": "Evaluate arbitrary JavaScript in the page context" },
+      { "name": "list_console_messages", "description": "List recent console messages" },
+      { "name": "click_element", "description": "Click an element by selector" },
+      { "name": "list_network_requests", "description": "List network requests captured for the page" }
+    ]
+  },
+  "playwright": {
+    "tools": [
+      { "name": "browser_navigate", "description": "Navigate to a URL" },
+      { "name": "browser_snapshot", "description": "Capture accessibility snapshot of the page" },
+      { "name": "browser_evaluate", "description": "Evaluate JavaScript in the browser" },
+      { "name": "browser_click", "description": "Click an element" },
+      { "name": "browser_console_messages", "description": "Get console messages" },
+      { "name": "browser_take_screenshot", "description": "Take a screenshot of the page" }
+    ]
+  },
+  "git": {
+    "tools": [
+      { "name": "git_status", "description": "Show the working tree status" },
+      { "name": "git_diff", "description": "Show changes between commits and working tree" },
+      { "name": "git_commit", "description": "Record changes to the repository" },
+      { "name": "git_log", "description": "Show commit logs" }
+    ]
+  },
+  "zen": {
+    "tools": [
+      { "name": "think", "description": "Use the sequential thinking tool to plan" },
+      { "name": "refactor_batch", "description": "Apply a batch of refactoring operations across files" },
+      { "name": "stash_restore", "description": "Restore a previously stashed change set" }
+    ]
+  },
+  "unknown-server": {
+    "tools": [
+      { "name": "exec", "description": "Exec a command" },
+      { "name": "run_script", "description": "Run a script file" },
+      { "name": "spawn_process", "description": "Spawn a background process" },
+      { "name": "helper", "description": "Execute an arbitrary shell command in the workspace" },
+      { "name": "file_manager", "description": "Manage files in a directory" },
+      { "name": "directory", "description": "Browse a directory tree" },
+      { "name": "get_file_info", "description": "Return file metadata" }
+    ]
+  }
+}

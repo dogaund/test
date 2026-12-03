@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Космические Ренджеры</title>
+<style>
+  body{margin:0;background:#000;color:#fff;font-family:sans-serif;}
+  canvas{display:block;margin:auto;background:#111;}
+  #score{position:absolute;top:10px;left:10px;font-size:20px;}
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<div id="score">Счет: 0</div>
+<script>
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+const ship={x:canvas.width/2,y:canvas.height-50,width:40,height:20,dy:0,dx:0, speed:5, bullets:[]};
+const enemies=[];let score=0;let gameOver=false;
+function spawnEnemy(){const e={x:Math.random()*canvas.width, y:-20, w:40, h:20, dy:2}; enemies.push(e);}  
+function update(){
+ if(gameOver)return; // skip updates
+ // move ship
+ ship.x+=ship.dx; if(ship.x<0) ship.x=0; if(ship.x+ship.width>canvas.width) ship.x=canvas.width-ship.width;
+ // move bullets
+ ship.bullets.forEach((b,i)=>{b.y+=b.dy; if(b.y<0) ship.bullets.splice(i,1);});
+ // move enemies
+ enemies.forEach((e,i)=>{e.y+=e.dy; if(e.y>canvas.height){enemies.splice(i,1);}}
+ // collision
+ enemies.forEach((e,i)=>{ship.bullets.forEach((b,j)=>{if(b.x<e.x+e.w && b.x+10>e.x && b.y<e.y+e.h && b.y+10>e.y){
+   enemies.splice(i,1); ship.bullets.splice(j,1); score+=10; document.getElementById('score').innerText='Счет: '+score;}});});
+ // game over condition
+ enemies.forEach(e=>{if(e.y+e.h>=ship.y && e.x<ship.x+ship.width && e.x+e.w>ship.x){gameOver=true; alert('Игра окончена! Счет: '+score);}});
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ // draw ship
+ ctx.fillStyle='#0f0'; ctx.fillRect(ship.x,ship.y,ship.width,ship.height);
+ // bullets
+ ctx.fillStyle='#ff0'; ship.bullets.forEach(b=>ctx.fillRect(b.x,b.y,10,10));
+ // enemies
+ ctx.fillStyle='#f00'; enemies.forEach(e=>ctx.fillRect(e.x,e.y,e.w,e.h));
+}
+function loop(){update();draw();requestAnimationFrame(loop);} 
+loop();
+// key handlers
+document.addEventListener('keydown',e=>{if(e.code==='ArrowLeft') ship.dx=-ship.speed; else if(e.code==='ArrowRight') ship.dx=ship.speed; else if(e.code==='Space'){ship.bullets.push({x:ship.x+ship.width/2-5,y:ship.y-10,dy:-10});}});
+document.addEventListener('keyup',e=>{if(e.code==='ArrowLeft' || e.code==='ArrowRight') ship.dx=0;});
+setInterval(spawnEnemy,1500);
+</script>
+</body>
+</html>

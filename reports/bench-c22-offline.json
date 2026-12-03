@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-11-21T12:28:51.470Z",
+  "scenarios": {
+    "navigation": {
+      "fullReadTokens": 14809,
+      "outlineTokens": 128,
+      "bundleTokens": 28,
+      "outlineVsRead": "115.7x",
+      "bundleVsRead": "528.9x"
+    },
+    "deltaRead": {
+      "applied": false,
+      "fullRereadTokens": 14800,
+      "deltaTokens": 14800,
+      "savedTokens": 0,
+      "saving": "0.0%"
+    },
+    "compactionStages": {
+      "stages": [
+        "skeletons"
+      ],
+      "beforeTokens": 1701,
+      "afterTokens": 178,
+      "usesAstSkeleton": true
+    },
+    "phaseCheckpoint": {
+      "gateApplied": true,
+      "beforeTokens": 36482,
+      "afterTokens": 169,
+      "compression": "215.9x"
+    },
+    "promptCacheStability": {
+      "appendOnlyPrefixStable": true,
+      "messages": 6
+    }
+  }
+}

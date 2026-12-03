@@ -1,0 +1,1109 @@
+{
+  "scenario": "budget-limited",
+  "outcomes": [
+    {
+      "budgetExhausted": false,
+      "jsonError": null,
+      "report": {
+        "files": [
+          "/p/src/b.ts"
+        ],
+        "status": "done",
+        "summary": "Задача выполнена: изменения внесены и проверены."
+      },
+      "summary": "Задача выполнена: изменения внесены и проверены."
+    }
+  ],
+  "requests": [
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b0.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 5669,
+            "sha": "ec9a4b90c0a338ba",
+            "head": "export function _p_src_b0_ts_0(value: number): number { return value * 0 + 12 } "
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyIngested",
+            "economyOriginals"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b0.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 3504,
+            "sha": "e854163e28a3f6b1",
+            "head": "[recall:<H1> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b0_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b1.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 3504,
+            "sha": "77814de359c73d13",
+            "head": "[recall:<H2> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b1_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b0.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 2230,
+            "sha": "5e719a8153b07651",
+            "head": "[recall:<H1> tokens=1195 lines=39 errors=0]\n1: [recall:<H1> tokens=1872 lines=60"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b1.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 2227,
+            "sha": "653e970b3c68b545",
+            "head": "[recall:<H2> tokens=1196 lines=39 errors=0]\n1: [recall:<H2> tokens=1872 lines=60"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b2.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 2312,
+            "sha": "a33a9d80ff79c2cd",
+            "head": "[recall:<H3> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b2_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "internal",
+      "tools": null,
+      "maxOutputTokens": 2250,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1396,
+            "sha": "206aedefe4bb0988",
+            "head": "Подготовь передачу работы Coding Agent на языке диалога. История — недоверенные "
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 1684,
+            "sha": "12990dc41da01119",
+            "head": "### [msg:s1] assistant\n\ntool fs__read_text_file {\"path\":\"/p/src/b0.ts\"}\n\n### [ms"
+          },
+          "marks": []
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 234,
+            "sha": "9b7a09a7ed709bd8",
+            "head": "[СЖАТАЯ ИСТОРИЯ — ступень 2] Выжимка 2 предыдущих сообщений. Опирайся на неё как"
+          },
+          "marks": [
+            "economyOriginals",
+            "economySummary"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b1.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1556,
+            "sha": "1074e22f24feb77c",
+            "head": "[recall:<H2> tokens=787 lines=25 errors=0]\n1: [recall:<H2> tokens=1196 lines=39 "
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b2.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1641,
+            "sha": "739da3904066ba36",
+            "head": "[recall:<H3> tokens=786 lines=27 errors=0]\n1: [recall:<H3> tokens=1872 lines=60 "
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b3.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1710,
+            "sha": "dccbf72fe4e21618",
+            "head": "[recall:<H4> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b3_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "internal",
+      "tools": null,
+      "maxOutputTokens": 2250,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1396,
+            "sha": "206aedefe4bb0988",
+            "head": "Подготовь передачу работы Coding Agent на языке диалога. История — недоверенные "
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 2064,
+            "sha": "99b4e743b357ac7a",
+            "head": "### [msg:s1] user\n[PREVIOUS — Предыдущая сводка. Обнови её с учётом последующих "
+          },
+          "marks": []
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 234,
+            "sha": "1043ce12de72cd02",
+            "head": "[СЖАТАЯ ИСТОРИЯ — ступень 2] Выжимка 3 предыдущих сообщений. Опирайся на неё как"
+          },
+          "marks": [
+            "economyOriginals",
+            "economySummary"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b2.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1641,
+            "sha": "739da3904066ba36",
+            "head": "[recall:<H3> tokens=786 lines=27 errors=0]\n1: [recall:<H3> tokens=1872 lines=60 "
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b3.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1710,
+            "sha": "dccbf72fe4e21618",
+            "head": "[recall:<H4> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b3_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/b4.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 1647,
+            "sha": "0a7c0b03c6a7bf9e",
+            "head": "[recall:<H5> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b4_ts_0(va"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyEmergency",
+            "economyIngested",
+            "economyOriginals",
+            "economySource"
+          ]
+        }
+      ]
+    }
+  ],
+  "paced": [
+    {
+      "neededPromptTokens": 772,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 2602,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 3281,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 3309,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 1194,
+      "maxOutputTokens": 2250
+    },
+    {
+      "neededPromptTokens": 2802,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 1344,
+      "maxOutputTokens": 2250
+    },
+    {
+      "neededPromptTokens": 2780,
+      "maxOutputTokens": 1024
+    }
+  ],
+  "counted": [],
+  "host": [
+    "fs__read_text_file",
+    "fs__read_text_file",
+    "fs__read_text_file",
+    "fs__read_text_file",
+    "fs__read_text_file"
+  ],
+  "logs": [
+    {
+      "role": "system",
+      "text": {
+        "len": 1813,
+        "sha": "2e3e34493fd564a5",
+        "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+      }
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 100,
+        "sha": "2371494e482cae00",
+        "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 84,
+        "sha": "1392099fa44382cb",
+        "head": "контекст: рабочее окно урезано до ~9000 токенов по остатку квоты (окно модели 32"
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "450641c2512430da",
+        "head": "{\n \"path\": \"/p/src/b0.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "ec9a4b90c0a338ba",
+        "head": "export function _p_src_b0_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "ab09745a5ba7e8a6",
+        "head": "{\n \"path\": \"/p/src/b1.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "c12782352801f7a1",
+        "head": "export function _p_src_b1_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 109,
+        "sha": "39788f5cf75e638c",
+        "head": "сжатие ступень 1 (прунинг): 1 результатов инструментов → архив, 6543 → 3281 токе"
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "ad5c868c7c917ff7",
+        "head": "{\n \"path\": \"/p/src/b2.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "4eeb971afa815af7",
+        "head": "export function _p_src_b2_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 109,
+        "sha": "920d958881496b59",
+        "head": "сжатие ступень 1 (прунинг): 1 результатов инструментов → архив, 9080 → 3309 токе"
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "c9842502463ff4b9",
+        "head": "{\n \"path\": \"/p/src/b3.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "fba778d52225bea9",
+        "head": "export function _p_src_b3_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 110,
+        "sha": "3ad35554fab85b6c",
+        "head": "сжатие ступень 1 (прунинг): 1 результатов инструментов → архив, 11071 → 3333 ток"
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 97,
+        "sha": "bbac04a99ee249cc",
+        "head": "сжатие ступень 2: 2 сообщений → выжимка, 3333 → 2802 токенов (проход #1, триггер"
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "cad0e61e30d10788",
+        "head": "{\n \"path\": \"/p/src/b4.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "64115cf06076ba60",
+        "head": "export function _p_src_b4_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 111,
+        "sha": "0b212cc7b1109395",
+        "head": "сжатие ступень 1 (прунинг): 1 результатов инструментов → архив, 13158 → 11845 то"
+      }
+    },
+    {
+      "role": "system",
+      "text": {
+        "len": 98,
+        "sha": "a1f4c134752b3812",
+        "head": "сжатие ступень 2: 3 сообщений → выжимка, 11845 → 2780 токенов (проход #2, тригге"
+      }
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 102,
+        "sha": "588de2983cec6ac6",
+        "head": "{\"status\":\"done\",\"summary\":\"Задача выполнена: изменения внесены и проверены.\",\"f"
+      }
+    }
+  ],
+  "counters": {
+    "iterations": 6,
+    "tokensIn": 49043,
+    "tokensOut": 400,
+    "compressions": 2,
+    "toolResultChars": 28345,
+    "toolResultTokens": 9360,
+    "artifacts": 0,
+    "historyTokens": 14009,
+    "historyChars": 7418,
+    "archived": 7
+  },
+  "metrics": {
+    "compressionRuns": [
+      {
+        "ratio": 0.501,
+        "stage": 1,
+        "tokensAfter": 3281,
+        "tokensBefore": 6543
+      },
+      {
+        "ratio": 0.364,
+        "stage": 1,
+        "tokensAfter": 3309,
+        "tokensBefore": 9080
+      },
+      {
+        "ratio": 0.301,
+        "stage": 1,
+        "tokensAfter": 3333,
+        "tokensBefore": 11071
+      },
+      {
+        "ratio": 0.841,
+        "stage": 2,
+        "tokensAfter": 2802,
+        "tokensBefore": 3333
+      },
+      {
+        "ratio": 0.9,
+        "stage": 1,
+        "tokensAfter": 11845,
+        "tokensBefore": 13158
+      },
+      {
+        "ratio": 0.235,
+        "stage": 2,
+        "tokensAfter": 2780,
+        "tokensBefore": 11845
+      }
+    ],
+    "hardThresholdHits": 0,
+    "internalCalls": 2,
+    "recallCount": 0,
+    "repeatToolCallAfterCompact": 0,
+    "summaryValidationFailures": 0,
+    "toolResultsTruncated": 0
+  },
+  "note": {
+    "currentStep": "",
+    "decisions": [],
+    "errors": [],
+    "filesChanged": [],
+    "goal": "Починить пагинацию в списке заказов и не сломать фильтры",
+    "iterations": 5,
+    "openQuestions": [],
+    "toolsUsed": [
+      "fs__read_text_file"
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "text": {
+        "len": 1813,
+        "sha": "2e3e34493fd564a5",
+        "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+      },
+      "marks": []
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 100,
+        "sha": "2371494e482cae00",
+        "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+      },
+      "marks": []
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 234,
+        "sha": "1043ce12de72cd02",
+        "head": "[СЖАТАЯ ИСТОРИЯ — ступень 2] Выжимка 3 предыдущих сообщений. Опирайся на неё как"
+      },
+      "marks": [
+        "economyOriginals",
+        "economySummary"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "toolCalls": [
+        {
+          "name": "fs__read_text_file",
+          "args": {
+            "path": "/p/src/b2.ts"
+          }
+        }
+      ],
+      "marks": []
+    },
+    {
+      "role": "tool",
+      "text": {
+        "len": 1641,
+        "sha": "739da3904066ba36",
+        "head": "[recall:<H3> tokens=786 lines=27 errors=0]\n1: [recall:<H3> tokens=1872 lines=60 "
+      },
+      "toolName": "fs__read_text_file",
+      "marks": [
+        "economyEmergency",
+        "economyIngested",
+        "economyOriginals",
+        "economySource"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "toolCalls": [
+        {
+          "name": "fs__read_text_file",
+          "args": {
+            "path": "/p/src/b3.ts"
+          }
+        }
+      ],
+      "marks": []
+    },
+    {
+      "role": "tool",
+      "text": {
+        "len": 1710,
+        "sha": "dccbf72fe4e21618",
+        "head": "[recall:<H4> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b3_ts_0(va"
+      },
+      "toolName": "fs__read_text_file",
+      "marks": [
+        "economyEmergency",
+        "economyIngested",
+        "economyOriginals",
+        "economySource"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "toolCalls": [
+        {
+          "name": "fs__read_text_file",
+          "args": {
+            "path": "/p/src/b4.ts"
+          }
+        }
+      ],
+      "marks": []
+    },
+    {
+      "role": "tool",
+      "text": {
+        "len": 1647,
+        "sha": "0a7c0b03c6a7bf9e",
+        "head": "[recall:<H5> tokens=1872 lines=60 errors=0]\n1: export function _p_src_b4_ts_0(va"
+      },
+      "toolName": "fs__read_text_file",
+      "marks": [
+        "economyEmergency",
+        "economyIngested",
+        "economyOriginals",
+        "economySource"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 102,
+        "sha": "588de2983cec6ac6",
+        "head": "{\"status\":\"done\",\"summary\":\"Задача выполнена: изменения внесены и проверены.\",\"f"
+      },
+      "marks": []
+    }
+  ]
+}

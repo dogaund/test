@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+node scripts/setup-guards.mjs --quiet
+node scripts/test-encoding.mjs

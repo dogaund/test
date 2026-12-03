@@ -1,0 +1,373 @@
+{
+  "_comment": "ARCH7 §8.4: негативный контроль гардов. Каждая мутация вносит ровно одно нарушение во временную копию дерева; гард обязан упасть с тегом rule. Поле depcruise — тег, с которым обязан упасть и pnpm depcruise (dependency-cruiser). Запуск: pnpm guard:negative (scripts/guards/negative-control.mjs).",
+  "controls": [
+    {
+      "id": "r8v-top-level-read",
+      "rule": "R8+-top-level-import-read",
+      "file": "lib/mcp-hub/tool-classes.ts",
+      "op": "append",
+      "text": "\nexport const NEGATIVE_CONTROL_TOP_LEVEL = DEFAULT_OBSERVATION_PATTERNS.dedup.length\n"
+    },
+    {
+      "id": "r8-hub-port",
+      "rule": "R8+-hub-port",
+      "file": "lib/mcp-hub/server-lifecycle.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlRawRead = () => readConfig()\n"
+    },
+    {
+      "id": "r24-lib-as-never",
+      "rule": "R24-no-unsafe-cast",
+      "file": "lib/mcp-hub/settings-port.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlNever = ({} as never)\n"
+    },
+    {
+      "id": "r24-scripts-double-cast",
+      "rule": "R24-no-unsafe-cast",
+      "file": "scripts/bench-c22-ab.mts",
+      "op": "append",
+      "text": "\nexport const negativeControlDouble = (1 as unknown as string)\n"
+    },
+    {
+      "id": "r24-test-unmarked",
+      "rule": "R24-no-unsafe-cast",
+      "file": "tests/helpers/builders.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlTestCast = ({} as never)\n"
+    },
+    {
+      "id": "r25-protocol-import",
+      "rule": "R25-layers",
+      "file": "lib/mcp-hub/protocol/index.ts",
+      "op": "prepend",
+      "text": "import type { HubConfig } from \"../types\"\nexport type NegativeControlHub = HubConfig\n"
+    },
+    {
+      "id": "r25-config-reaches-agent",
+      "rule": "R25-layers",
+      "file": "lib/mcp-hub/config.ts",
+      "op": "prepend",
+      "text": "import \"./agent/classify\"\n",
+      "depcruise": "depcruise:config-below-agent"
+    },
+    {
+      "id": "r25-new-cycle",
+      "rule": "R25-layers",
+      "file": "lib/mcp-hub/cache-dir.ts",
+      "op": "prepend",
+      "text": "import \"./config\"\n",
+      "depcruise": "depcruise:no-circular"
+    },
+    {
+      "id": "r26-second-call-site",
+      "rule": "R26-single-pipeline",
+      "file": "lib/mcp-hub/bash-tool.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlCallTool = (client: { callTool(request: unknown): unknown }) => client.callTool({})\n"
+    },
+    {
+      "id": "r27-missing-isolation-test",
+      "rule": "R27-import-isolation",
+      "file": "tests/contracts/import-each-module.test.ts",
+      "op": "delete"
+    },
+    {
+      "id": "r25-protocol-value-import",
+      "rule": "R25-layers",
+      "depcruise": "depcruise:protocol-is-leaf",
+      "file": "lib/mcp-hub/protocol/index.ts",
+      "op": "prepend",
+      "text": "import \"../cache-dir\"\n"
+    },
+    {
+      "id": "r25-defaults-value-import",
+      "rule": "R25-layers",
+      "depcruise": "depcruise:defaults-only-protocol",
+      "file": "lib/mcp-hub/defaults/agent-limits.ts",
+      "op": "prepend",
+      "text": "import \"../cache-dir\"\n"
+    },
+    {
+      "id": "r25-agent-to-delegate-service",
+      "rule": "R25-layers",
+      "depcruise": "depcruise:agent-not-to-delegate-service",
+      "file": "lib/mcp-hub/agent/notes.ts",
+      "op": "prepend",
+      "text": "import \"../delegate/service\"\n"
+    },
+    {
+      "id": "r30-dead-experiment-name",
+      "rule": "R30-no-dead-experiment",
+      "file": "lib/mcp-hub/defaults/experiments.ts",
+      "op": "replace",
+      "from": "\"script-tools\", \"phase-effort\", \"structural-grep\"] as const",
+      "to": "\"script-tools\", \"phase-effort\", \"structural-grep\", \"negative-control-dead\"] as const"
+    },
+    {
+      "id": "r30-missing-decision-row",
+      "rule": "R30-no-dead-experiment",
+      "file": "REPORT-ARCH7-AB.md",
+      "op": "replace",
+      "from": "| `loop-guard` |",
+      "to": "| loop-guard (без решения) |"
+    },
+    {
+      "id": "r30-missing-ab-report",
+      "rule": "R30-no-dead-experiment",
+      "file": "REPORT-ARCH7-AB.md",
+      "op": "delete"
+    },
+    {
+      "id": "r30b-unused-export",
+      "rule": "R30b-no-unused-export",
+      "file": "lib/mcp-hub/agent/notes.ts",
+      "op": "append",
+      "text": "\nexport function negativeControlUnusedExport(): number { return 1 }\n"
+    },
+    {
+      "id": "r26-call-tool-in-hub",
+      "rule": "R26-single-pipeline",
+      "file": "lib/mcp-hub/hub.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlManagerCall = (client: { callTool(request: unknown): unknown }) => client.callTool({})\n"
+    },
+    {
+      "id": "r26-stage-over-budget",
+      "rule": "R26-single-pipeline",
+      "file": "lib/mcp-hub/pipeline/stages/access.ts",
+      "op": "append",
+      "text": "\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n"
+    },
+    {
+      "id": "r31-alias-in-schema",
+      "rule": "R31-no-tool-alias-in-schema",
+      "file": "lib/mcp-hub/native-tools.ts",
+      "op": "replace",
+      "from": "      name: \"recall\",",
+      "to": "      name: \"read_result\","
+    },
+    {
+      "id": "r12-worker-ladder-restored",
+      "rule": "R12-no-legacy-in-core",
+      "file": "lib/mcp-hub/delegate/context-manager.ts",
+      "op": "create",
+      "text": "export const negativeControlLadder = 1\n"
+    },
+    {
+      "id": "r9-worker-bypasses-engine",
+      "rule": "R9-single-runtime",
+      "file": "lib/mcp-hub/delegate/worker.ts",
+      "op": "replace",
+      "from": "        await prepareWorkerContext(this)",
+      "to": "        await Promise.resolve(this)"
+    },
+    {
+      "id": "r32-endpoint-over-budget",
+      "rule": "R32-external-driver",
+      "file": "lib/mcp-hub/external-endpoint.ts",
+      "op": "append",
+      "text": "\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n"
+    },
+    {
+      "id": "r32-route-single-bearer",
+      "rule": "R32-external-driver",
+      "file": "app/api/mcp/route.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlBearer = (a: string, b: string) => timingSafeEqualStrings(a, b)\n"
+    },
+    {
+      "id": "r32-driver-imports-hub",
+      "rule": "R32-external-driver",
+      "file": "lib/mcp-hub/external/driver.ts",
+      "op": "prepend",
+      "text": "import \"../hub\"\n"
+    },
+    {
+      "id": "r33-manager-restored",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/manager.ts",
+      "op": "create",
+      "text": "export const negativeControlManager = 1\n"
+    },
+    {
+      "id": "r33-lifecycle-over-budget",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/server-lifecycle.ts",
+      "op": "append",
+      "text": "\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n"
+    },
+    {
+      "id": "r33-direct-settings-read-app",
+      "rule": "R33-hub-split",
+      "file": "app/api/dashboard/route.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlRawRead = () => readSettings()\n"
+    },
+    {
+      "id": "r33-mirror-setter",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/hub.ts",
+      "op": "replace",
+      "from": "  /* --- жизненный цикл серверов (server-lifecycle.ts) -------------------- */",
+      "to": "  setBashEnabled(enabled: boolean): void { void enabled }\n  /* --- жизненный цикл серверов (server-lifecycle.ts) -------------------- */"
+    },
+    {
+      "id": "r33-mirror-field",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/tool-directory.ts",
+      "op": "replace",
+      "from": "  private lastSearchTop3: Set<string> | null = null",
+      "to": "  private lastSearchTop3: Set<string> | null = null\n  private bashEnabled = false"
+    },
+    {
+      "id": "r33-part-bypasses-port",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/server-health.ts",
+      "op": "prepend",
+      "text": "import { readHubConfig } from \"./agent/core/policy/settings-snapshot\"\n"
+    },
+    {
+      "id": "r33-direct-settings-read-bench",
+      "rule": "R33-hub-split",
+      "file": "scripts/bench-c22-ab.mts",
+      "op": "append",
+      "text": "\nexport const negativeControlBenchRawRead = () => readConfig()\n"
+    },
+    {
+      "id": "r33-facade-over-budget",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/hub.ts",
+      "op": "append",
+      "text": "\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n"
+    },
+    {
+      "id": "r29-over-budget",
+      "rule": "R29-schema-budget",
+      "file": "scripts/guards/baselines/core-schemas.json",
+      "op": "replace",
+      "from": "\"total\": 2767",
+      "to": "\"total\": 3767"
+    },
+    {
+      "id": "r29-too-many-visible",
+      "rule": "R29-schema-budget",
+      "file": "scripts/guards/baselines/core-schemas.json",
+      "op": "replace",
+      "from": "\"visible\": 18,",
+      "to": "\"visible\": 21,"
+    },
+    {
+      "id": "r29-stale-snapshot",
+      "rule": "R29-schema-budget",
+      "file": "lib/mcp-hub/agent/system-prompt.ts",
+      "op": "append",
+      "text": "\n// negative-control: системный промпт изменён без перезаписи снимка схем\n"
+    },
+    {
+      "id": "r29-source-dropped",
+      "rule": "R29-schema-budget",
+      "file": "scripts/guards/baselines/core-schemas.json",
+      "op": "replace",
+      "from": "\"lib/mcp-hub/tool-core-set.ts\",",
+      "to": ""
+    },
+    {
+      "id": "r34-overlap-not-core",
+      "rule": "R34-core-tools",
+      "file": "lib/mcp-hub/defaults/core-tools.ts",
+      "op": "replace",
+      "from": "filesystem__search_files: \"grep_files\",",
+      "to": "filesystem__search_files: \"fs__search_files\","
+    },
+    {
+      "id": "r34-agent-hybrid",
+      "rule": "R34-core-tools",
+      "file": "lib/mcp-hub/tool-directory.ts",
+      "op": "replace",
+      "from": "if (forAgent && lazy) return this.getAgentTools(servers, s)",
+      "to": "if (forAgent && lazy) return this.hybridSet(this.getAggregatedTools(false, true, s), [], s)"
+    },
+    {
+      "id": "r34-wiring-not-core",
+      "rule": "R34-core-tools",
+      "file": "lib/mcp-hub/agent/wiring.ts",
+      "op": "replace",
+      "from": "manager.getAgentTools(servers)",
+      "to": "manager.getExposedTools(false, true, true, servers)"
+    },
+    {
+      "id": "r31-alias-code-impact",
+      "rule": "R31-no-tool-alias-in-schema",
+      "file": "lib/mcp-hub/native-tools.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlAliasTool = { name: \"code_impact\", description: \"\", inputSchema: {} }\n"
+    },
+    {
+      "id": "r33-code-index-tools-over-budget",
+      "rule": "R33-hub-split",
+      "file": "lib/mcp-hub/hub-code-index-tools.ts",
+      "op": "append",
+      "text": "\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n// negative-control\n"
+    },
+    {
+      "id": "r30c-test-only-export-new",
+      "rule": "R30c-test-only-export",
+      "file": "scripts/guards/baselines/test-only-exports.json",
+      "op": "replace",
+      "from": "\"lib/mcp-hub/apply-patch-tool.ts#parsePatch\"",
+      "to": "\"lib/mcp-hub/apply-patch-tool.ts#parsePatchNegativeControl\""
+    },
+    {
+      "id": "r35-route-resolver",
+      "rule": "R35-economy-preset",
+      "file": "app/api/agent/token-economy/route.ts",
+      "op": "append",
+      "text": "\nexport const negativeControlEconomy = (raw: unknown) => resolveTokenEconomy(raw)\n"
+    },
+    {
+      "id": "r35-too-many-knobs",
+      "rule": "R35-economy-preset",
+      "file": "lib/mcp-hub/defaults/economy-presets.ts",
+      "op": "replace",
+      "from": "\"resultTokens\", \"minSourceTokens\"] as const",
+      "to": "\"resultTokens\", \"minSourceTokens\", \"maxRequests\", \"timeoutSeconds\"] as const"
+    },
+    {
+      "id": "r5-delegate-service-budget",
+      "rule": "R5-line-limit",
+      "file": "lib/mcp-hub/delegate/service.ts",
+      "op": "append",
+      "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "id": "r5-rotation-budget",
+      "rule": "R5-line-limit",
+      "file": "lib/mcp-hub/delegate/rotation.ts",
+      "op": "append",
+      "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "id": "r28-mock-no-import-original",
+      "rule": "R28-mock-original",
+      "file": "tests/helpers/builders.ts",
+      "op": "append",
+      "text": "\nimport { vi } from \"vitest\"\nvi.mock(\"@/lib/mcp-hub/cache-dir\", () => ({ getHubHome: () => \"/tmp/negative-control\" }))\n"
+    },
+    {
+      "id": "r28-mock-relative-no-import-original",
+      "rule": "R28-mock-original",
+      "file": "tests/helpers/builders.ts",
+      "op": "append",
+      "text": "\nimport { vi } from \"vitest\"\nvi.mock(\"../../lib/mcp-hub/cache-dir\", async () => ({ getCacheDir: () => \"/tmp/negative-control\" }))\n"
+    },
+    {
+      "id": "r28-import-original-declared-unused",
+      "rule": "R28-mock-original",
+      "file": "tests/auth-network-diagnostics.test.ts",
+      "op": "replace",
+      "from": "...await original<typeof import(\"@/lib/mcp-hub/delegate/llm-api-proxy\")>(), llmApiFetch",
+      "to": "llmApiFetch"
+    }
+  ]
+}

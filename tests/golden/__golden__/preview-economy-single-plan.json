@@ -1,0 +1,55 @@
+{
+  "combo": {
+    "context": "economy",
+    "completion": "single",
+    "access": "plan"
+  },
+  "tools": [
+    "tasks__set",
+    "tasks__advance",
+    "notes__write",
+    "ask_user",
+    "recall",
+    "fs__read_text_file"
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "text": {
+        "len": 1085,
+        "sha": "a13c9d1259cef946",
+        "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+      },
+      "marks": []
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 13,
+        "sha": "6f33ad119091d99d",
+        "head": "прочитай a.ts"
+      },
+      "marks": [
+        "economyAliases",
+        "economySource"
+      ]
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 10,
+        "sha": "d364fec24fa82363",
+        "head": "и ещё b.ts"
+      },
+      "marks": [
+        "economyAliases",
+        "economySource"
+      ]
+    }
+  ],
+  "contextPolicy": null,
+  "economy": null,
+  "estimatedInput": null,
+  "blocks": 16,
+  "modelRequests": 0
+}

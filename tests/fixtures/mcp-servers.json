@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "serena": { "command": "uvx", "args": ["serena"] },
+    "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest", "--executablePath", "C:\\missing\\chrome.exe"] },
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "context7": { "command": "npx", "args": ["-y", "@upstash/context7-mcp"] },
+    "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem"] },
+    "codebase-memory-mcp": { "command": "npx", "args": ["-y", "codebase-memory-mcp"] },
+    "git": { "command": "uvx", "args": ["mcp-server-git"] }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/tsc/tests.tsbuildinfo",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "../tests/**/*.ts",
+    "../vitest.config.mts",
+    "../verify-scripts/vitest.integration.config.mts",
+    "../verify-scripts/vitest.stress.config.mts",
+    "../verify-scripts/vitest.context-live.config.mts",
+    "../verify-scripts/vitest.nvidia-live.config.mts",
+    "../verify-scripts/context-live/**/*.ts",
+    "../verify-scripts/nvidia-live/**/*.ts"
+  ],
+  "exclude": [
+    "../node_modules"
+  ]
+}

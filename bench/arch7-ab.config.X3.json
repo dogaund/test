@@ -1,0 +1,48 @@
+{
+  "_note": "X3 repo-map-state: A=DEFAULT_EXPERIMENTS (без repo_map в <state>), B=DEFAULT+repo-map-state. Переключатель: MCP_HUB_EXPERIMENT (agent/experiments.ts); потребитель флага — turn-engine.ts:268 (cfg.runtime.experiments.repoMapState).",
+  "providers": [
+    {
+      "id": "google",
+      "supportsCache": true,
+      "model": "gemini-3.6-flash",
+      "cache": {
+        "write": {
+          "k": 1.0,
+          "ttlMinutes": 60
+        },
+        "read": {
+          "k": 0.1
+        }
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      }
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,repo-map-state"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "context-diagnostics",
+  "group": "context",
+  "variant": "diagnostics",
+  "seed": 102,
+  "timeoutSeconds": 3600,
+  "maxIterations": 120,
+  "minIterations": 60,
+  "minFiles": 30,
+  "fixtureCommit": "8ba942928b1823c181448346089720ff10248e70"
+}

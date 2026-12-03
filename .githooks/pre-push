@@ -1,0 +1,6 @@
+#!/bin/sh
+# ARCH7 §5.1–5.2: PR-ворота — гарды (R1–R27), dependency-cruiser и офлайн-бенч экономии.
+set -eu
+node scripts/check-architecture-guards.mjs
+node scripts/guards/depcruise.mjs
+pnpm bench:economy --offline

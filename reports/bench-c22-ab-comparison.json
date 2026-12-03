@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-11-23T16:31:39.584Z",
+  "mode": "offline-deterministic",
+  "estimated": true,
+  "metricsNote": "все числа — оценки микробенча на локальных компонентах экономии; 0 запросов к LLM, счётчика провайдера нет",
+  "tasks": 12,
+  "slices": [
+    {
+      "slice": "A",
+      "effectiveBillableInputTokens": 739344,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 0,
+      "skeletonGuardHits": 12,
+      "phaseCheckpoints": 0
+    },
+    {
+      "slice": "C",
+      "effectiveBillableInputTokens": 428896,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 3
+    },
+    {
+      "slice": "D-explore-scout",
+      "effectiveBillableInputTokens": 428896,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 3
+    },
+    {
+      "slice": "D-delta-read",
+      "effectiveBillableInputTokens": 739849,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 0,
+      "skeletonGuardHits": 12,
+      "phaseCheckpoints": 3
+    },
+    {
+      "slice": "D-code-bundle",
+      "effectiveBillableInputTokens": 428896,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 3
+    },
+    {
+      "slice": "D-phase-checkpoint",
+      "effectiveBillableInputTokens": 428391,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 0
+    },
+    {
+      "slice": "D-ast-skeleton",
+      "effectiveBillableInputTokens": 428896,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 3
+    },
+    {
+      "slice": "D-post-patch-status",
+      "effectiveBillableInputTokens": 428896,
+      "simulatedLlmSteps": 48,
+      "deltaReadHits": 21,
+      "skeletonGuardHits": 6,
+      "phaseCheckpoints": 3
+    }
+  ],
+  "baselineVsFull": {
+    "aTokens": 739344,
+    "cTokens": 428896,
+    "savingPct": 42
+  },
+  "ablation": [
+    {
+      "mechanism": "explore-scout",
+      "tokensWithout": 428896,
+      "contributionPct": 0,
+      "verdict": "DISABLE",
+      "verdictBasis": "offline-estimate"
+    },
+    {
+      "mechanism": "delta-read",
+      "tokensWithout": 739849,
+      "contributionPct": 72.5,
+      "verdict": "KEEP",
+      "verdictBasis": "offline-estimate"
+    },
+    {
+      "mechanism": "code-bundle",
+      "tokensWithout": 428896,
+      "contributionPct": 0,
+      "verdict": "DISABLE",
+      "verdictBasis": "offline-estimate"
+    },
+    {
+      "mechanism": "phase-checkpoint",
+      "tokensWithout": 428391,
+      "contributionPct": -0.1,
+      "verdict": "DISABLE",
+      "verdictBasis": "offline-estimate"
+    },
+    {
+      "mechanism": "ast-skeleton",
+      "tokensWithout": 428896,
+      "contributionPct": 0,
+      "verdict": "DISABLE",
+      "verdictBasis": "offline-estimate"
+    },
+    {
+      "mechanism": "post-patch-status",
+      "tokensWithout": 428896,
+      "contributionPct": 0,
+      "verdict": "DISABLE",
+      "verdictBasis": "offline-estimate"
+    }
+  ]
+}

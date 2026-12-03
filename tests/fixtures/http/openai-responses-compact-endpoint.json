@@ -1,0 +1,27 @@
+{
+  "name": "openai-responses-compact-endpoint",
+  "request": {
+    "url": "https://api.openai.com/v1/responses/compact",
+    "bodyShape": {
+      "model": [
+        "gpt-test"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "output": [
+        {
+          "type": "compaction",
+          "id": "cmp_1",
+          "encrypted_content": "enc"
+        }
+      ],
+      "usage": {
+        "input_tokens": 150000,
+        "output_tokens": 2000
+      }
+    }
+  }
+}

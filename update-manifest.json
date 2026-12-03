@@ -1,0 +1,20 @@
+{
+  "format": "mcp-hub-full-update",
+  "version": 1,
+  "dataSchema": 1,
+  "release": "tz8-2026-11-29-tz19-arch7-s21",
+  "status": "tz19-arch7-s21: правки живого A/B-стенда по аудиту ТЗ-ARCH7-S21 (Д1-Д22): доставка руки через settings.experiments проекта (Д16 — руки A/B в s20 не различались), события request-usage/effective-config в хабе (Д3/Д16), servedBy-коэффициенты фактического провайдера (Д8/Д9), пересчёт s20 (ни одно «удалено» не подтверждается), X0-калибровка, CMH-гард качества, гард R32-doc-links, очередь arch7-ab-queue. Умолчания методик НЕ менялись. Отчёт: REPORT-TZ-ARCH7-S21.md",
+  "acceptance": "tz14-arch4-audit-полный-конвейер-зелёный: guard-R1-R10-0-нарушений-бюджеты-R5-пересчитаны-по-ТЗ-10-2-исполнимые-инварианты-вместо-строкового-KPI-с-обоснованием; tsc-приложения-0-ошибок; tsc-тестов-0-ошибок; vitest-2883-passed-0-failed-4-skipped-45-новых-приёмочных-тестов-матрицы-10-2-G-G-T-C-I-B; eslint-0-ошибок-90-предупреждений-правленные-файлы-чисты; bench-economy-выход-0-все-ворота-PASS-метрики-честно-estimated-вердикты-абляции-KEEP-TUNE-DISABLE-из-данных; build-OK; SESSION-VERSION-39; отрицательный-контроль-замена-тестов-фиксировавших-дефекты-P0-02-P0-04-P1-11-старые-формы-тестов-воспроизводили-дефект-новые-красные-на-старом-коде-см-reports/arch4-audit-negative-control.md; полная-таблица-REPORT-TZ-ARCH4-AUDIT.md",
+  "fullTzAcceptance": false,
+  "requiresIdenticalLockfile": true,
+  "checksBeforePackaging": "Парно на s6b и s8 в песочнице, только статические проверки (Node нет): tsc (TypeScript 5.7.3, типы @types/node 24, undici-types, @types/better-sqlite3) lib 74=74, lib+app+tests 5100→5101 (+1 «нет vitest» в новом delegate-split.test.ts, окружение), мультимножество «код+текст» — 0 новых и 0 ушедших по существу; архитектурные гарды (check-architecture-guards.mjs + arch7.mjs на том же компиляторе) 0 нарушений / 0 предупреждений до и после; новые мутации r5-delegate-service-budget и r5-rotation-budget пойманы; U+FFFD/BOM/CRLF в новых и изменённых файлах — 0; существующие тесты не менялись. Тесты, эталоны, бенч, depcruise, lint, build — у пользователя (REPORT-TZ-ARCH7-S8.md §4).",
+  "checksumManifest": "release-files.json",
+  "remainingAcceptance": [
+    "tz12-D (нужна папка diag4 — в пакеты не входила)",
+    "tz13-H2-100-runs (bash-filter включён решением владельца до набора 100 прогонов; контроль качества — по журналу прогонов)",
+    "G4 long-1 Q (медиана серии ≤150k): на билде c12 серия n=8 дала медиану 118 538 (7/8 успехов); повторные серии на билде c19 желательны",
+    "S5-full экономика делегирования на больших репозиториях",
+    "Живой замер токенов code_refs против пары code_symbol+code_impact на репозитории MCP Hub (скрипт measure-code-index.mts адаптировать под code_refs)"
+  ],
+  "sourceId": "64ed34d0b3afe7209f3aeb0c5f2be7947da4be7f2c7c0b3ac69686bc1577569c"
+}

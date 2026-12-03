@@ -1,0 +1,298 @@
+{
+  "scenario": "exact-count",
+  "outcomes": [
+    {
+      "error": "ContextOverflowError",
+      "message": "Недостаточно места для защищённого контекста. Сожмите контекст или уменьшите вложения."
+    }
+  ],
+  "requests": [
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "tools": [
+        "fs__read_text_file",
+        "fs__search_files",
+        "fs__write_file",
+        "recall"
+      ],
+      "maxOutputTokens": 1024,
+      "state": null,
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1813,
+            "sha": "2e3e34493fd564a5",
+            "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+          },
+          "marks": []
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 100,
+            "sha": "2371494e482cae00",
+            "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+          },
+          "marks": []
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "/p/src/x0.ts"
+              }
+            }
+          ],
+          "marks": []
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 5669,
+            "sha": "ad7b6e6734c82f46",
+            "head": "export function _p_src_x0_ts_0(value: number): number { return value * 0 + 12 } "
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyIngested",
+            "economyOriginals"
+          ]
+        }
+      ]
+    }
+  ],
+  "paced": [
+    {
+      "neededPromptTokens": 671,
+      "maxOutputTokens": 1024
+    },
+    {
+      "neededPromptTokens": 4612,
+      "maxOutputTokens": 1024
+    }
+  ],
+  "counted": [
+    671,
+    4612
+  ],
+  "host": [
+    "fs__read_text_file",
+    "fs__read_text_file"
+  ],
+  "logs": [
+    {
+      "role": "system",
+      "text": {
+        "len": 1813,
+        "sha": "2e3e34493fd564a5",
+        "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+      }
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 100,
+        "sha": "2371494e482cae00",
+        "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "333b71709e1fe9e6",
+        "head": "{\n \"path\": \"/p/src/x0.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "ad7b6e6734c82f46",
+        "head": "export function _p_src_x0_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    },
+    {
+      "role": "tool_call",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 24,
+        "sha": "32b187ee742a8ef0",
+        "head": "вызов fs__read_text_file"
+      },
+      "args": {
+        "len": 27,
+        "sha": "c7c70b7f1a0adcd2",
+        "head": "{\n \"path\": \"/p/src/x1.ts\"\n}"
+      }
+    },
+    {
+      "role": "tool",
+      "tool": "fs__read_text_file",
+      "text": {
+        "len": 5669,
+        "sha": "289cc0644733c115",
+        "head": "export function _p_src_x1_ts_0(value: number): number { return value * 0 + 12 } "
+      }
+    }
+  ],
+  "counters": {
+    "iterations": 2,
+    "tokensIn": 5283,
+    "tokensOut": 100,
+    "compressions": 0,
+    "toolResultChars": 11338,
+    "toolResultTokens": 3744,
+    "artifacts": 0,
+    "historyTokens": 6543,
+    "historyChars": 13333,
+    "archived": 0
+  },
+  "metrics": {
+    "compressionRuns": [],
+    "hardThresholdHits": 1,
+    "internalCalls": 0,
+    "recallCount": 0,
+    "repeatToolCallAfterCompact": 0,
+    "summaryValidationFailures": 0,
+    "toolResultsTruncated": 0
+  },
+  "note": {
+    "currentStep": "",
+    "decisions": [],
+    "errors": [],
+    "filesChanged": [],
+    "goal": "Починить пагинацию в списке заказов и не сломать фильтры",
+    "iterations": 0,
+    "openQuestions": [],
+    "toolsUsed": [
+      "fs__read_text_file"
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "text": {
+        "len": 1813,
+        "sha": "2e3e34493fd564a5",
+        "head": "Ты — воркер-исполнитель. Выполни поставленную подзадачу, пользуясь ТОЛЬКО разреш"
+      },
+      "marks": []
+    },
+    {
+      "role": "user",
+      "text": {
+        "len": 100,
+        "sha": "2371494e482cae00",
+        "head": "ЗАДАЧА: Починить пагинацию в списке заказов и не сломать фильтры\n\nКОНТЕКСТ:\nмоно"
+      },
+      "marks": []
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "toolCalls": [
+        {
+          "name": "fs__read_text_file",
+          "args": {
+            "path": "/p/src/x0.ts"
+          }
+        }
+      ],
+      "marks": []
+    },
+    {
+      "role": "tool",
+      "text": {
+        "len": 5669,
+        "sha": "ad7b6e6734c82f46",
+        "head": "export function _p_src_x0_ts_0(value: number): number { return value * 0 + 12 } "
+      },
+      "toolName": "fs__read_text_file",
+      "marks": [
+        "economyIngested",
+        "economyOriginals"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "toolCalls": [
+        {
+          "name": "fs__read_text_file",
+          "args": {
+            "path": "/p/src/x1.ts"
+          }
+        }
+      ],
+      "marks": []
+    },
+    {
+      "role": "tool",
+      "text": {
+        "len": 5669,
+        "sha": "289cc0644733c115",
+        "head": "export function _p_src_x1_ts_0(value: number): number { return value * 0 + 12 } "
+      },
+      "toolName": "fs__read_text_file",
+      "marks": [
+        "economyIngested",
+        "economyOriginals"
+      ]
+    }
+  ]
+}

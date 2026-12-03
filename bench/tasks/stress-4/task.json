@@ -1,0 +1,8 @@
+{
+  "id": "stress-4",
+  "group": "stress",
+  "seed": 42,
+  "timeoutSeconds": 1800,
+  "maxIterations": 80,
+  "fixtureCommit": "5304c124a6a565abbe5136f7d9d78b47a69099ca"
+}

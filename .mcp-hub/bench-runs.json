@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": 1796170249951,
+  "runs": [
+    {
+      "runId": "bench-2026-08-14-77472",
+      "status": "cancelled",
+      "startedAt": 1786735277472,
+      "pausedAt": 0,
+      "finishedAt": 1793561431745,
+      "progress": {
+        "pairsTotal": 40,
+        "pairsDone": 29,
+        "pairsDeferred": 11,
+        "currentPair": "groq/allam-2-7b",
+        "currentSieve": 0,
+        "currentTask": "alive-ru"
+      },
+      "pairs": [
+        {
+          "pair": "nvidia/minimaxai/minimax-m3",
+          "state": "done",
+          "score": {
+            "p": 6,
+            "pDen": 6,
+            "k": 6,
+            "kDen": 6,
+            "r": 7,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          },
+          "resumeAt": 1786660051903,
+          "badge": "reference",
+          "axes": {
+            "p": 6,
+            "k": 6,
+            "r": 7,
+            "pDen": 6,
+            "kDen": 6,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          }
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/z-ai/glm-5.2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/stepfun-ai/step-3.7-flash",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-90b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "resumeAt": 1793564436272,
+          "deferKind": "quota",
+          "deferReason": "low_memory",
+          "sieveResume": 0,
+          "taskResume": "ru:alive"
+        },
+        {
+          "pair": "nvidia/google/diffusiongemma-26b-a4b-it",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "resumeAt": 1790106916090,
+          "deferKind": "infra",
+          "deferReason": "low_memory",
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-8b-instruct",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-11b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 4,
+            "pDen": 5,
+            "k": 4,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 2,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "resumeAt": 1790359043191,
+          "deferKind": "infra",
+          "deferReason": "low_memory",
+          "sieveResume": 0,
+          "taskResume": "ru:alive"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.3-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1789931157836,
+          "deferKind": "quota",
+          "deferReason": "provider_error"
+        },
+        {
+          "pair": "nvidia/mistralai/mistral-nemotron",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1789929087903,
+          "deferKind": "infra",
+          "deferReason": "provider_error"
+        },
+        {
+          "pair": "nvidia/nvidia/ising-calibration-1.5-31b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786650805477
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-topic-control",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-nano-vl-8b-v1",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.3-nemotron-super-49b-v1.5",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786269862138
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-super-120b-a12b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3.5-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-mini-4b-instruct",
+          "state": "dead-candidate",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "badge": null
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-nano-12b-v2-vl",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nvidia-nemotron-nano-9b-v2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-120b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786271887545
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/poolside/laguna-xs-2.1",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/thinkingmachines/inkling",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786276315680
+        },
+        {
+          "pair": "google/gemini-3.6-flash",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "resumeAt": 1793561432716,
+          "deferKind": "infra",
+          "deferReason": "no_provider",
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-120b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/allam-2-7b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "resumeAt": 1793561440735,
+          "deferKind": "infra",
+          "deferReason": "no_provider",
+          "sieveResume": 0,
+          "taskResume": "ru:alive"
+        },
+        {
+          "pair": "groq/llama-3.3-70b-versatile",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/qwen/qwen3.6-27b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/groq/compound",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "groq/llama-3.1-8b-instant",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-safeguard-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "mistral/mistral-large-latest",
+          "state": "done",
+          "score": {
+            "p": 4,
+            "pDen": 6,
+            "k": 6,
+            "kDen": 6,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          },
+          "resumeAt": 1786753834666,
+          "deferKind": "quota",
+          "badge": "basic",
+          "axes": {
+            "p": 4,
+            "k": 6,
+            "r": 0,
+            "pDen": 6,
+            "kDen": 6,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          }
+        },
+        {
+          "pair": "cerebras/gpt-oss-120b",
+          "state": "done",
+          "score": {
+            "p": 6,
+            "pDen": 6,
+            "k": 6,
+            "kDen": 6,
+            "r": 8,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          },
+          "resumeAt": 1786739475337,
+          "deferKind": "quota",
+          "badge": "reference",
+          "axes": {
+            "p": 6,
+            "k": 6,
+            "r": 8,
+            "pDen": 6,
+            "kDen": 6,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          }
+        },
+        {
+          "pair": "z/glm-4.7-flash",
+          "state": "done",
+          "score": {
+            "p": 6,
+            "pDen": 6,
+            "k": 6,
+            "kDen": 6,
+            "r": 7,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          },
+          "resumeAt": 1786746798045,
+          "deferKind": "infra",
+          "deferReason": "provider_error",
+          "badge": "reference",
+          "axes": {
+            "p": 6,
+            "k": 6,
+            "r": 7,
+            "pDen": 6,
+            "kDen": 6,
+            "rDen": 8,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 3,
+            "kEnDen": 3
+          }
+        }
+      ],
+      "updatedAt": 1796170248951
+    },
+    {
+      "runId": "bench-2026-08-13-67434",
+      "status": "cancelled",
+      "startedAt": 1786659867434,
+      "pausedAt": 0,
+      "finishedAt": 1786659950935,
+      "progress": {
+        "pairsTotal": 40,
+        "pairsDone": 25,
+        "pairsDeferred": 15,
+        "currentPair": "nvidia/minimaxai/minimax-m3",
+        "currentSieve": 1,
+        "currentTask": "tool-en"
+      },
+      "pairs": [
+        {
+          "pair": "nvidia/minimaxai/minimax-m3",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786660051903,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/z-ai/glm-5.2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/stepfun-ai/step-3.7-flash",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-90b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786663131738
+        },
+        {
+          "pair": "nvidia/google/diffusiongemma-26b-a4b-it",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659971754
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-8b-instruct",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-11b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786652737792
+        },
+        {
+          "pair": "nvidia/meta/llama-3.3-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786269449058
+        },
+        {
+          "pair": "nvidia/mistralai/mistral-nemotron",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786285137363
+        },
+        {
+          "pair": "nvidia/nvidia/ising-calibration-1.5-31b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786650805477
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-topic-control",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-nano-vl-8b-v1",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.3-nemotron-super-49b-v1.5",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786269862138
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-super-120b-a12b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3.5-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-mini-4b-instruct",
+          "state": "dead-candidate",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "badge": null
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-nano-12b-v2-vl",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nvidia-nemotron-nano-9b-v2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-120b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786271887545
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/poolside/laguna-xs-2.1",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/thinkingmachines/inkling",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786276315680
+        },
+        {
+          "pair": "google/gemini-3.6-flash",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659977763
+        },
+        {
+          "pair": "groq/openai/gpt-oss-120b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/allam-2-7b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659981765
+        },
+        {
+          "pair": "groq/llama-3.3-70b-versatile",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/qwen/qwen3.6-27b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/groq/compound",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "groq/llama-3.1-8b-instant",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-safeguard-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "mistral/mistral-large-latest",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659985768
+        },
+        {
+          "pair": "cerebras/gpt-oss-120b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786659989769
+        },
+        {
+          "pair": "z/glm-4.7-flash",
+          "state": "quota-deferred",
+          "score": {
+            "p": 2,
+            "pDen": 2,
+            "k": 2,
+            "kDen": 2,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 2,
+            "kRuDen": 2,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 1,
+          "taskResume": "ru:tool",
+          "resumeAt": 1786659993772
+        }
+      ],
+      "updatedAt": 1786735157805
+    },
+    {
+      "runId": "bench-2026-08-13-79272",
+      "status": "cancelled",
+      "startedAt": 1786659379272,
+      "pausedAt": 1786659862780,
+      "finishedAt": 1786659864902,
+      "progress": {
+        "pairsTotal": 40,
+        "pairsDone": 25,
+        "pairsDeferred": 15,
+        "currentPair": "z/glm-4.7-flash",
+        "currentSieve": 1,
+        "currentTask": "tool-ru"
+      },
+      "pairs": [
+        {
+          "pair": "nvidia/minimaxai/minimax-m3",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786659897751,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/z-ai/glm-5.2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/stepfun-ai/step-3.7-flash",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-90b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786663131738,
+          "deferKind": "quota"
+        },
+        {
+          "pair": "nvidia/google/diffusiongemma-26b-a4b-it",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659971754,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.1-8b-instruct",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/meta/llama-3.2-11b-vision-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786652737792
+        },
+        {
+          "pair": "nvidia/meta/llama-3.3-70b-instruct",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786269449058
+        },
+        {
+          "pair": "nvidia/mistralai/mistral-nemotron",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786285137363
+        },
+        {
+          "pair": "nvidia/nvidia/ising-calibration-1.5-31b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786650805477
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemoguard-8b-topic-control",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-nano-vl-8b-v1",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/llama-3.3-nemotron-super-49b-v1.5",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786269862138
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3-super-120b-a12b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-3.5-content-safety",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-mini-4b-instruct",
+          "state": "dead-candidate",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "badge": null
+        },
+        {
+          "pair": "nvidia/nvidia/nemotron-nano-12b-v2-vl",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/nvidia-nemotron-nano-9b-v2",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/nvidia/riva-translate-4b-instruct-v2",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-120b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:alive",
+          "resumeAt": 1786271887545
+        },
+        {
+          "pair": "nvidia/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/poolside/laguna-xs-2.1",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "nvidia/thinkingmachines/inkling",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786276315680
+        },
+        {
+          "pair": "google/gemini-3.6-flash",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659977763,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-120b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/allam-2-7b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659981765,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "groq/llama-3.3-70b-versatile",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/qwen/qwen3.6-27b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/groq/compound",
+          "state": "skipped-no-tools"
+        },
+        {
+          "pair": "groq/llama-3.1-8b-instant",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "groq/openai/gpt-oss-safeguard-20b",
+          "state": "skipped-badged"
+        },
+        {
+          "pair": "mistral/mistral-large-latest",
+          "state": "quota-deferred",
+          "score": {
+            "p": 0,
+            "pDen": 0,
+            "k": 0,
+            "kDen": 0,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 0,
+            "kRuDen": 0,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 0,
+          "taskResume": "ru:toolgate",
+          "resumeAt": 1786659985768,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "cerebras/gpt-oss-120b",
+          "state": "quota-deferred",
+          "score": {
+            "p": 5,
+            "pDen": 5,
+            "k": 5,
+            "kDen": 5,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 3,
+            "kRuDen": 3,
+            "kEn": 2,
+            "kEnDen": 2
+          },
+          "sieveResume": 1,
+          "taskResume": "en:tool",
+          "resumeAt": 1786659989769,
+          "deferKind": "infra"
+        },
+        {
+          "pair": "z/glm-4.7-flash",
+          "state": "quota-deferred",
+          "score": {
+            "p": 2,
+            "pDen": 2,
+            "k": 2,
+            "kDen": 2,
+            "r": 0,
+            "rDen": 0,
+            "kRu": 2,
+            "kRuDen": 2,
+            "kEn": 0,
+            "kEnDen": 0
+          },
+          "sieveResume": 1,
+          "taskResume": "ru:tool",
+          "resumeAt": 1786659993772,
+          "deferKind": "infra"
+        }
+      ],
+      "updatedAt": 1786659864902
+    }
+  ]
+}

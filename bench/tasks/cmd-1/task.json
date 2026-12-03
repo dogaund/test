@@ -1,0 +1,9 @@
+{
+  "id": "cmd-1",
+  "group": "cmd",
+  "seed": 41,
+  "timeoutSeconds": 900,
+  "maxIterations": 12,
+  "requiresBash": true,
+  "fixtureCommit": "da108cfab73edaf22bbfe195b4cecdcddf457e2c"
+}

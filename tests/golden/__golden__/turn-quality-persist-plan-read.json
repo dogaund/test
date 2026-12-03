@@ -1,0 +1,244 @@
+{
+  "combo": {
+    "context": "quality",
+    "completion": "persist",
+    "access": "plan"
+  },
+  "scenario": "read",
+  "turns": [
+    {
+      "events": [
+        {
+          "type": "turn-start",
+          "kind": "user"
+        },
+        {
+          "contextMode": "quality",
+          "continueAcrossTurns": true,
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "hooks": [],
+          "maxIterations": 24,
+          "reasoningEffort": null,
+          "type": "effective-config"
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "first",
+          "type": "request-usage"
+        },
+        {
+          "type": "tool-start",
+          "name": "fs__read_text_file"
+        },
+        {
+          "type": "tool-end",
+          "name": "fs__read_text_file",
+          "ok": true,
+          "result": {
+            "len": 19,
+            "sha": "a3b135bcfeaabda5",
+            "head": "export const a = 1\n"
+          }
+        },
+        {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 10,
+          "kind": "tool-round",
+          "type": "request-usage"
+        },
+        {
+          "type": "done",
+          "status": "idle",
+          "turnOutcome": "completed",
+          "commitStatus": "committed"
+        }
+      ],
+      "requests": 2
+    }
+  ],
+  "requests": [
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file"
+      ],
+      "allowed": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1085,
+            "sha": "a13c9d1259cef946",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 32,
+            "sha": "7a500b183f15080a",
+            "head": "прочитай a.ts и скажи, что в нём"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        }
+      ]
+    },
+    {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file"
+      ],
+      "allowed": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "fs__read_text_file"
+      ],
+      "maxOutputTokens": 4000,
+      "state": {
+        "len": 0,
+        "sha": "e3b0c44298fc1c14",
+        "head": ""
+      },
+      "messages": [
+        {
+          "role": "system",
+          "text": {
+            "len": 1085,
+            "sha": "a13c9d1259cef946",
+            "head": "Ты — Coding Agent внутри MCP Hub: инженер, работающий с кодом через инструменты."
+          },
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "user",
+          "text": {
+            "len": 32,
+            "sha": "7a500b183f15080a",
+            "head": "прочитай a.ts и скажи, что в нём"
+          },
+          "marks": [
+            "economyAliases",
+            "economySource"
+          ]
+        },
+        {
+          "role": "assistant",
+          "text": {
+            "len": 0,
+            "sha": "e3b0c44298fc1c14",
+            "head": ""
+          },
+          "toolCalls": [
+            {
+              "name": "fs__read_text_file",
+              "args": {
+                "path": "<DIR>/a.ts"
+              }
+            }
+          ],
+          "marks": [
+            "economySource"
+          ]
+        },
+        {
+          "role": "tool",
+          "text": {
+            "len": 19,
+            "sha": "a3b135bcfeaabda5",
+            "head": "export const a = 1\n"
+          },
+          "toolName": "fs__read_text_file",
+          "marks": [
+            "economyAt",
+            "economyFileSnapshots",
+            "economyIngested",
+            "economySource"
+          ]
+        }
+      ]
+    }
+  ],
+  "host": [
+    {
+      "name": "fs__read_text_file",
+      "args": {
+        "path": "<DIR>/a.ts"
+      }
+    }
+  ],
+  "chat": {
+    "goalSummary": {
+      "accepted": false,
+      "decision": null,
+      "failures": 0,
+      "kicks": 0,
+      "reason": null,
+      "resolution": null,
+      "retry": false,
+      "specKind": "read-only",
+      "stagnant": 0,
+      "status": "idle"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "прочитай a.ts и скажи, что в нём"
+      },
+      {
+        "role": "plan",
+        "text": "Готово: прочитал a.ts — в нём экспорт a = 1."
+      }
+    ],
+    "persistMode": true,
+    "runStatus": "idle",
+    "tokenEconomy": false
+  },
+  "files": {
+    "a.ts": {
+      "len": 19,
+      "sha": "a3b135bcfeaabda5",
+      "head": "export const a = 1\n"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "X0",
+    "methodology": null,
+    "status": "нужно больше данных",
+    "detail": "нет валидных A/A-пар для калибровки",
+    "updatedAt": "2026-12-02T01:42:41.767Z"
+  },
+  {
+    "id": "X1",
+    "methodology": "mask-batches",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.768Z"
+  },
+  {
+    "id": "X2",
+    "methodology": "lazy-threshold",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.768Z"
+  },
+  {
+    "id": "X3",
+    "methodology": "repo-map-state",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.769Z"
+  },
+  {
+    "id": "X4",
+    "methodology": "script-tools",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.769Z"
+  },
+  {
+    "id": "X5",
+    "methodology": "read-window-200",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.769Z"
+  },
+  {
+    "id": "X6",
+    "methodology": "patch-syntax-check",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.769Z"
+  },
+  {
+    "id": "X7",
+    "methodology": "phase-effort",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.770Z"
+  },
+  {
+    "id": "X8",
+    "methodology": "ttl-continuation",
+    "status": "принято",
+    "detail": "доля попаданий 94.3% (порог 90%)",
+    "updatedAt": "2026-12-02T01:42:41.770Z"
+  },
+  {
+    "id": "X9",
+    "methodology": "explore-scout",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.770Z"
+  },
+  {
+    "id": "X9",
+    "methodology": "phase-checkpoint",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.771Z"
+  },
+  {
+    "id": "X10",
+    "methodology": "structural-grep",
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.771Z"
+  },
+  {
+    "id": "X11",
+    "methodology": null,
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.771Z"
+  },
+  {
+    "id": "X12",
+    "methodology": null,
+    "status": "нужно больше данных",
+    "detail": "недостаточно валидных пар задач",
+    "updatedAt": "2026-12-02T01:42:41.772Z"
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "_comment": "ARCH7 R29 (этап 7.6): снимок схем ядра + системный промпт на 4 политиках. Перезапись: pnpm guard:schemas. Не править руками — гард R29 сверяет sourcesHash.",
+  "budget": {
+    "totalTokens": 3000,
+    "visibleTools": 20
+  },
+  "fixture": "filesystem(fs) + git; кодовый индекс вкл; консоль выкл; режим worker; методики по умолчанию 7.6",
+  "sources": [
+    "lib/mcp-hub/defaults/core-tools.ts",
+    "lib/mcp-hub/tool-core-set.ts",
+    "lib/mcp-hub/native-tools.ts",
+    "lib/mcp-hub/apply-patch-tool.ts",
+    "lib/mcp-hub/batch-call.ts",
+    "lib/mcp-hub/meta-tools.ts",
+    "lib/mcp-hub/presets.ts",
+    "lib/mcp-hub/agent/system-prompt.ts",
+    "lib/mcp-hub/agent/request-builder.ts",
+    "lib/mcp-hub/agent/core/tool-catalog.ts",
+    "lib/mcp-hub/agent/core/session-tool-defs.ts",
+    "lib/mcp-hub/agent/core/session-schema-tools.ts",
+    "lib/mcp-hub/agent/notes.ts",
+    "lib/mcp-hub/agent/context-recall.ts",
+    "scripts/core-schema-snapshot.ts"
+  ],
+  "sourcesHash": "d888686af0d2c90862b2320683781b5c7547c9122b5533a23034f70cd40eb3b5",
+  "policies": {
+    "quality/normal": {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "search_tools",
+        "call_tool",
+        "grep_files",
+        "read_file_range",
+        "apply_patch",
+        "code_outline",
+        "code_search",
+        "code_refs",
+        "code_symbol",
+        "batch_call",
+        "fs__write_file",
+        "git__git_diff",
+        "git__git_status"
+      ],
+      "visible": 18,
+      "schemaTokens": 2278,
+      "promptTokens": 489,
+      "total": 2767
+    },
+    "quality/plan": {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "search_tools",
+        "call_tool",
+        "grep_files",
+        "read_file_range",
+        "code_outline",
+        "code_search",
+        "code_refs",
+        "code_symbol",
+        "batch_call",
+        "git__git_status"
+      ],
+      "visible": 15,
+      "schemaTokens": 1971,
+      "promptTokens": 504,
+      "total": 2475
+    },
+    "economy/normal": {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "search_tools",
+        "call_tool",
+        "grep_files",
+        "read_file_range",
+        "apply_patch",
+        "code_outline",
+        "code_search",
+        "code_refs",
+        "code_symbol",
+        "batch_call",
+        "fs__write_file",
+        "git__git_diff",
+        "git__git_status"
+      ],
+      "visible": 18,
+      "schemaTokens": 2278,
+      "promptTokens": 489,
+      "total": 2767
+    },
+    "economy/plan": {
+      "tools": [
+        "tasks__set",
+        "tasks__advance",
+        "notes__write",
+        "ask_user",
+        "recall",
+        "search_tools",
+        "call_tool",
+        "grep_files",
+        "read_file_range",
+        "code_outline",
+        "code_search",
+        "code_refs",
+        "code_symbol",
+        "batch_call",
+        "git__git_status"
+      ],
+      "visible": 15,
+      "schemaTokens": 1971,
+      "promptTokens": 504,
+      "total": 2475
+    }
+  }
+}

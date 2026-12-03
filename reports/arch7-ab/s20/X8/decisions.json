@@ -1,0 +1,9 @@
+[
+  {
+    "id": "X8",
+    "methodology": "ttl-continuation",
+    "status": "нужно больше данных",
+    "detail": "метрика continuationCacheHitRate недоступна в метриках прогона",
+    "updatedAt": "2026-11-29T07:18:53.633Z"
+  }
+]

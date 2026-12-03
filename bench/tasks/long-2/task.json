@@ -1,0 +1,8 @@
+{
+  "id": "long-2",
+  "group": "long",
+  "seed": 29,
+  "timeoutSeconds": 1800,
+  "maxIterations": 80,
+  "fixtureCommit": "b22d7ff18cab1403f432855039b094a7dcdd47cb"
+}

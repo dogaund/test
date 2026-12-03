@@ -1,0 +1,115 @@
+{
+  "descriptionMode": "compact",
+  "schemaMode": "compact",
+  "toolExposureMode": "hybrid",
+  "maxResultChars": 20000,
+  "cleanResults": true,
+  "serverAliases": true,
+  "activePreset": "custom",
+  "toolSettings": {
+    "chrome-devtools": {
+      "enabledTools": [
+        "click",
+        "evaluate_script",
+        "fill",
+        "list_console_messages",
+        "navigate_page",
+        "take_screenshot",
+        "take_snapshot"
+      ]
+    },
+    "filesystem": {
+      "enabledTools": [
+        "read_file",
+        "read_text_file",
+        "list_directory",
+        "directory_tree",
+        "search_files",
+        "write_file",
+        "edit_file",
+        "create_directory"
+      ]
+    },
+    "git": {
+      "enabledTools": [
+        "git_status",
+        "git_diff",
+        "git_diff_unstaged",
+        "git_log",
+        "git_add",
+        "git_commit",
+        "git_diff_staged",
+        "git_show"
+      ]
+    }
+  },
+  "serverEnabled": {
+    "playwright": false,
+    "chrome-devtools": true,
+    "codemod": false,
+    "zenith-mcp": false,
+    "serena": false,
+    "codebase-memory-mcp": false,
+    "context7": false,
+    "filesystem": true,
+    "git": false
+  },
+  "lazyStart": true,
+  "idleShutdownMinutes": 15,
+  "listMaxRows": 20,
+  "logSinceAuto": true,
+  "toolListShortenUnchanged": true,
+  "delegateExternalEnabled": true,
+  "noiseFilter": true,
+  "dedupResults": true,
+  "screenshotDiff": true,
+  "screenshotMaxWidth": 1024,
+  "screenshotJpegQuality": 70,
+  "search": {
+    "semanticKeepModelOnDisk": false,
+    "semanticEnabled": false
+  },
+  "bashEnabled": true,
+  "agentMaxIterations": null,
+  "llmProxy": {
+    "enabled": true,
+    "url": "127.0.0.1:55932",
+    "bypassLocalhost": true,
+    "useSystemProxy": true
+  },
+  "allowedDirectories": [
+    "/tmp/mcp-ab-kTfM21",
+    "/tmp/mcp-ab-Ak5VS4",
+    "/tmp/mcp-ab-xUsgpZ",
+    "/tmp/mcp-ab-wUzsR9",
+    "/tmp/mcp-ab-mo7hkM",
+    "/tmp/mcp-ab-JmwyqC",
+    "/tmp",
+    "/home/z/my-project/work/s21-extract/s19new"
+  ],
+  "experiments": [
+    "bash-filter",
+    "loop-guard",
+    "lazy-tools",
+    "agent-compact-tools",
+    "mask-batches",
+    "lazy-threshold",
+    "patch-syntax-check",
+    "ttl-continuation"
+  ],
+  "tokenEconomy": {
+    "revision": 4,
+    "thresholdMode": "auto",
+    "compactionEngine": "local",
+    "summary": false,
+    "defaultEnabled": false,
+    "deduplicate": true,
+    "cache": true,
+    "inTurnServerCompaction": false
+  },
+  "routerReadFirewall": true,
+  "routerDirectBudgetTokens": 12000,
+  "routerDirectBudgetCalls": 8,
+  "marathonHintIterations": 20,
+  "experimentsRevision": 3
+}

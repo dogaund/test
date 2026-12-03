@@ -1,0 +1,143 @@
+{
+  "descriptionMode": "compact",
+  "schemaMode": "compact",
+  "maxResultChars": 20000,
+  "activePreset": "optimal",
+  "search": {
+    "semanticEnabled": false
+  },
+  "toolSettings": {
+    "chrome-devtools": {
+      "enabledTools": [
+        "click",
+        "evaluate_script",
+        "fill",
+        "list_console_messages",
+        "navigate_page",
+        "take_screenshot",
+        "take_snapshot"
+      ]
+    },
+    "filesystem": {
+      "enabledTools": [
+        "read_file",
+        "read_text_file",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "search_files"
+      ]
+    },
+    "git": {
+      "enabledTools": [
+        "git_status",
+        "git_diff",
+        "git_diff_unstaged",
+        "git_log",
+        "git_add",
+        "git_commit"
+      ]
+    }
+  },
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "{{PLAYWRIGHT_ALLOWED_ORIGINS_ARGS}}"
+      ],
+      "enabled": false,
+      "maxResultChars": 40000,
+      "callTimeoutMs": 180000
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--headless",
+        "--isolated",
+        "--executablePath",
+        "/vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome",
+        "{{ALLOWED_URL_PATTERNS_ARGS}}"
+      ],
+      "enabled": true,
+      "maxResultChars": 40000,
+      "callTimeoutMs": 180000
+    },
+    "codemod": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "codemod@latest",
+        "mcp"
+      ],
+      "enabled": false
+    },
+    "zenith-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--ignore-scripts",
+        "zenith-mcp",
+        "{{ALLOWED_DIRS_ARGS}}"
+      ],
+      "enabled": true
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--project",
+        "{{ALLOWED_DIR_0}}"
+      ],
+      "enabled": false
+    },
+    "codebase-memory-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "codebase-memory-mcp"
+      ],
+      "env": {
+        "ALLOWED_DIRS": "{{ALLOWED_DIRS}}"
+      },
+      "enabled": false
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "enabled": true
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "{{ALLOWED_DIRS_ARGS}}"
+      ],
+      "enabled": true,
+      "maxResultChars": 100000,
+      "callTimeoutMs": 15000
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "mcp-server-git",
+        "--repository",
+        "{{ALLOWED_DIR_0}}"
+      ],
+      "enabled": true
+    }
+  }
+}

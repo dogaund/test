@@ -1,0 +1,11 @@
+{
+  "id": "context-cache",
+  "group": "context",
+  "variant": "cache",
+  "seed": 101,
+  "timeoutSeconds": 3600,
+  "maxIterations": 120,
+  "minIterations": 60,
+  "minFiles": 30,
+  "fixtureCommit": "0602d1ef7ac12c41575f00998075df5df5dddb3d"
+}

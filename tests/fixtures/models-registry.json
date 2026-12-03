@@ -1,0 +1,17 @@
+{
+  "nvidia": {
+    "name": "NVIDIA regression fixture (not production metadata)",
+    "models": {
+      "meta/llama-3.2-90b-vision-instruct": { "context": 128000, "output": 8192, "vision": true },
+      "z-ai/glm-5.2": { "context": 1000000, "output": 32768, "vision": false },
+      "minimaxai/minimax-m3": { "context": 196608, "output": 32768, "vision": true },
+      "nvidia/nemotron-3-super-120b-a12b": { "context": 1048576, "output": 65536, "reasoning": true, "reasoningOptions": [{ "type": "toggle" }] }
+    }
+  },
+  "groq": {
+    "name": "Groq regression fixture (not production metadata)",
+    "models": {
+      "openai/gpt-oss-20b": { "context": 131072, "output": 32768, "tools": true, "reasoning": true, "reasoningOptions": [{ "type": "effort", "values": ["low", "medium", "high"] }] }
+    }
+  }
+}

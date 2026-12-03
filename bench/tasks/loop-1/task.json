@@ -1,0 +1,9 @@
+{
+  "id": "loop-1",
+  "group": "loop",
+  "seed": 57,
+  "timeoutSeconds": 1500,
+  "maxIterations": 40,
+  "requiresBash": true,
+  "fixtureCommit": "a236e0ce591e785193baeeca3c681ed32cebddc6"
+}

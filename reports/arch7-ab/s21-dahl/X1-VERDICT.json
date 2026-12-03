@@ -1,0 +1,25 @@
+{
+  "experiment": "X1",
+  "methodology": "mask-batches",
+  "status": "удалено",
+  "reasonCode": "no-gain",
+  "medianPercent": 40.9,
+  "ci90": [
+    10.9,
+    97.6
+  ],
+  "usedTasks": [
+    "short-1",
+    "long-3",
+    "cmd-1",
+    "stress-2",
+    "long-2",
+    "stress-1",
+    "long-1",
+    "short-2",
+    "short-3"
+  ],
+  "quality_ok": true,
+  "runs": 60,
+  "note": "B=DEFAULT (с mask-batches) ДОРОЖЕ A (DEFAULT без mask-batches) на +40.9%: медиана CI90 [+10.9, +97.6] — экономия НЕ доказана, вред доказан (no-gain). mask-batches В ДЕФОЛТАХ ПЕРЕПЛАЧИВАЕТ."
+}

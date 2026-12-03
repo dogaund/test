@@ -1,0 +1,1410 @@
+{
+  "all-on:quality/single/normal": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:quality/single/plan": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:quality/persist/normal": {
+    "mode": {
+      "context": "quality",
+      "completion": "persist",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:quality/persist/plan": {
+    "mode": {
+      "context": "quality",
+      "completion": "persist",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:economy/single/normal": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": true,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": null
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:economy/single/plan": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": true,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint недоступен в режиме плана"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:economy/persist/normal": {
+    "mode": {
+      "context": "economy",
+      "completion": "persist",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": true,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": null
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:economy/persist/plan": {
+    "mode": {
+      "context": "economy",
+      "completion": "persist",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": true,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint недоступен в режиме плана"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:worker:autoCompress=true": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "file": 14000,
+        "command": 4000,
+        "browser": 3000,
+        "text": 6000
+      },
+      "phaseCheckpoint": true,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true,
+      "worker": {
+        "arrivalCaps": {
+          "file": 14000,
+          "command": 4000,
+          "browser": 3000,
+          "text": 6000
+        },
+        "window": {
+          "safety": 0.95,
+          "systemOverhead": 512,
+          "minEffective": 4096
+        },
+        "note": {
+          "budgetShare": 0.015,
+          "budgetMin": 200,
+          "budgetMax": 2000,
+          "stateShare": 0.01,
+          "stateMax": 1500,
+          "stateFrame": 16,
+          "toolsUsed": 32,
+          "filesChanged": 48,
+          "openQuestions": 8,
+          "errors": 10,
+          "decisionsKeep": 6,
+          "decisionsFoldChars": 400
+        },
+        "summary": {
+          "targetShare": 0.08,
+          "targetMin": 1500,
+          "targetMax": 12000,
+          "attempts": 2
+        },
+        "hardPasses": 2,
+        "exactCount": {
+          "hosts": [
+            "api.anthropic.com",
+            "api.openai.com"
+          ],
+          "everyIterations": 20,
+          "cooldownMs": 60000
+        }
+      }
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-on:worker:autoCompress=false": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "file": 14000,
+        "command": 4000,
+        "browser": 3000,
+        "text": 6000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 8000,
+      "deltaRead": true,
+      "skeletonGuard": true,
+      "indexSkeletons": true,
+      "worker": {
+        "arrivalCaps": {
+          "file": 14000,
+          "command": 4000,
+          "browser": 3000,
+          "text": 6000
+        },
+        "window": {
+          "safety": 0.95,
+          "systemOverhead": 512,
+          "minEffective": 4096
+        },
+        "note": {
+          "budgetShare": 0.015,
+          "budgetMin": 200,
+          "budgetMax": 2000,
+          "stateShare": 0.01,
+          "stateMax": 1500,
+          "stateFrame": 16,
+          "toolsUsed": 32,
+          "filesChanged": 48,
+          "openQuestions": 8,
+          "errors": 10,
+          "decisionsKeep": 6,
+          "decisionsFoldChars": 400
+        },
+        "summary": {
+          "targetShare": 0.08,
+          "targetMin": 1500,
+          "targetMax": 12000,
+          "attempts": 2
+        },
+        "hardPasses": 2,
+        "exactCount": {
+          "hosts": [
+            "api.anthropic.com",
+            "api.openai.com"
+          ],
+          "everyIterations": 20,
+          "cooldownMs": 60000
+        }
+      }
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint доступен только в режиме экономии токенов"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": true
+    }
+  },
+  "all-off:quality/single/normal": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:quality/single/plan": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:quality/persist/normal": {
+    "mode": {
+      "context": "quality",
+      "completion": "persist",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:quality/persist/plan": {
+    "mode": {
+      "context": "quality",
+      "completion": "persist",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "command": 8000,
+        "file": 25000,
+        "browser": 4000,
+        "text": 12000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:economy/single/normal": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:economy/single/plan": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:economy/persist/normal": {
+    "mode": {
+      "context": "economy",
+      "completion": "persist",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:economy/persist/plan": {
+    "mode": {
+      "context": "economy",
+      "completion": "persist",
+      "access": "plan"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "command": 4500,
+        "file": 18000,
+        "browser": 3000,
+        "text": 8000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false
+    },
+    "completion": {
+      "continueAcrossTurns": true,
+      "planTurn": true,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": true,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": true,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:worker:autoCompress=true": {
+    "mode": {
+      "context": "economy",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.05,
+        "resultMin": 6000,
+        "resultMax": 20000,
+        "costTrigger": true,
+        "economicHeadroom": true,
+        "manualTarget": true,
+        "upperShare": 0.6,
+        "retainFloor": "rmin",
+        "coldAbove": "retained"
+      },
+      "arrivalCaps": {
+        "file": 14000,
+        "command": 4000,
+        "browser": 3000,
+        "text": 6000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": true,
+      "automaticViews": true,
+      "compactToolSchemas": true,
+      "undersizedLeaseFallback": true,
+      "turnBudget": "median",
+      "economyMetrics": true,
+      "delegateEconomy": true,
+      "previewEconomy": true,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false,
+      "worker": {
+        "arrivalCaps": {
+          "file": 14000,
+          "command": 4000,
+          "browser": 3000,
+          "text": 6000
+        },
+        "window": {
+          "safety": 0.95,
+          "systemOverhead": 512,
+          "minEffective": 4096
+        },
+        "note": {
+          "budgetShare": 0.015,
+          "budgetMin": 200,
+          "budgetMax": 2000,
+          "stateShare": 0.01,
+          "stateMax": 1500,
+          "stateFrame": 16,
+          "toolsUsed": 32,
+          "filesChanged": 48,
+          "openQuestions": 8,
+          "errors": 10,
+          "decisionsKeep": 6,
+          "decisionsFoldChars": 400
+        },
+        "summary": {
+          "targetShare": 0.08,
+          "targetMin": 1500,
+          "targetMax": 12000,
+          "attempts": 2
+        },
+        "hardPasses": 2,
+        "exactCount": {
+          "hosts": [
+            "api.anthropic.com",
+            "api.openai.com"
+          ],
+          "everyIterations": 20,
+          "cooldownMs": 60000
+        }
+      }
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  },
+  "all-off:worker:autoCompress=false": {
+    "mode": {
+      "context": "quality",
+      "completion": "single",
+      "access": "normal"
+    },
+    "context": {
+      "curve": {
+        "resultShare": 0.12,
+        "resultMin": 16000,
+        "resultMax": 48000,
+        "costTrigger": false,
+        "economicHeadroom": false,
+        "manualTarget": false,
+        "upperShare": null,
+        "retainFloor": "fixed",
+        "coldAbove": "ceiling"
+      },
+      "arrivalCaps": {
+        "file": 14000,
+        "command": 4000,
+        "browser": 3000,
+        "text": 6000
+      },
+      "phaseCheckpoint": false,
+      "economyStage": false,
+      "automaticViews": false,
+      "compactToolSchemas": false,
+      "undersizedLeaseFallback": false,
+      "turnBudget": "fixed",
+      "economyMetrics": false,
+      "delegateEconomy": false,
+      "previewEconomy": false,
+      "clearAtLeast": 0,
+      "deltaRead": false,
+      "skeletonGuard": false,
+      "indexSkeletons": false,
+      "worker": {
+        "arrivalCaps": {
+          "file": 14000,
+          "command": 4000,
+          "browser": 3000,
+          "text": 6000
+        },
+        "window": {
+          "safety": 0.95,
+          "systemOverhead": 512,
+          "minEffective": 4096
+        },
+        "note": {
+          "budgetShare": 0.015,
+          "budgetMin": 200,
+          "budgetMax": 2000,
+          "stateShare": 0.01,
+          "stateMax": 1500,
+          "stateFrame": 16,
+          "toolsUsed": 32,
+          "filesChanged": 48,
+          "openQuestions": 8,
+          "errors": 10,
+          "decisionsKeep": 6,
+          "decisionsFoldChars": 400
+        },
+        "summary": {
+          "targetShare": 0.08,
+          "targetMin": 1500,
+          "targetMax": 12000,
+          "attempts": 2
+        },
+        "hardPasses": 2,
+        "exactCount": {
+          "hosts": [
+            "api.anthropic.com",
+            "api.openai.com"
+          ],
+          "everyIterations": 20,
+          "cooldownMs": 60000
+        }
+      }
+    },
+    "completion": {
+      "continueAcrossTurns": false,
+      "planTurn": false,
+      "limits": {
+        "maxKicks": 10,
+        "maxConsecutiveFailures": 8,
+        "maxStagnantKicks": 5,
+        "stagnantSwitchThreshold": 3,
+        "maxSameReplies": 3,
+        "maxProbesWithoutTools": 3,
+        "maxProbesPerTurn": 8
+      }
+    },
+    "access": {
+      "readOnly": false,
+      "phaseCheckpointDenial": "Phase Checkpoint выключен (методика phase-checkpoint)"
+    },
+    "prompt": {
+      "agentSystemPrompt": null,
+      "agentsGlobalFile": null,
+      "planPrompt": false,
+      "exploreScoutHint": false
+    }
+  }
+}

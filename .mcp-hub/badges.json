@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": 1794688124319,
+  "pairs": [
+    {
+      "providerId": "cerebras",
+      "model": "gpt-oss-120b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 8,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786746593377
+    },
+    {
+      "providerId": "groq",
+      "model": "llama-3.1-8b-instant",
+      "badge": "basic",
+      "axes": {
+        "p": 4,
+        "k": 4,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 0,
+        "kRu": 2,
+        "kRuDen": 3,
+        "kEn": 2,
+        "kEnDen": 3
+      },
+      "at": 1786286222523
+    },
+    {
+      "providerId": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "badge": "basic",
+      "axes": {
+        "p": 4,
+        "k": 4,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 0,
+        "kRu": 2,
+        "kRuDen": 3,
+        "kEn": 2,
+        "kEnDen": 3
+      },
+      "at": 1786545233611
+    },
+    {
+      "providerId": "groq",
+      "model": "openai/gpt-oss-120b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 8,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786545096529
+    },
+    {
+      "providerId": "groq",
+      "model": "openai/gpt-oss-20b",
+      "badge": "capable",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 4,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786262575786
+    },
+    {
+      "providerId": "groq",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 7,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786263470824
+    },
+    {
+      "providerId": "groq",
+      "model": "qwen/qwen3.6-27b",
+      "badge": "capable",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 5,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786545569741
+    },
+    {
+      "providerId": "mistral",
+      "model": "mistral-large-latest",
+      "badge": "basic",
+      "axes": {
+        "p": 4,
+        "k": 6,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 0,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786788592488
+    },
+    {
+      "providerId": "nvidia",
+      "model": "google/diffusiongemma-26b-a4b-it",
+      "badge": "basic",
+      "axes": {
+        "p": 5,
+        "k": 5,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 2,
+        "kEnDen": 3
+      },
+      "at": 1786264846204
+    },
+    {
+      "providerId": "nvidia",
+      "model": "meta/llama-3.1-8b-instruct",
+      "badge": "basic",
+      "axes": {
+        "p": 5,
+        "k": 5,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "kRu": 2,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786265312351
+    },
+    {
+      "providerId": "nvidia",
+      "model": "minimaxai/minimax-m3",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 7,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786735678053
+    },
+    {
+      "providerId": "nvidia",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 8,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786270017417
+    },
+    {
+      "providerId": "nvidia",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 8,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786270637588
+    },
+    {
+      "providerId": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 7,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786264150219
+    },
+    {
+      "providerId": "nvidia",
+      "model": "nvidia/nemotron-nano-12b-v2-vl",
+      "badge": "basic",
+      "axes": {
+        "p": 4,
+        "k": 4,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "kRu": 2,
+        "kRuDen": 3,
+        "kEn": 2,
+        "kEnDen": 3
+      },
+      "at": 1786270724741
+    },
+    {
+      "providerId": "nvidia",
+      "model": "nvidia/nvidia-nemotron-nano-9b-v2",
+      "badge": "basic",
+      "axes": {
+        "p": 5,
+        "k": 5,
+        "r": 0,
+        "pDen": 6,
+        "kDen": 6,
+        "kRu": 2,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786270854444
+    },
+    {
+      "providerId": "nvidia",
+      "model": "openai/gpt-oss-20b",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 8,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786272024766
+    },
+    {
+      "providerId": "nvidia",
+      "model": "poolside/laguna-xs-2.1",
+      "badge": "capable",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 5,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786272629057
+    },
+    {
+      "providerId": "nvidia",
+      "model": "stepfun-ai/step-3.7-flash",
+      "badge": "reference",
+      "axes": {
+        "p": 10,
+        "k": 10,
+        "r": 8,
+        "pDen": 10,
+        "kDen": 10,
+        "rDen": 8,
+        "kRu": 7,
+        "kRuDen": 7,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786288436380
+    },
+    {
+      "providerId": "nvidia",
+      "model": "z-ai/glm-5.2",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 7,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786264447894
+    },
+    {
+      "providerId": "z",
+      "model": "glm-4.7-flash",
+      "badge": "reference",
+      "axes": {
+        "p": 6,
+        "k": 6,
+        "r": 7,
+        "pDen": 6,
+        "kDen": 6,
+        "rDen": 8,
+        "kRu": 3,
+        "kRuDen": 3,
+        "kEn": 3,
+        "kEnDen": 3
+      },
+      "at": 1786747043380
+    }
+  ]
+}

@@ -1,0 +1,1223 @@
+{
+  "providers": [
+    {
+      "id": "live",
+      "label": "Live Fake",
+      "protocol": "openai",
+      "baseUrl": "http://127.0.0.1:4010/v1",
+      "apiKeyEnv": "",
+      "model": "live-model",
+      "enabled": false,
+      "freeTokens": false,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "live-model",
+          "contextTokens": 32768,
+          "enabled": true,
+          "declaredLimits": {
+            "rpm": 3
+          }
+        }
+      ],
+      "keys": [],
+      "rotation": "failover",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 32768,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 30000,
+        "maxConcurrent": 2,
+        "rpm": 3,
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "nvidia",
+      "label": "nvidia",
+      "protocol": "openai",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "minimaxai/minimax-m3",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "minimaxai/minimax-m3",
+          "contextTokens": 1000000,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "contextTokens": 1000000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "contextTokens": 1000000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 131072,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        {
+          "id": "stepfun-ai/step-3.7-flash",
+          "contextTokens": 256000,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000,
+          "reasoningEffort": "max",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "meta/llama-3.2-90b-vision-instruct",
+          "contextTokens": 128000,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "google/diffusiongemma-26b-a4b-it",
+          "contextTokens": 262144,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "meta/llama-3.1-70b-instruct",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "meta/llama-3.1-8b-instruct",
+          "contextTokens": 16000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "meta/llama-3.2-11b-vision-instruct",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "meta/llama-3.3-70b-instruct",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "mistralai/mistral-nemotron",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/ising-calibration-1.5-31b",
+          "contextTokens": 128000,
+          "enabled": true,
+          "vision": "full",
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000,
+          "supportsTools": false
+        },
+        {
+          "id": "nvidia/llama-3.1-nemoguard-8b-content-safety",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/llama-3.1-nemotron-nano-vl-8b-v1",
+          "contextTokens": 16384,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": false,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+          "contextTokens": 128000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+          "contextTokens": 131072,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "contextTokens": 256000,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "budget_tokens",
+              "min": -1,
+              "max": 32768
+            }
+          ]
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "contextTokens": 262144,
+          "enabled": true,
+          "vision": "none",
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/nemotron-3.5-content-safety",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/nemotron-mini-4b-instruct",
+          "contextTokens": 4096,
+          "enabled": false,
+          "vision": "none",
+          "maxOutputTokens": 2048,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/nemotron-nano-12b-v2-vl",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "full",
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/nvidia-nemotron-nano-9b-v2",
+          "contextTokens": 131072,
+          "enabled": false,
+          "vision": "none",
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/riva-translate-4b-instruct-v1.1",
+          "contextTokens": 8192,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/riva-translate-4b-instruct-v2",
+          "contextTokens": 8192,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "contextTokens": 128000,
+          "enabled": false,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000,
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000,
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "poolside/laguna-xs-2.1",
+          "contextTokens": 262144,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "thinkingmachines/inkling",
+          "contextTokens": 1048576,
+          "enabled": false,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "contextTokens": 1000000,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        {
+          "id": "stepfun-ai/step-5-preview",
+          "contextTokens": 1048576,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 600000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "budget_tokens",
+              "min": -1,
+              "max": 32768
+            }
+          ]
+        },
+        {
+          "id": "nvidia/nemotron-3.5-bolt-e4b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "contextTokens": 1048576,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 90000
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmsaf76rj0",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "knv002",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "full",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 200000,
+        "maxConcurrent": 2,
+        "rpm": 30,
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "google",
+      "label": "google",
+      "protocol": "openai",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "gemini-3.6-flash",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "gemini-3.6-flash",
+          "contextTokens": 1048576,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 15,
+            "rpd": 1500
+          },
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmsouw5vt0",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "full",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 60000,
+        "maxConcurrent": 2,
+        "rpm": 30,
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "groq",
+      "label": "groq",
+      "protocol": "openai",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "openai/gpt-oss-120b",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 8000,
+            "rpd": 1000,
+            "tokens-day": 200000
+          },
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "groq/compound-mini",
+          "contextTokens": 131072,
+          "enabled": false,
+          "vision": "none",
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 70000,
+            "rpd": 250
+          }
+        },
+        {
+          "id": "allam-2-7b",
+          "contextTokens": 4096,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 2048,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 6000
+          }
+        },
+        {
+          "id": "llama-3.3-70b-versatile",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 12000,
+            "rpd": 1000,
+            "tokens-day": 100000
+          }
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 16384,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 8000,
+            "rpd": 1000,
+            "tokens-day": 200000
+          },
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 8000,
+            "rpd": 1000,
+            "tokens-day": 200000
+          },
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "groq/compound",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": false,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 70000,
+            "rpd": 250
+          }
+        },
+        {
+          "id": "llama-3.1-8b-instant",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 8192,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 6000,
+            "rpd": 14400,
+            "tokens-day": 500000
+          }
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 65536,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30,
+            "tpm": 8000,
+            "rpd": 1000,
+            "tokens-day": 200000
+          },
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmrxqvytn1",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 60000,
+        "maxConcurrent": 2,
+        "rpm": 30,
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "mistral",
+      "label": "mistral",
+      "protocol": "openai",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "mistral-large-latest",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "mistral-large-latest",
+          "contextTokens": 262144,
+          "enabled": true,
+          "vision": "full",
+          "supportsTools": true,
+          "maxOutputTokens": 131072,
+          "requestTimeoutMs": 60000
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmsqi6nsr0",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "full",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 60000,
+        "maxConcurrent": 1,
+        "rpm": 30,
+        "declaredLimits": {
+          "rps": 1
+        },
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "cerebras",
+      "label": "cerebras",
+      "protocol": "openai",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "gpt-oss-120b",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "contextTokens": 131072,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 40960,
+          "requestTimeoutMs": 60000,
+          "declaredLimits": {
+            "rpm": 30
+          },
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmsqi6nsr0",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 60000,
+        "maxConcurrent": 1,
+        "rpm": 5,
+        "declaredLimits": {
+          "rpm": 5,
+          "rph": 150,
+          "rpd": 2400
+        },
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "z",
+      "label": "z",
+      "protocol": "openai",
+      "baseUrl": "https://api.z.ai/api/paas/v4",
+      "apiKeyEnv": "",
+      "apiKey": "",
+      "model": "glm-4.7-flash",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "glm-4.7-flash",
+          "contextTokens": 200000,
+          "enabled": true,
+          "vision": "none",
+          "maxOutputTokens": 4096,
+          "requestTimeoutMs": 120000
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdmsqi6nsr0",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 4096
+      },
+      "limits": {
+        "requestTimeoutMs": 120000,
+        "maxConcurrent": 1,
+        "rpm": 30,
+        "quotaWindow": "day",
+        "quotaResetHour": 0,
+        "quotaResetDay": 1,
+        "slowdownFactor": 0.4
+      },
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      }
+    },
+    {
+      "id": "triklz",
+      "label": "triklz27",
+      "protocol": "openai",
+      "baseUrl": "https://triklz27.ru/v1",
+      "apiKey": "",
+      "model": "gpt-6.1-sol",
+      "enabled": true,
+      "probes": {
+        "enabled": false,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "gpt-6.1-sol",
+          "contextTokens": 1050000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 128000,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "on",
+          "reasoningOptions": [
+            {
+              "type": "toggle"
+            }
+          ]
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "keys": [
+        {
+          "id": "ktriklz001",
+          "apiKey": "",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "dahl",
+      "label": "dahl-gonka",
+      "protocol": "openai",
+      "baseUrl": "https://inference.dahl.global/v1",
+      "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "enabled": true,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "contextTokens": 200000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": "high",
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "contextTokens": 1000000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": null,
+          "reasoningOptions": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MiniMaxAI/MiniMax-M2.7",
+          "contextTokens": 200000,
+          "enabled": true,
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000
+        }
+      ],
+      "keys": [
+        {
+          "id": "kdahl001",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kdahl002",
+          "apiKeyEnv": "",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 200000,
+        "maxOutputTokens": 32768
+      },
+      "limits": {
+        "requestTimeoutMs": 200000,
+        "maxConcurrent": 4,
+        "rpm": 30
+      }
+    }
+  ],
+  "defaults": {
+    "maxIterations": 25,
+    "maxRetries": 2,
+    "taskTimeoutMs": 600000,
+    "maxPoolConcurrency": 3
+  },
+  "pools": [
+    {
+      "id": "default",
+      "name": "LLM воркеры",
+      "role": "workers",
+      "strategy": "failover",
+      "exploreRatio": 0.15,
+      "sticky": true,
+      "warmupSuccesses": 3,
+      "enabled": true,
+      "autoCompressHistory": true,
+      "contextSoftFactor": 0.9,
+      "toolResultBudgetRatio": 0.08,
+      "summaryMinRatio": 3,
+      "noteIntervalIterations": 4,
+      "maxHoldWaitMs": 90000,
+      "budgetMode": "burst",
+      "endpoints": [
+        {
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "keyId": "kdahl001"
+        },
+        {
+          "providerId": "dahl",
+          "model": "zai-org/GLM-5.3-Flash",
+          "keyId": "kdahl001"
+        },
+        {
+          "providerId": "triklz",
+          "model": "gpt-6.1-sol",
+          "keyId": "ktriklz001"
+        }
+      ],
+      "excludedEndpoints": [
+        {
+          "providerId": "nvidia",
+          "model": "z-ai/glm-5.2",
+          "keyId": "kdmsaf76rj0"
+        }
+      ],
+      "isDefault": true
+    },
+    {
+      "id": "router",
+      "name": "ROUTER",
+      "role": "router",
+      "strategy": "adaptive-speed",
+      "exploreRatio": 0.15,
+      "sticky": true,
+      "warmupSuccesses": 3,
+      "enabled": true,
+      "autoCompressHistory": true,
+      "contextSoftFactor": 0.9,
+      "toolResultBudgetRatio": 0.08,
+      "summaryMinRatio": 3,
+      "noteIntervalIterations": 4,
+      "maxHoldWaitMs": 60000,
+      "budgetMode": "burst",
+      "endpoints": [
+        {
+          "providerId": "groq",
+          "model": "openai/gpt-oss-120b",
+          "keyId": "kdmrxqvytn1"
+        },
+        {
+          "providerId": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "keyId": "kdmsaf76rj0"
+        },
+        {
+          "providerId": "cerebras",
+          "model": "gpt-oss-120b",
+          "keyId": "kdmsqi6nsr0"
+        }
+      ],
+      "excludedEndpoints": [],
+      "isDefault": false
+    },
+    {
+      "id": "vision",
+      "name": "VISION",
+      "role": "vision",
+      "strategy": "adaptive-speed",
+      "exploreRatio": 0.15,
+      "sticky": true,
+      "warmupSuccesses": 3,
+      "enabled": true,
+      "autoCompressHistory": true,
+      "contextSoftFactor": 0.9,
+      "toolResultBudgetRatio": 0.08,
+      "summaryMinRatio": 3,
+      "noteIntervalIterations": 4,
+      "maxHoldWaitMs": 60000,
+      "budgetMode": "burst",
+      "endpoints": [
+        {
+          "providerId": "google",
+          "model": "gemini-3.6-flash",
+          "keyId": "kdmsouw5vt0"
+        }
+      ],
+      "excludedEndpoints": [],
+      "isDefault": false
+    }
+  ],
+  "probes": {
+    "enabled": true,
+    "intervalMs": 60000,
+    "maxIntervalMs": 900000,
+    "stabilityPct": 25,
+    "prompt": "hi"
+  }
+}

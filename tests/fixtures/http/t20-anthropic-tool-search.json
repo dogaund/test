@@ -1,0 +1,15 @@
+{
+  "provenance": "synthetic protocol fixture based on official tool-search documentation; not a recording and not proof of cache savings",
+  "documentation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+  "response": {
+    "content": [
+      {"type":"text","text":"Searching tools."},
+      {"type":"server_tool_use","id":"srvtoolu_search","name":"tool_search_tool_regex","input":{"pattern":"weather"}},
+      {"type":"tool_search_tool_result","tool_use_id":"srvtoolu_search","content":{"type":"tool_search_tool_search_result","tool_references":[{"type":"tool_reference","tool_name":"weather__lookup"}]}},
+      {"type":"text","text":"Found it."},
+      {"type":"tool_use","id":"toolu_weather","name":"weather__lookup","input":{"city":"Paris"}}
+    ],
+    "stop_reason":"tool_use",
+    "usage":{"input_tokens":120,"output_tokens":30}
+  }
+}
