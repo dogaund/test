@@ -1,0 +1,36 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X6/X6.runs.json) — запуск с нуля
+{"experiment":"X6","task":"long-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X6","interimAfterRep":0,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":4,"stop":false}
+{"experiment":"X6","task":"short-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"short-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"cmd-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"cmd-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"stress-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-4","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X6","task":"long-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
