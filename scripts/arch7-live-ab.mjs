@@ -445,7 +445,10 @@ function aggregate(runs, experiment, provider, providers = [provider]) {
     }
     const { percents } = pairedPercentsByTask(perTaskMedian(secA), perTaskMedian(secB))
     const med = percents.length ? percents.slice().sort((a, b) => a - b)[Math.floor(percents.length / 2)] : null
-    secondaryWorsened = med !== null && med > 0
+    // Гард по токенам (X3/X6/X10): методика, улучшившая основную метрику,
+    // не принимается, если парная медиана эффективных токенов выросла больше
+    // допуска guardTolerancePercent (по умолчанию 0 — как у X11).
+    secondaryWorsened = med !== null && med > (experiment.rule.guardTolerancePercent ?? 0)
   }
   return { medianA, medianB, solvedByTaskA: solvedA, solvedByTaskB: solvedB, groupOfTask, guardStopIndex, totalTasks: Object.keys(groupOfTask).length, secondaryWorsened, servedByMismatches, mismatchExamples }
 }
@@ -529,6 +532,13 @@ function selfCheckNewMetricBranches() {
   const x11 = EXPERIMENTS.find(e => e.id === "X11")
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate не хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
+  // Токенный гард X3/X6/X10: выигрыш по основной метрике, но рост
+  // эффективных токенов сверх допуска -> удалено.
+  for (const id of ["X3", "X6", "X10"]) {
+    const x = EXPERIMENTS.find(e => e.id === id)
+    cases.push([`${id} основная метрика лучше, токены не выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
+    cases.push([`${id} основная метрика лучше, токены выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
+  }
   let failed = 0
   for (const [label, got, want] of cases) {
     const ok = got === want
