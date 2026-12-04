@@ -527,6 +527,10 @@ export function classifyError(svc: DelegateService, err: unknown): ProviderHealt
       if (isProviderBusy429(err)) return "provider-busy"
       return isQuota429(svc, err) ? "quota" : "rate-limited"
     }
+    // 2026-12-04 (klio, баланс $1 на ключ): 402 / «insufficient balance|credits|funds» —
+    // исчерпан баланс КЛЮЧА. Это quota (ключ выводится из ротации надолго), а не
+    // «error»: иначе ротация три раза подряд бьётся в пустой ключ и копит страйки.
+    if (err.status === 402 || /insufficient[_ ](balance|credits?|funds|quota)/i.test(err.message)) return "quota"
     if (err.status === 401) return "no-key"
     if (err.status === 403) return isAuthLike403(err.message) ? "no-key" : "blocked"
     // Д85 (dahl, живой прогон s21): 503 «all hosts are at capacity» / «every host

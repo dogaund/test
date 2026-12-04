@@ -1,6 +1,8 @@
 name: ab-klio
 # Живой A/B на klio (DeepSeek V4.1 Flash, 10 ключей HUB_KEY_KILO_*, без кэша промпта): методики, не зависящие от кэша.
-# Параллельно с ab-dahl (другой провайдер, свой X0). Эксперименты строго по одному (--lanes 1).
+# Параллельно с ab-dahl (другой провайдер, свой X0). Здесь только X0 (A/A-калибровка);
+# когда X0 готов, звено запускает ab-klio-matrix.yml — остальные методики
+# параллельно, по задаче на методику (внутри каждой --lanes 1).
 # Задача GitHub живёт ≤6 ч, поэтому прогон идёт цепочкой: каждые ~5.5 ч
 # результаты сохраняются в ветку ab-results, и workflow перезапускает сам себя;
 # очередь пропускает готовые эксперименты и докатывает прерванный (--resume).
@@ -37,7 +39,11 @@ env:
   AB_PROVIDER: klio
   AB_CFG_SUFFIX: klio
   AB_LIVE_BRANCH: ab-live-klio
-  AB_QUEUE: "X0 X2 X6 X3 X10 X4 X11 X5"
+  AB_QUEUE: "X0"
+  # бюджет-гард: оценка расхода по токенам × тариф klio DeepSeek V4.1 Flash
+  AB_PRICE_IN: "0.036"
+  AB_PRICE_OUT: "0.50"
+  AB_BUDGET_USD: "1.5"
 jobs:
   ab:
     runs-on: ubuntu-latest
@@ -80,15 +86,14 @@ jobs:
           git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "ab-klio chain ${{ inputs.chain }}" || true
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ab-results-klio
       - name: next chain link
-        # не перезапускать цепочку, если звено отменили вручную
+        # не перезапускать цепочку, если звено отменили вручную или сработал бюджет-гард
         if: ${{ !cancelled() }}
         run: |
-          n=0
-          for x in $AB_QUEUE; do
-            [ -f "$OUT/$x/$x.result.json" ] || [ -f "$OUT/$x/X9.result.json" ] || n=$((n+1))
-          done
-          echo "not done: $n"
-          if [ "$n" -gt 0 ] && [ "${{ inputs.chain }}" -lt 40 ]; then
+          if [ -f "$OUT/BUDGET_STOP" ]; then echo "BUDGET_STOP: $(cat "$OUT/BUDGET_STOP")"; exit 0; fi
+          if [ -f "$OUT/X0/X0.result.json" ]; then
+            echo "X0 готов → матрица"
+            gh workflow run ab-klio-matrix.yml -f chain=1 --ref main
+          elif [ "${{ inputs.chain }}" -lt 40 ]; then
             gh workflow run ab-klio.yml -f chain=$(( ${{ inputs.chain }} + 1 )) --ref main
           fi
         env:

@@ -33,5 +33,6 @@
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
     }
-  }
+  },
+  "cacheFreeOnly": true
 }

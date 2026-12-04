@@ -1,0 +1,124 @@
+name: ab-klio-matrix
+# Живой A/B на klio после X0: методики ПАРАЛЛЕЛЬНО, одна задача на методику
+# (свой раннер, свой хаб, внутри строго --lanes 1 — руки чередуются как раньше).
+# Все 10 ключей в каждой задаче, ротация adaptive-speed: расход расползается
+# ровно (замер 2026-12-04: 24 параллельных запроса на одном ключе без ошибок).
+# Калибровка — X0 из ветки ab-results-klio. Результаты каждой методики — в своей
+# ветке ab-results-klio-<X>, пульс — ab-live-klio-<X>. Цепочка: звено ≤5.5 ч,
+# следующее звено перезапускает только недоделанные методики.
+on:
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "номер звена цепочки"
+        default: "1"
+      exps:
+        description: "методики (JSON-массив)"
+        default: '["X2","X6","X3","X10","X4","X11","X5"]'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ab-klio-matrix
+  cancel-in-progress: false
+env:
+  OUT: reports/arch7-ab/ci-klio
+  ARCH7_AB_INTER_RUN_DELAY_MS: "5000"
+  ARCH7_AB_INFRA_RETRY_DELAY_MS: "30000"
+  MCP_HUB_FORCED_MODEL_WAIT_MS: "240000"
+  MCP_HUB_BUSY_RETRY_MS: "240000"
+  MCP_HUB_POOL_BUSY_MAX_BACKOFF_MS: "15000"
+  HUB_KEY_KILO_1: ${{ secrets.HUB_KEY_KILO_1 }}
+  HUB_KEY_KILO_2: ${{ secrets.HUB_KEY_KILO_2 }}
+  HUB_KEY_KILO_3: ${{ secrets.HUB_KEY_KILO_3 }}
+  HUB_KEY_KILO_4: ${{ secrets.HUB_KEY_KILO_4 }}
+  HUB_KEY_KILO_5: ${{ secrets.HUB_KEY_KILO_5 }}
+  HUB_KEY_KILO_6: ${{ secrets.HUB_KEY_KILO_6 }}
+  HUB_KEY_KILO_7: ${{ secrets.HUB_KEY_KILO_7 }}
+  HUB_KEY_KILO_8: ${{ secrets.HUB_KEY_KILO_8 }}
+  HUB_KEY_KILO_9: ${{ secrets.HUB_KEY_KILO_9 }}
+  HUB_KEY_KILO_10: ${{ secrets.HUB_KEY_KILO_10 }}
+  AB_PROVIDER: klio
+  AB_CFG_SUFFIX: klio
+  AB_PRICE_IN: "0.036"
+  AB_PRICE_OUT: "0.50"
+  # потолок расхода на методику (накопительно по звеньям): 1.5 (X0) + 7 × 1.1 = 9.2 из $10
+  AB_BUDGET_USD: "1.1"
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        exp: ${{ fromJSON(inputs.exps) }}
+    env:
+      AB_QUEUE: ${{ matrix.exp }}
+      AB_LIVE_BRANCH: ab-live-klio-${{ matrix.exp }}
+      RES_BRANCH: ab-results-klio-${{ matrix.exp }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: only klio
+        run: |
+          node -e 'const fs=require("fs");const p="llm-providers.json";const j=JSON.parse(fs.readFileSync(p));for(const x of j.providers)x.enabled=x.id==="klio";fs.writeFileSync(p,JSON.stringify(j,null,2))'
+      - name: restore X0 calibration and previous results
+        run: |
+          mkdir -p "$OUT"
+          git fetch --depth=1 origin ab-results-klio
+          git --work-tree="$OUT" checkout origin/ab-results-klio -- X0
+          git reset -q
+          test -f "$OUT/X0/X0.result.json"
+          if git fetch --depth=1 origin "$RES_BRANCH" 2>/dev/null; then
+            git --work-tree="$OUT" checkout "origin/$RES_BRANCH" -- . || true
+            git reset -q
+          fi
+          ls -R "$OUT" | head -50
+      - run: pnpm build
+      - name: queue (one methodology, health-gate)
+        run: |
+          set +e
+          chmod +x scripts/ci-ab-queue-dahl.sh
+          timeout 325m scripts/ci-ab-queue-dahl.sh "$OUT"
+          true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AB_CHAIN: ${{ inputs.chain }}
+      - name: save results
+        if: always()
+        run: |
+          mkdir -p "$OUT/logs-${{ matrix.exp }}-chain-${{ inputs.chain }}" && cp -r logs/. "$OUT/logs-${{ matrix.exp }}-chain-${{ inputs.chain }}/" 2>/dev/null || true
+          cd "$OUT"
+          rm -rf X0 .git
+          git init -q && git checkout -q -b "$RES_BRANCH"
+          git add -A
+          git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "ab-klio ${{ matrix.exp }} chain ${{ inputs.chain }}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RES_BRANCH"
+  next:
+    needs: ab
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: next chain link (only unfinished, not budget-stopped)
+        run: |
+          left=()
+          for x in $(echo '${{ inputs.exps }}' | jq -r '.[]'); do
+            d=/tmp/r-$x; rm -rf $d; mkdir -p $d
+            if git fetch --depth=1 origin "ab-results-klio-$x" 2>/dev/null; then
+              git --work-tree=$d checkout FETCH_HEAD -- . 2>/dev/null; git reset -q
+            fi
+            if [ -f "$d/$x/$x.result.json" ]; then echo "$x готов"; continue; fi
+            if [ -f "$d/BUDGET_STOP" ]; then echo "$x BUDGET_STOP: $(cat $d/BUDGET_STOP)"; continue; fi
+            left+=("\"$x\"")
+          done
+          echo "not done: ${left[*]}"
+          if [ ${#left[@]} -gt 0 ] && [ "${{ inputs.chain }}" -lt 40 ]; then
+            exps="[$(IFS=,; echo "${left[*]}")]"
+            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

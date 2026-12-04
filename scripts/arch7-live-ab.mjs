@@ -176,7 +176,14 @@ const DEFAULT_PROVIDERS = [
   { id: "anthropic-direct", supportsCache: true, cache: { write: { k: 1.25, ttlMinutes: 5 }, read: { k: 0.1 } } },
   { id: "openai-compatible-nim", supportsCache: false, cache: null },
 ]
-function validateProviders(providers, { requireLive }) {
+function validateProviders(providers, { requireLive, cacheFreeOnly = false }) {
+  // Ревизия 2026-12-04 (klio): прогон на одном провайдере БЕЗ кэша допустим
+  // только явным cacheFreeOnly: true в конфиге — методики очереди klio от кэша
+  // не зависят, а §8.3 (сравнение с кэшем) покрывает очередь dahl.
+  if (cacheFreeOnly && Array.isArray(providers) && providers.length >= 1) {
+    if (providers.some(p => p.supportsCache)) throw new Error("cacheFreeOnly: у провайдеров не должно быть supportsCache=true")
+    return providers
+  }
   if (!Array.isArray(providers) || providers.length < 2) {
     if (requireLive) throw new Error("ТЗ §8.3: нужно минимум два провайдера (с кэшем префикса и без)")
     return DEFAULT_PROVIDERS
@@ -656,7 +663,7 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
   const experiment = EXPERIMENTS.find(e => e.id === experimentId)
   if (!experiment) throw new Error(`Неизвестный эксперимент ${experimentId}; допустимые: ${EXPERIMENTS.map(e => e.id).join(", ")}`)
   if (!config.arms?.A?.command || !config.arms?.B?.command) throw new Error("Нужны config.arms.A.command и config.arms.B.command (по образцу bench/README.md)")
-  const providers = validateProviders(config.providers, { requireLive: true })
+  const providers = validateProviders(config.providers, { requireLive: true, cacheFreeOnly: config.cacheFreeOnly === true })
   const primaryProvider = providers.find(p => p.supportsCache) ?? providers[0]
   // S21, Д4 (предохранитель): основная метрика эксперимента должна быть
   // ДОСТИЖИМОЙ у обеих рук ДО запуска. Для X11 (verifyOutputTokens) это значит,
@@ -884,7 +891,7 @@ function pairTokenPercents(runs, providers) {
 async function recomputeExperiment(config, experimentId, sourceDir, tasks, destination) {
   const experiment = EXPERIMENTS.find(e => e.id === experimentId)
   if (!experiment) throw new Error(`Неизвестный эксперимент ${experimentId}`)
-  const providers = validateProviders(config.providers, { requireLive: true })
+  const providers = validateProviders(config.providers, { requireLive: true, cacheFreeOnly: config.cacheFreeOnly === true })
   const primaryProvider = providers.find(p => p.supportsCache) ?? providers[0]
   const runsPath = resolve(sourceDir, `${experimentId}.runs.json`)
   if (!existsSync(runsPath)) throw new Error(`--recompute: нет ${runsPath}`)
