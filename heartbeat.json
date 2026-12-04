@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T22:27:31.190Z",
+  "run": "47423512416",
+  "chain": "1",
+  "experiments": {
+    "X0": {
+      "runs": 139,
+      "classes": {
+        "ok": 137,
+        "model": 1,
+        "harness": 1
+      },
+      "done": false
+    }
+  },
+  "spendUsd": "1.0316",
+  "budgetUsd": "1.5",
+  "budgetStop": false,
+  "http402": 0,
+  "lastQueueLine": "[queue] X0 старт (попытка 0) 12-04T21:12:10"
+}
