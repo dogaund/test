@@ -33,15 +33,15 @@ export const EXPERIMENTS = [
   { id: "X1", methodology: "mask-batches", hypothesis: "Маскирование пачками (clearAtLeast 8K) против по-шаговой замены; вариант «по возрасту» (последние 10 результатов целиком)", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", requires: { promptCache: true }, rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
   { id: "X2", methodology: "lazy-threshold", hypothesis: "Пороговый lazy-tools (ядро всегда, отложено > 10K) против текущего", metric: "токены на long-1 и short", threshold: "long-1 не хуже Q; short −30%", rule: { kind: "splitTaskGroups", groups: [{ match: (taskId) => taskId === "long-1", percent: 0, label: "long-1", minTasks: 1 }, { match: (taskId, group) => group === "short", percent: -30, label: "short" }] } },
   { id: "X3", methodology: "repo-map-state", hypothesis: "repo_map (PageRank, 1K) в <state> в начале задачи", metric: "разведочные вызовы до первой правки, токены", threshold: "−15% разведочных вызовов", rule: { kind: "pairedPercent", percent: -15, metricKey: "explorationCallsBeforeFirstEdit", secondary: "effectiveInputTokens", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
-  { id: "X4", methodology: "script-tools", hypothesis: "Скрипт вызывает инструменты (песочница) для цепочек ≥ 3 чтений", metric: "токены на задачах разведки", threshold: "−25%, 0 нарушений guards", rule: { kind: "pairedPercent", percent: -25, requireZero: "guardViolations" } },
-  { id: "X5", methodology: "read-window-200", hypothesis: "Окно read_file_range 120 против 200 строк", metric: "доля решённых, повторные чтения", threshold: "не-ухудшение, токены −5%", rule: { kind: "nonInferiorityPlusPercent", percent: -5, secondaryMetricKey: "rereads" } },
+  { id: "X4", methodology: "script-tools", hypothesis: "Скрипт вызывает инструменты (песочница), когда результат чтений нужен отфильтрованным/агрегированным (ревизия 2026-12-04: не по счётчику ≥ 3 чтений)", metric: "токены на задачах разведки", threshold: "−25%, 0 нарушений guards", rule: { kind: "pairedPercent", percent: -25, requireZero: "guardViolations" } },
+  { id: "X5", methodology: "read-window-200", hypothesis: "Окно read_file_range 120 против 200 строк (низкий приоритет: опубликованный оптимум SWE-agent ≈ 100 строк; кандидат на замену — окно по границам символа)", metric: "доля решённых, повторные чтения", threshold: "не-ухудшение, токены −5%", rule: { kind: "nonInferiorityPlusPercent", percent: -5, secondaryMetricKey: "rereads" } },
   { id: "X6", methodology: "patch-syntax-check", hypothesis: "apply_patch с проверкой синтаксиса", metric: "доля неудачных правок, итерации", threshold: "−20% неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "failedEditRate", secondary: "iterations", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X7", methodology: "phase-effort", hypothesis: "Усилие по фазам (low на разведке)", metric: "выходные и reasoning-токены", threshold: "−15% при не-ухудшении", requires: { reasoningEffort: true }, rule: { kind: "pairedPercent", percent: -15, metricKey: "outputPlusReasoningTokens" } },
-  { id: "X8", methodology: "ttl-continuation", hypothesis: "Автопродолжение в пределах TTL", metric: "доля попаданий в кэш у продолжений", threshold: "≥ 90% попаданий", requires: { promptCache: true }, rule: { kind: "rateThreshold", metricKey: "continuationCacheHitRate", minRate: 0.9, minContinuations: 20, minTasks: 4 } },
+  { id: "X8", methodology: "ttl-continuation", hypothesis: "Автопродолжение в пределах TTL", metric: "доля попаданий в кэш у продолжений", threshold: "≥ 90% попаданий и прирост к A, токены не выше A +5%", requires: { promptCache: true }, rule: { kind: "rateThreshold", metricKey: "continuationCacheHitRate", minRate: 0.9, minContinuations: 20, minTasks: 4, guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X9", methodology: ["explore-scout", "phase-checkpoint"], hypothesis: "explore-scout и phase-checkpoint вживую (каждый отдельно)", metric: "токены и доля решённых на long-задачах", threshold: "удалить при экономии < 10%", requires: { promptCache: true }, rule: { kind: "freezeOrRemove", percent: -10, scope: "long" } },
   { id: "X10", methodology: "structural-grep", hypothesis: "Структурный поиск ast-grep как режим grep_files", metric: "разведочные вызовы, токены на рефакторинге", threshold: "−15% разведочных вызовов", rule: { kind: "pairedPercent", percent: -15, metricKey: "explorationCallsBeforeFirstEdit", secondary: "effectiveInputTokens", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
-  { id: "X11", methodology: null, hypothesis: "Хук PostToolBatch с линтером вместо проверки после каждой правки", metric: "итерации «правка → проверка», токены вывода", threshold: "−20% вывода проверок без роста неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "verifyOutputTokens", guardMetricKey: "failedEditRate" } },
-  { id: "X12", methodology: null, hypothesis: "Режим E против Q после 7.6", metric: "эффективные оплачиваемые токены", threshold: "E −15% при не-ухудшении, иначе ось Q/E удаляется", rule: { kind: "pairedPercent", percent: -15, removalMeaning: "ось Q/E удаляется" } },
+  { id: "X11", methodology: null, hypothesis: "Гибрид: синтаксис-проверка каждой правки (patch-syntax-check, обе руки) + линтер хуком PostToolBatch вместо проверки после каждой правки", metric: "итерации «правка → проверка», токены вывода", threshold: "−20% вывода проверок без роста неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "verifyOutputTokens", guardMetricKey: "failedEditRate" } },
+  { id: "X12", methodology: null, hypothesis: "Режим E против Q после 7.6", metric: "эффективные оплачиваемые токены", threshold: "справочно: точка кривой «стоимость/качество» E против Q, не кандидат на удаление (ревизия 2026-12-04)", rule: { kind: "pairedPercent", percent: -15, frameOnly: true } },
 ]
 
 /* ------------------------------------------------------------------------ *
@@ -663,7 +663,7 @@ export function decideExperiment(experiment, ctx) {
       const guardOk = rule.requireZero ? (ctx.extra?.[rule.requireZero] ?? 0) === 0 : true
       const secondaryGuardOk = rule.guardMetricKey ? !(ctx.extra?.secondaryWorsened === true) : true
       if (status === "принято" && (!quality.ok || !guardOk || !secondaryGuardOk)) status = "удалено"
-      return { ...base, status, economy, guardOk, secondaryGuardOk, note: rule.removalMeaning && status === "удалено" ? rule.removalMeaning : undefined }
+      return { ...base, status, economy, guardOk, secondaryGuardOk, note: rule.frameOnly ? "справочно: рамка стоимость/качество, решение по оси не выносится" : rule.removalMeaning && status === "удалено" ? rule.removalMeaning : undefined }
     }
     case "splitTaskGroups": {
       const perGroup = {}
@@ -698,11 +698,14 @@ export function decideExperiment(experiment, ctx) {
       if (stats.A.requests < minRequests || stats.B.requests < minRequests || stats.pairedTasks < minTasks) {
         return { ...base, status: "нужно больше данных", reasonCode: "no-continuations", reason: `продолжений A=${stats.A.requests}, B=${stats.B.requests} (нужно ≥ ${minRequests} в каждой руке), парных задач ${stats.pairedTasks} (нужно ≥ ${minTasks})`, rate, minRate: rule.minRate, continuationCache: stats }
       }
-      const accepted = rate >= rule.minRate && stats.diffLower !== null && stats.diffLower > 0
-      const removed = rate < rule.minRate && stats.diffUpper !== null && stats.diffUpper <= 0
+      // Ревизия методик 2026-12-04: попадания в кэш — не цель сами по себе;
+      // продолжение, оплаченное ростом эффективных токенов сверх допуска, не принимается.
+      const secondaryGuardOk = rule.guardMetricKey ? !(ctx.extra?.secondaryWorsened === true) : true
+      const accepted = rate >= rule.minRate && stats.diffLower !== null && stats.diffLower > 0 && secondaryGuardOk
+      const removed = (rate < rule.minRate && stats.diffUpper !== null && stats.diffUpper <= 0) || !secondaryGuardOk
       const status = accepted ? "принято" : removed ? "удалено" : "нужно больше данных"
       const reasonCode = accepted ? "accepted" : removed ? "no-gain" : "inconclusive-ci"
-      return { ...base, status, reasonCode, rate, minRate: rule.minRate, continuationCache: stats }
+      return { ...base, status, reasonCode: !secondaryGuardOk ? "token-guard" : reasonCode, rate, minRate: rule.minRate, continuationCache: stats, secondaryGuardOk }
     }
     case "freezeOrRemove": {
       // X9: metric/scope — «токены и доля решённых НА LONG-ЗАДАЧАХ» (ТЗ §8.3) —

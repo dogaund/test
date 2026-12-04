@@ -1101,6 +1101,116 @@
         "maxConcurrent": 4,
         "rpm": 30
       }
+    },
+    {
+      "id": "klio",
+      "label": "klio",
+      "protocol": "openai",
+      "baseUrl": "https://api.klio.tech/v1",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "enabled": false,
+      "freeTokens": false,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "contextTokens": 1000000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": null
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "contextTokens": 200000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000
+        }
+      ],
+      "keys": [
+        {
+          "id": "kklio001",
+          "apiKeyEnv": "HUB_KEY_KILO_1",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio002",
+          "apiKeyEnv": "HUB_KEY_KILO_2",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio003",
+          "apiKeyEnv": "HUB_KEY_KILO_3",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio004",
+          "apiKeyEnv": "HUB_KEY_KILO_4",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio005",
+          "apiKeyEnv": "HUB_KEY_KILO_5",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio006",
+          "apiKeyEnv": "HUB_KEY_KILO_6",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio007",
+          "apiKeyEnv": "HUB_KEY_KILO_7",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio008",
+          "apiKeyEnv": "HUB_KEY_KILO_8",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio009",
+          "apiKeyEnv": "HUB_KEY_KILO_9",
+          "apiKey": "",
+          "enabled": true
+        },
+        {
+          "id": "kklio010",
+          "apiKeyEnv": "HUB_KEY_KILO_10",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 1000000,
+        "maxOutputTokens": 32768
+      },
+      "limits": {
+        "requestTimeoutMs": 200000,
+        "maxConcurrent": 6,
+        "rpm": 60
+      }
     }
   ],
   "defaults": {

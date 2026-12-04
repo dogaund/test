@@ -46,7 +46,8 @@ export function buildRunScriptTool(): ExposedTool {
     name: RUN_SCRIPT_TOOL_NAME,
     description:
       "Run a short async JavaScript snippet that chains READ-ONLY tool calls in a sandbox and returns only what you print — " +
-      "use for 3+ dependent reads (grep → read ranges → outline). API: `await tools.call(name, args)` → text; `print(...)`. " +
+      "use it when you need only a filtered or aggregated result of several reads (count matches, pick lines, compare files) — " +
+      "not when you need to read the file contents yourself. API: `await tools.call(name, args)` → text; `print(...)`. " +
       "No require/process/eval; writes and shell are rejected; ≤ 30 calls, 30 s.",
     inputSchema: {
       type: "object",

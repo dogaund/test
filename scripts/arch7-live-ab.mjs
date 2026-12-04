@@ -525,6 +525,7 @@ function selfCheckNewMetricBranches() {
   cases.push(["X8 B=0.95, B−A CI > 0", decideExperiment(x8, { ...baseCtx, extra: { continuationCache: cc(0.4, 0.95, 0.3, 0.7) } }).status, "принято"])
   cases.push(["X8 B=0.95, но A тоже 0.95 (свойство провайдера)", decideExperiment(x8, { ...baseCtx, extra: { continuationCache: cc(0.95, 0.95, -0.05, 0.05) } }).status, "нужно больше данных"])
   cases.push(["X8 B=0.5, B−A CI ≤ 0", decideExperiment(x8, { ...baseCtx, extra: { continuationCache: cc(0.6, 0.5, -0.2, -0.01) } }).status, "удалено"])
+  cases.push(["X8 B=0.95, B−A CI > 0, но токены выросли > 5%", decideExperiment(x8, { ...baseCtx, extra: { continuationCache: cc(0.4, 0.95, 0.3, 0.7), secondaryWorsened: true } }).status, "удалено"])
   cases.push(["X8 мало продолжений", decideExperiment(x8, { ...baseCtx, extra: { continuationCache: cc(0.4, 0.95, 0.3, 0.7, 3) } }).status, "нужно больше данных"])
   // X11: −20% verifyOutputTokens без роста failedEditRate -> принято;
   // тот же выигрыш по verifyOutputTokens, но рост failedEditRate -> удалено

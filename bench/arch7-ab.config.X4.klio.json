@@ -1,0 +1,37 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X4 script-tools: A=DEFAULT, B=DEFAULT+script-tools (run_script в песочнице node:vm). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts (ExperimentTools.handles/runScript).",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,script-tools"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  }
+}

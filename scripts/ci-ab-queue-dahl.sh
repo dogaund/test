@@ -4,7 +4,15 @@
 # проверкой ненулевых токенов), авто-unblock dahl, паузы между прогонами.
 # Готовые методики (<out>/<X>.result.json) пропускаются, прерванные
 # докатываются по --resume. Вызов: scripts/ci-ab-queue-dahl.sh <OUT>
+# Параметры (ревизия 2026-12-04, вторая очередь на klio):
+#   AB_PROVIDER     — провайдер для unblock (dahl | klio), по умолчанию dahl
+#   AB_CFG_SUFFIX   — суффикс конфигов bench/arch7-ab.config.<X>.<suffix>.json
+#   AB_LIVE_BRANCH  — ветка пульса (ab-live | ab-live-klio)
+#   AB_QUEUE        — порядок методик через пробел (X0 всегда первым)
 set -u
+AB_PROVIDER="${AB_PROVIDER:-dahl}"
+AB_CFG_SUFFIX="${AB_CFG_SUFFIX:-dahl}"
+AB_LIVE_BRANCH="${AB_LIVE_BRANCH:-ab-live}"
 OUT="${1:-reports/arch7-ab/ci-dahl}"
 HUB=http://127.0.0.1:3000
 mkdir -p "$OUT" logs
@@ -29,9 +37,9 @@ heartbeat () {
       for(const x of fs.readdirSync(d)){const f=path.join(d,x,x+".runs.json");if(!fs.existsSync(f))continue;const r=JSON.parse(fs.readFileSync(f));const c={};for(const e of r)c[e.failureClass]=(c[e.failureClass]||0)+1;out.experiments[x]={runs:r.length,classes:c,done:fs.existsSync(path.join(d,x,x+".result.json"))||fs.existsSync(path.join(d,x,"X9.result.json"))}}
       try{const q=fs.readFileSync(path.join(d,"queue.log"),"utf8").trim().split("\n");out.lastQueueLine=q[q.length-1]}catch{}
       fs.writeFileSync(path.join(d,"heartbeat.json"),JSON.stringify(out,null,2))' "$d" 2>/dev/null
-    (cd "$d" && git init -q && git checkout -q -b ab-live && git add -A && \
+    (cd "$d" && git init -q && git checkout -q -b "$AB_LIVE_BRANCH" && git add -A && \
       git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "heartbeat $(date -u +%FT%TZ)" && \
-      git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ab-live) >/dev/null 2>&1
+      git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$AB_LIVE_BRANCH") >/dev/null 2>&1
     sleep 600
   done
 }
@@ -53,7 +61,7 @@ ensure_hub () {
 
 unblock () {
   curl -s -X POST -H "Content-Type: application/json" -d '{}' --max-time 8 \
-    "$HUB/api/llm-providers/dahl/unblock" >/dev/null 2>&1 || true
+    "$HUB/api/llm-providers/$AB_PROVIDER/unblock" >/dev/null 2>&1 || true
 }
 
 health_gate () { # $1 config $2 experiment $3 extra
@@ -100,13 +108,18 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
   sleep 10
 }
 
-# Порядок: X0 (калибровка нужна всем остальным) → X2 → X7 → X9a/b → X1 → X3…X12 → X8.
-run_exp arch7-ab.config.X0.dahl.json  X0 X0 "--reps 5"
-run_exp arch7-ab.config.X2.dahl.json  X2 X2 "--reps 5"
-run_exp arch7-ab.config.X7.dahl.json  X7 X7
-run_exp arch7-ab.config.X9-explore-scout.dahl.json    X9 X9-explore-scout    "--methodology explore-scout"
-run_exp arch7-ab.config.X9-phase-checkpoint.dahl.json X9 X9-phase-checkpoint "--methodology phase-checkpoint"
-for x in X1 X3 X4 X5 X6 X10 X11 X12 X8; do
-  run_exp "arch7-ab.config.$x.dahl.json" "$x" "$x"
+# Порядок по умолчанию (dahl, ревизия 2026-12-04): методики без кэша ушли
+# в очередь klio; на dahl остаются зависящие от кэша/reasoning:
+# X0 → X7 → X9a/b → X1 → X8 → X12 (X12 — справочная рамка, последней).
+AB_QUEUE="${AB_QUEUE:-X0 X7 X9-explore-scout X9-phase-checkpoint X1 X8 X12}"
+for x in $AB_QUEUE; do
+  cfg="arch7-ab.config.$x.$AB_CFG_SUFFIX.json"
+  case "$x" in
+    X0) run_exp "$cfg" X0 X0 "--reps 5" ;;
+    X2) run_exp "$cfg" X2 X2 "--reps 5" ;;
+    X9-explore-scout)    run_exp "$cfg" X9 X9-explore-scout    "--methodology explore-scout" ;;
+    X9-phase-checkpoint) run_exp "$cfg" X9 X9-phase-checkpoint "--methodology phase-checkpoint" ;;
+    *) run_exp "$cfg" "$x" "$x" ;;
+  esac
 done
 log "проход очереди завершён"

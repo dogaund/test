@@ -1,0 +1,38 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X0 (S21, Д17) — A/A-калибровка стенда: обе руки ИДЕНТИЧНЫ (базовый конфиг). Цель — не вердикт по методике, а aaFalsePositiveRate правил экономики и гарда качества + внутризадачная дисперсия для plannedPower. Пускается с --reps 5. Детектор одинаковых рук (Д16) пропускает X0 по флагу aaMode.",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "aaMode": true
+}
