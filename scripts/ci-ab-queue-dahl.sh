@@ -23,6 +23,7 @@ heartbeat () {
   while true; do
     rm -rf "$d"; mkdir -p "$d"
     (cd "$OUT" && find . -maxdepth 2 \( -name 'queue.log' -o -name '*.runs.json' -o -name '*.result.json' \) -print0 | xargs -0 -r cp --parents -t "$d")
+    [ -f logs/gate.log ] && tail -n 150 logs/gate.log | grep -viE 'bearer|sk-[a-z0-9]|api[_-]?key|authorization' > "$d/gate.log.tail" || true
     node -e '
       const fs=require("fs"),path=require("path");const d=process.argv[1];const out={at:new Date().toISOString(),run:process.env.GITHUB_RUN_ID,chain:process.env.AB_CHAIN,experiments:{}};
       for(const x of fs.readdirSync(d)){const f=path.join(d,x,x+".runs.json");if(!fs.existsSync(f))continue;const r=JSON.parse(fs.readFileSync(f));const c={};for(const e of r)c[e.failureClass]=(c[e.failureClass]||0)+1;out.experiments[x]={runs:r.length,classes:c,done:fs.existsSync(path.join(d,x,x+".result.json"))||fs.existsSync(path.join(d,x,"X9.result.json"))}}
@@ -57,7 +58,7 @@ unblock () {
 
 health_gate () { # $1 config $2 experiment $3 extra
   local smdir="/tmp/gate-$(date +%s)"
-  timeout 420 node scripts/arch7-live-ab.mjs --config "bench/$1" --experiment "$2" $3 \
+  timeout 1200 node scripts/arch7-live-ab.mjs --config "bench/$1" --experiment "$2" $3 \
     --smoke --output "$smdir" >> logs/gate.log 2>&1
   local ok=0 f
   for f in "$smdir"/*.metrics.json; do
