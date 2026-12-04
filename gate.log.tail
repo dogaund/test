@@ -1,0 +1,18 @@
+{"experiment":"X2","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"B","rep":1,"success":false,"failureClass":"model"}
+{"experiment":"X2","task":"context-cache","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"A","rep":3,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"B","rep":3,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"A","rep":4,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"context-cache","arm":"B","rep":4,"success":false,"failureClass":"model"}
+{
+  "experiment": "X2",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X2 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /tmp/gate-1796425290/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /tmp/gate-1796425290
