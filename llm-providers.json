@@ -1211,6 +1211,54 @@
         "maxConcurrent": 6,
         "rpm": 60
       }
+    },
+    {
+      "id": "sandbase",
+      "label": "sandbase-free",
+      "protocol": "openai",
+      "baseUrl": "https://api.sandbase.ai/v1",
+      "model": "deepseek/deepseek-v4.1-flash:free",
+      "enabled": false,
+      "freeTokens": true,
+      "probes": {
+        "enabled": true,
+        "intervalMinutes": 60,
+        "preflightEnabled": false,
+        "preflightFreshnessMinutes": 60
+      },
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash:free",
+          "contextTokens": 1000000,
+          "enabled": true,
+          "vision": "none",
+          "supportsTools": true,
+          "maxOutputTokens": 32768,
+          "requestTimeoutMs": 200000,
+          "reasoningEffort": null
+        }
+      ],
+      "keys": [
+        {
+          "id": "ksb001",
+          "apiKeyEnv": "HUB_KEY_SANDBASE_1",
+          "apiKey": "",
+          "enabled": true
+        }
+      ],
+      "rotation": "adaptive-speed",
+      "capabilities": {
+        "vision": "none",
+        "toolCalling": "native",
+        "maxContextTokens": 1000000,
+        "maxOutputTokens": 32768,
+        "cacheTtlSeconds": 900
+      },
+      "limits": {
+        "requestTimeoutMs": 200000,
+        "maxConcurrent": 1,
+        "rpm": 28
+      }
     }
   ],
   "defaults": {

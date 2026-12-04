@@ -1,0 +1,54 @@
+{
+  "_note": "sandbase-перемер (DeepSeek V4.1 Flash free, кэш бесплатный, TTL ≥15 мин, 30 RPM): X9 (методика explore-scout, запускать с --methodology explore-scout): A=DEFAULT, B=DEFAULT+explore-scout (delegate_explore read-only). Переключатель: MCP_HUB_EXPERIMENT (FROZEN_EXPERIMENTS не блокирует явный env-флаг, см. agent/experiments.ts RAW()).",
+  "providers": [
+    {
+      "id": "sandbase",
+      "supportsCache": true,
+      "model": "deepseek/deepseek-v4.1-flash:free",
+      "cache": {
+        "write": {
+          "k": 0,
+          "ttlMinutes": 15
+        },
+        "read": {
+          "k": 0
+        },
+        "free": true,
+        "tariffNote": "sandbase free: кэш бесплатный (cached_tokens в usage, списаний нет), TTL ≥15 мин по замеру пользователя 2026-12-04"
+      }
+    },
+    {
+      "id": "nvidia",
+      "supportsCache": false,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_CACHE_PROVIDERS": "sandbase"
+      },
+      "model": "sandbase/deepseek/deepseek-v4.1-flash:free"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,explore-scout",
+        "MCP_BENCH_CACHE_PROVIDERS": "sandbase"
+      },
+      "model": "sandbase/deepseek/deepseek-v4.1-flash:free"
+    }
+  }
+}

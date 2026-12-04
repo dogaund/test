@@ -145,8 +145,9 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
 
 # Порядок по умолчанию (dahl, ревизия 2026-12-04): методики без кэша ушли
 # в очередь klio; на dahl остаются зависящие от кэша/reasoning:
-# X0 → X7 → X9a/b → X1 → X8 → X12 (X12 — справочная рамка, последней).
-AB_QUEUE="${AB_QUEUE:-X0 X7 X9-explore-scout X9-phase-checkpoint X1 X8 X12}"
+# X0 → X7 (ревизия 2026-12-05: кэшевые X1/X8/X9a/b/X12 ушли на sandbase —
+# бесплатный кэш с TTL ≥15 мин, без перегруза dahl).
+AB_QUEUE="${AB_QUEUE:-X0 X7}"
 for x in $AB_QUEUE; do
   cfg="arch7-ab.config.$x.$AB_CFG_SUFFIX.json"
   case "$x" in

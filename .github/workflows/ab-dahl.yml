@@ -72,7 +72,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           n=0
-          for x in X0 X7 X9-explore-scout X9-phase-checkpoint X1 X8 X12; do
+          for x in X0 X7; do
             [ -f "$OUT/$x/$x.result.json" ] || [ -f "$OUT/$x/X9.result.json" ] || n=$((n+1))
           done
           echo "not done: $n"
