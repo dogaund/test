@@ -1,0 +1,16 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X4/X4.runs.json) — запуск с нуля
+{"experiment":"X4","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"config"}
+{
+  "experiment": "X4",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "config-invalid",
+    "atTask": "long-1",
+    "atRep": 0,
+    "detail": "рука B не доставлена: ожидались методики [delta-read,lazy-tools,loop-guard,mask-batches,script-tools,ttl-continuation], хаб работал с [delta-read,lazy-tools,loop-guard,mask-batches,ttl-continuation] (S21 Д16 — дефект s20)"
+  }
+}
+Внимание: не найдены строки/блоки для: X4 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X4/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X4
