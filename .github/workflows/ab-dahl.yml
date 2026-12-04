@@ -54,6 +54,9 @@ jobs:
           chmod +x scripts/ci-ab-queue-dahl.sh
           timeout 325m scripts/ci-ab-queue-dahl.sh "$OUT"
           echo "code=$?" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AB_CHAIN: ${{ inputs.chain }}
       - name: save results to ab-results
         if: always()
         run: |

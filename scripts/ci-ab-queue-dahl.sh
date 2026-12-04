@@ -14,6 +14,30 @@ export ARCH7_AB_INFRA_RETRY_DELAY_MS="${ARCH7_AB_INFRA_RETRY_DELAY_MS:-90000}"
 export MCP_BENCH_HUB_URL=$HUB
 CAL="$PWD/$OUT/X0/X0.result.json"
 
+# Пульс: каждые 10 мин снимок $OUT (queue.log, runs.json, result.json) +
+# heartbeat.json форс-пушится в ветку ab-live — прогон виден снаружи вживую,
+# а надзор отличает «идёт» от «встал» по свежести пульса.
+heartbeat () {
+  [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ] || return 0
+  local d=/tmp/ab-live
+  while true; do
+    rm -rf "$d"; mkdir -p "$d"
+    (cd "$OUT" && find . -maxdepth 2 \( -name 'queue.log' -o -name '*.runs.json' -o -name '*.result.json' \) -print0 | xargs -0 -r cp --parents -t "$d")
+    node -e '
+      const fs=require("fs"),path=require("path");const d=process.argv[1];const out={at:new Date().toISOString(),run:process.env.GITHUB_RUN_ID,chain:process.env.AB_CHAIN,experiments:{}};
+      for(const x of fs.readdirSync(d)){const f=path.join(d,x,x+".runs.json");if(!fs.existsSync(f))continue;const r=JSON.parse(fs.readFileSync(f));const c={};for(const e of r)c[e.failureClass]=(c[e.failureClass]||0)+1;out.experiments[x]={runs:r.length,classes:c,done:fs.existsSync(path.join(d,x,x+".result.json"))||fs.existsSync(path.join(d,x,"X9.result.json"))}}
+      try{const q=fs.readFileSync(path.join(d,"queue.log"),"utf8").trim().split("\n");out.lastQueueLine=q[q.length-1]}catch{}
+      fs.writeFileSync(path.join(d,"heartbeat.json"),JSON.stringify(out,null,2))' "$d" 2>/dev/null
+    (cd "$d" && git init -q && git checkout -q -b ab-live && git add -A && \
+      git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "heartbeat $(date -u +%FT%TZ)" && \
+      git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ab-live) >/dev/null 2>&1
+    sleep 600
+  done
+}
+heartbeat &
+HB_PID=$!
+trap 'kill $HB_PID 2>/dev/null' EXIT
+
 log () { echo "[queue] $* $(date -u +%m-%dT%H:%M:%S)" | tee -a "$QLOG"; }
 
 hub_up () { curl -s -o /dev/null --max-time 5 "$HUB/api/agent/projects"; }
