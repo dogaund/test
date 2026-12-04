@@ -1,0 +1,7 @@
+{"type":"turn-start","chatId":"ac_f5143cb92969","at":1796337342697,"kind":"user","claimId":"req:X0-cmd-1-B-r0-1796337342606","runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":1}
+{"type":"effective-config","experiments":["loop-guard","delta-read","lazy-tools","mask-batches","ttl-continuation"],"contextMode":"quality","continueAcrossTurns":false,"reasoningEffort":null,"maxIterations":12,"hooks":[],"runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":2}
+{"type":"llm-wait","deadlineAt":1796337542703,"runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":4}
+{"type":"llm-wait","deadlineAt":1796337542987,"phase":"process","runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":5}
+{"type":"assistant-preview","text":"","runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":6}
+{"type":"llm-wait","deadlineAt":1796337353987,"phase":"wait","runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":8}
+{"type":"done","status":"idle","turnOutcome":"error","commitStatus":"committed","runId":"81b0ddf2-1583-4bbb-8df5-85956b035c9f","eventId":11}

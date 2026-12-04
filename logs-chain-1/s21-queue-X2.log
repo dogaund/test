@@ -1,0 +1,7 @@
+arch7-live-ab failed: Error: ТЗ §8.3: не меньше 10 задач, получено 9 (смоук-запуск — флаг --smoke)
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:124:67)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:889:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:941:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

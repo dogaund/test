@@ -1,0 +1,3 @@
+{"type":"turn-start","chatId":"ac_e6d01bef4740","at":1796340619766,"kind":"user","claimId":"req:X0-short-6-A-r2-1796340619676","runId":"1e36dde8-ed47-4cae-96c2-1cd701c50e6d","eventId":1}
+{"type":"effective-config","experiments":["loop-guard","delta-read","lazy-tools","mask-batches","ttl-continuation"],"contextMode":"quality","continueAcrossTurns":false,"reasoningEffort":null,"maxIterations":8,"hooks":[],"runId":"1e36dde8-ed47-4cae-96c2-1cd701c50e6d","eventId":2}
+{"type":"done","status":"idle","turnOutcome":"error","commitStatus":"committed","runId":"1e36dde8-ed47-4cae-96c2-1cd701c50e6d","eventId":4}

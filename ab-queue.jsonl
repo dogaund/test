@@ -1,0 +1,10 @@
+{"at":"2026-12-03T22:12:51.377Z","experiment":"queue","event":"start","detail":"experiments=X0,X2 lanes=1 (maxConactive из llm-providers.json: 4) out=/home/runner/work/test/test/reports/arch7-ab/ci-dahl"}
+{"at":"2026-12-03T22:12:51.403Z","experiment":"queue","event":"hub-start","detail":"pnpm start (manage-hub)"}
+{"at":"2026-12-03T22:13:01.631Z","experiment":"queue","event":"hub-up","detail":"http://127.0.0.1:3000"}
+{"at":"2026-12-03T22:13:01.632Z","experiment":"X0","event":"start","detail":"node scripts/arch7-live-ab.mjs --config /home/runner/work/test/test/bench/arch7-ab.config.X0.json --experiment X0 --output /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X0 --reps 5 --calibration /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X0/X0.result.json → /home/runner/work/test/test/logs/s21-queue-X0.log"}
+{"at":"2026-12-04T00:22:41.602Z","experiment":"X0","event":"done","detail":"exit 0, 7780s"}
+{"at":"2026-12-04T00:22:50.176Z","experiment":"X2","event":"start","detail":"node scripts/arch7-live-ab.mjs --config /home/runner/work/test/test/bench/arch7-ab.config.X2.json --experiment X2 --output /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X2 --reps 5 --calibration /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X0/X0.result.json → /home/runner/work/test/test/logs/s21-queue-X2.log"}
+{"at":"2026-12-04T00:22:50.365Z","experiment":"X2","event":"failed","detail":"exit 1, 0s"}
+{"at":"2026-12-04T00:23:05.188Z","experiment":"queue","event":"finish","detail":"с ошибками: X2"}
+{"at":"2026-12-04T00:23:05.220Z","experiment":"queue","event":"start","detail":"experiments=X1,X3,X4,X5,X6,X7,X8,X9-explore-scout,X9-phase-checkpoint,X10,X11,X12 lanes=1 (maxConactive из llm-providers.json: 4) out=/home/runner/work/test/test/reports/arch7-ab/ci-dahl"}
+{"at":"2026-12-04T00:23:05.258Z","experiment":"X1","event":"start","detail":"node scripts/arch7-live-ab.mjs --config /home/runner/work/test/test/bench/arch7-ab.config.X1.json --experiment X1 --output /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X1 --calibration /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X0/X0.result.json → /home/runner/work/test/test/logs/s21-queue-X1.log"}
