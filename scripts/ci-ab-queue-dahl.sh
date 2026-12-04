@@ -9,8 +9,8 @@ OUT="${1:-reports/arch7-ab/ci-dahl}"
 HUB=http://127.0.0.1:3000
 mkdir -p "$OUT" logs
 QLOG="$OUT/queue.log"
-export ARCH7_AB_INTER_RUN_DELAY_MS="${ARCH7_AB_INTER_RUN_DELAY_MS:-45000}"
-export ARCH7_AB_INFRA_RETRY_DELAY_MS="${ARCH7_AB_INFRA_RETRY_DELAY_MS:-90000}"
+export ARCH7_AB_INTER_RUN_DELAY_MS="${ARCH7_AB_INTER_RUN_DELAY_MS:-15000}"
+export ARCH7_AB_INFRA_RETRY_DELAY_MS="${ARCH7_AB_INFRA_RETRY_DELAY_MS:-30000}"
 export MCP_BENCH_HUB_URL=$HUB
 CAL="$PWD/$OUT/X0/X0.result.json"
 
@@ -80,8 +80,8 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
     unblock
     gate=$(health_gate "$cfg" "$exp" "$extra")
     [ "$gate" = "1" ] && break
-    log "$out health-gate #$try не прошёл — жду 5 мин"
-    sleep 300
+    log "$out health-gate #$try не прошёл — жду 2 мин"
+    sleep 120
   done
   [ "$gate" = "1" ] || { log "$out health-gate не прошёл за 60 попыток — пропуск до следующего звена"; return 1; }
   mkdir -p "$dir"
@@ -97,7 +97,7 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
     [ $rc -eq 0 ] && break
     sleep 60
   done
-  sleep 30
+  sleep 10
 }
 
 # Порядок: X0 (калибровка нужна всем остальным) → X2 → X7 → X9a/b → X1 → X3…X12 → X8.

@@ -432,8 +432,18 @@ export function recordFailure(
     // только успех (recordSuccess/setProbeResult ok) — обычный breaker-реопен тут не при
     // делах, т.к. retry без смены ключа/региона всё равно упрётся в тот же overload.
     s.providerBusyStrikes = (s.providerBusyStrikes ?? 0) + 1
+    // S21 Д89 (dahl free, 2026-12-04): занятость пула МОДЕЛИ (model_concurrency)
+    // освобождается за секунды (Retry-After=10 с), а при успехе ~1 из 4 счётчик
+    // strikes копится и экспонента уходит в потолок 5 мин — пин-ожидание стенда
+    // (MCP_HUB_FORCED_MODEL_WAIT_MS) истекало раньше, чем снималось удержание.
+    // MCP_HUB_POOL_BUSY_MAX_BACKOFF_MS (>0) — свой потолок для этого случая;
+    // по умолчанию не задан — прежнее поведение.
+    const poolBusyCap = Number(process.env.MCP_HUB_POOL_BUSY_MAX_BACKOFF_MS ?? 0)
+    const busyCapMs = MODEL_POOL_BUSY_RE.test(detail ?? "") && Number.isFinite(poolBusyCap) && poolBusyCap > 0
+      ? Math.min(poolBusyCap, PROVIDER_BUSY_MAX_BACKOFF_MS)
+      : PROVIDER_BUSY_MAX_BACKOFF_MS
     const backoffMs = Math.min(
-      PROVIDER_BUSY_MAX_BACKOFF_MS,
+      busyCapMs,
       PROVIDER_BUSY_BASE_BACKOFF_MS * 2 ** (s.providerBusyStrikes - 1),
     )
     s.breakerOpenUntil = now + Math.max(backoffMs, retryAfterMs ?? 0)

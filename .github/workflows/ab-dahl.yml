@@ -17,11 +17,12 @@ concurrency:
   cancel-in-progress: false
 env:
   OUT: reports/arch7-ab/ci-dahl
-  ARCH7_AB_INTER_RUN_DELAY_MS: "45000"
-  ARCH7_AB_INFRA_RETRY_DELAY_MS: "90000"
+  ARCH7_AB_INTER_RUN_DELAY_MS: "15000"
+  ARCH7_AB_INFRA_RETRY_DELAY_MS: "30000"
   # S21 Д87: при занятом слоте dahl ждать, а не жечь прогон как infra
   MCP_HUB_FORCED_MODEL_WAIT_MS: "240000"
   MCP_HUB_BUSY_RETRY_MS: "240000"
+  MCP_HUB_POOL_BUSY_MAX_BACKOFF_MS: "15000"
   HUB_KEY_DAHL_1: ${{ secrets.HUB_KEY_DAHL_1 }}
   HUB_KEY_DAHL_2: ${{ secrets.HUB_KEY_DAHL_2 }}
 jobs:

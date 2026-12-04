@@ -184,7 +184,8 @@ function providerBusyWaitMs(error: unknown): number | null {
   if (!(status === 429 || status === 502 || status === 503 || /\b(?:429|502|503)\b/.test(text))) return null
   if (!PROVIDER_BUSY_RE.test(text)) return null
   const ra = typeof e?.retryAfterMs === "number" && Number.isFinite(e.retryAfterMs) ? e.retryAfterMs : 10_000
-  return Math.min(Math.max(ra, 5_000), 60_000)
+  // джиттер 0–3 с: параллельные ходы не стучатся в освободившийся слот разом
+  return Math.min(Math.max(ra, 5_000), 60_000) + Math.floor(Math.random() * 3_000)
 }
 
 export async function meteredCompletion(port: TransportPort, run: ActiveRun, client: WorkerLLMClient, options: CompleteOptions, auxiliary = false): Promise<WorkerCompletion> {
