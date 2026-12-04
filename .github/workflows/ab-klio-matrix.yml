@@ -15,6 +15,9 @@ on:
       exps:
         description: "методики (JSON-массив)"
         default: '["X2","X6","X3","X10","X4","X11","X5"]'
+      fresh:
+        description: "методики, начинаемые с нуля без чекпоинта (JSON-массив): прежние данные невалидны"
+        default: '[]'
 permissions:
   contents: write
   actions: write
@@ -72,7 +75,9 @@ jobs:
           git --work-tree="$OUT" checkout origin/ab-results-klio -- X0
           git reset -q
           test -f "$OUT/X0/X0.result.json"
-          if git fetch --depth=1 origin "$RES_BRANCH" 2>/dev/null; then
+          if echo '${{ inputs.fresh }}' | jq -e --arg x "${{ matrix.exp }}" 'index($x) != null' >/dev/null; then
+            echo "${{ matrix.exp }}: fresh — чекпоинт не восстанавливается (копия старых данных — $RES_BRANCH-invalid)"
+          elif git fetch --depth=1 origin "$RES_BRANCH" 2>/dev/null; then
             git --work-tree="$OUT" checkout "origin/$RES_BRANCH" -- . || true
             git reset -q
           fi

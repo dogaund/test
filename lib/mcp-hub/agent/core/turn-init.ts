@@ -10,6 +10,7 @@ import type { TurnConfig } from "./turn-config"
 import type { GoalSpec } from "./goal-spec"
 import type { TurnCommitOutcome } from "./turn-commit"
 import { ToolCatalog, type ToolVisibilityContext } from "./tool-catalog"
+import { enabledExperimentsForProject } from "./policy/settings-snapshot"
 import { TurnTranscript, lastRealStoredUserIndex } from "./transcript"
 import { TurnState } from "./turn-state"
 import { SupervisorController, rollbackVetoedTask } from "./supervisor-controller"
@@ -188,7 +189,7 @@ function fatal(port: TurnEnginePort, run: ActiveRun, message: string, error = ne
 }
 
 /** S21, Д16: имена включённых методик из флагов снимка (для effective-config). */
-function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean }): string[] {
+function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean; scriptTools: boolean; structuralGrep: boolean }): string[] {
   const names: string[] = []
   if (flags.loopGuard) names.push("loop-guard")
   if (flags.exploreScout) names.push("explore-scout")
@@ -199,6 +200,9 @@ function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boole
   if (flags.ttlContinuation) names.push("ttl-continuation")
   if (flags.repoMapState) names.push("repo-map-state")
   if (flags.phaseEffort) names.push("phase-effort")
+  // X4/X10: инструменты руки B добавляет session.ts по тем же флагам проекта; без них стенд видел config-invalid.
+  if (flags.scriptTools) names.push("script-tools")
+  if (flags.structuralGrep) names.push("structural-grep")
   return names
 }
 
@@ -322,6 +326,7 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
     reasoningEffort: chat.reasoningEffort ?? null,
     maxIterations: config.runtime.maxIterations ?? null,
     hooks: projectHookNames(project),
+    experimentsAll: enabledExperimentsForProject(project.settings.experiments),
   })
   if (!policy.access.readOnly && !hasWriteTool(scope.tools)) port.emit(run, { type: "note", text: NO_WRITE_WARNING })
   scope.canDelegate = scope.tools.some(t => DELEGATE_TOOL_ALIASES.has(t.name))

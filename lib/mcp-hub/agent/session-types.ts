@@ -225,6 +225,8 @@ export type AgentEvent = (
   | {
       type: "effective-config"
       experiments: string[]
+      /** S21, Д16-бис: ВСЕ методики хода (флаги + глобальные каталога/инструментов) с учётом переопределения проекта. */
+      experimentsAll?: string[]
       /** Контекст хода из политики (R16: тип оси импортирован из core/policy). */
       contextMode: import("./core/policy/mode").ContextMode | null
       /**

@@ -16,10 +16,28 @@
  * Константы живут в defaults/experiments.ts (клиент-безопасный модуль для UI).
  */
 
+import { AsyncLocalStorage } from "node:async_hooks"
 import { readSettings } from "../config"
 import { DEFAULT_EXPERIMENTS, EXPERIMENT_NAMES, normalizeSavedExperiments } from "../defaults/experiments"
 
 const RAW = () => process.env.MCP_HUB_EXPERIMENT ?? ""
+
+/**
+ * S21, Д16-бис: методики ПРОЕКТА в асинхронном контексте хода. Глобальные
+ * методики (lazy-threshold, patch-syntax-check, read-window-200, bash-filter,
+ * agent-compact-tools) читаются каталогом и инструментами хаба вне снимка
+ * хода — без этого контекста рука B живого A/B для X2/X5/X6 не доставлялась
+ * (обе руки шли на настройках процесса хаба = A/A). Ход оборачивает схемы и
+ * исполнение инструментов в runWithTurnExperiments (settings-snapshot.ts).
+ */
+export interface TurnExperimentsOverride { readonly list: readonly string[]; readonly exclusive: boolean }
+const turnStore = () => {
+  const g = globalThis as typeof globalThis & { __hubTurnExperiments?: AsyncLocalStorage<TurnExperimentsOverride> }
+  return g.__hubTurnExperiments ??= new AsyncLocalStorage<TurnExperimentsOverride>()
+}
+export function runWithTurnExperiments<T>(override: TurnExperimentsOverride | undefined, fn: () => T): T {
+  return override ? turnStore().run(override, fn) : fn()
+}
 /** ТЗ V39-08: изолированный режим среза — ТОЛЬКО список из env, без
  *  объединения по ИЛИ с settings.json и без DEFAULT_EXPERIMENTS (иначе
  *  «выключенный» срез A получал Delta-Read/Phase Checkpoint из дефолтов). */
@@ -50,6 +68,11 @@ function enabledInSettings(name: string): boolean {
 export function experimentEnabled(name: string): boolean {
   const wanted = name.trim()
   if (!wanted) return false
+  const turn = turnStore().getStore()
+  if (turn) {
+    if (turn.list.includes(wanted)) return true
+    if (turn.exclusive) return false
+  }
   for (const part of RAW().split(",")) if (part.trim() === wanted) return true
   if (EXCLUSIVE()) return false
   return enabledInSettings(wanted)
@@ -57,6 +80,8 @@ export function experimentEnabled(name: string): boolean {
 
 /** Список включённых методик — для логов и отчётов. */
 export function enabledExperiments(): string[] {
+  const turn = turnStore().getStore()
+  if (turn?.exclusive) return turn.list.filter(n => (EXPERIMENT_NAMES as readonly string[]).includes(n))
   const names = new Set(RAW().split(",").map(s => s.trim()).filter(Boolean))
   if (EXCLUSIVE()) return [...names]
   for (const n of effectiveSettingsExperiments()) if (typeof n === "string" && (EXPERIMENT_NAMES as readonly string[]).includes(n)) names.add(n)

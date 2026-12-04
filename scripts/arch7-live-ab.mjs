@@ -315,14 +315,18 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // X0 это показал: 9 в env против 5 флаговых у хаба).
   const FLAG_EXPERIMENTS = new Set(["loop-guard", "explore-scout", "phase-checkpoint", "delta-read", "lazy-tools", "mask-batches", "ttl-continuation", "repo-map-state", "phase-effort", "script-tools", "structural-grep"])
   const expectedAll = (armConfig.env?.MCP_HUB_EXPERIMENT ?? "").split(",").map(s => s.trim()).filter(Boolean)
-  const expectedExperiments = expectedAll.filter(n => FLAG_EXPERIMENTS.has(n)).sort()
   const effective = metrics.effectiveConfig
+  // S21, Д16-бис: хаб с experimentsAll сообщает ВСЕ методики хода (глобальные
+  // тоже идут под переопределением проекта) — тогда сверяется полный список руки
+  // (X2 lazy-threshold, X5 read-window-200, X6 patch-syntax-check раньше шли A/A).
+  const fullCheck = Array.isArray(effective?.experimentsAll)
+  const expectedExperiments = (fullCheck ? [...new Set(expectedAll)] : expectedAll.filter(n => FLAG_EXPERIMENTS.has(n))).sort()
   let configMismatch = null
   if (armConfig.env?.MCP_HUB_EXPERIMENT !== undefined) {
     if (!effective?.experiments) {
       configMismatch = `effective-config не доставлен стендом (рука ${arm}): событие effective-config отсутствует в метриках прогона`
     } else {
-      const delivered = [...effective.experiments].sort()
+      const delivered = [...(fullCheck ? effective.experimentsAll : effective.experiments)].sort()
       if (JSON.stringify(delivered) !== JSON.stringify(expectedExperiments)) {
         configMismatch = `рука ${arm} не доставлена: ожидались методики [${expectedExperiments.join(",") || "—"}], хаб работал с [${delivered.join(",")}] (S21 Д16 — дефект s20)`
       }

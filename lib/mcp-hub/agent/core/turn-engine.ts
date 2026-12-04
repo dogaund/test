@@ -8,6 +8,7 @@ import { initTurn, type TurnEnginePort, type TurnScope } from "./turn-init"
 import { evaluateTextReply, type StepVerdict } from "./turn-completion"
 import { runStepLoop, done, CONTINUE, RETRY, type StepOutcome, type StepReply } from "./step-kernel"
 import { recoverFromRequestError } from "./turn-recovery"
+import { withProjectExperiments } from "./policy/settings-snapshot"
 import { executeToolBatch, prefetchParallelReads, type ToolBatchContext } from "./tool-executor"
 import { prepareIterationContext, arrivalCapForInsertion } from "./context-engine"
 import { readFilesRegistry, liveStaleEconomics } from "./context-helpers"
@@ -528,7 +529,13 @@ export class TurnStepEngine {
   }
 
   /** PLAN_TOOLS → EXECUTE_TOOLS → INGEST_RESULTS (единый каркас ToolExecutor). */
-  private async executeTools(iter: number, completionText: string, toolCalls: ToolCall[]): Promise<StepVerdict> {
+  private executeTools(iter: number, completionText: string, toolCalls: ToolCall[]): Promise<StepVerdict> {
+    // S21, Д16-бис: инструменты хаба (patch-syntax-check, read-window-200, bash-filter) читают методики
+    // глобально — исполнение батча идёт под переопределением проекта (рука A/B живого стенда).
+    return withProjectExperiments(this.project.settings.experiments, () => this.executeToolsInner(iter, completionText, toolCalls))
+  }
+
+  private async executeToolsInner(iter: number, completionText: string, toolCalls: ToolCall[]): Promise<StepVerdict> {
     const { run, s, port } = this
     const chat = s.chat
     const project = this.project

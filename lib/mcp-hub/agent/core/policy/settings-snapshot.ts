@@ -15,8 +15,8 @@
  */
 import { hubBuiltinDefaults, readConfig, readSettings, resolveCodeIndexSettings } from "../../../config"
 import type { HubConfig, UserSettings } from "../../../types"
-import type { ExperimentName } from "../../../defaults/experiments"
-import { experimentEnabled } from "../../experiments"
+import { EXPERIMENT_NAMES, type ExperimentName } from "../../../defaults/experiments"
+import { experimentEnabled, runWithTurnExperiments } from "../../experiments"
 import { resolveTokenEconomy, type TokenEconomySettings } from "../../token-economy-settings"
 
 /** Методики (флаги экспериментов), снятые одним чтением. */
@@ -36,6 +36,10 @@ export interface ExperimentFlags {
   readonly repoMapState: boolean
   /** ARCH7 7.6b (X7): усилие рассуждений по фазам (разведка — low, план и правка — medium). */
   readonly phaseEffort: boolean
+  /** ARCH7 7.6b (X4): run_script в схемах хода (проектное переопределение — session.ts). Для effective-config. */
+  readonly scriptTools: boolean
+  /** ARCH7 7.6b (X10): grep_files mode "ast" в схемах хода. Для effective-config. */
+  readonly structuralGrep: boolean
 }
 
 /** Настройки поступления результатов (ToolResultIngestor). */
@@ -115,7 +119,19 @@ export function experimentFlagsFromProject(projectExperiments: ProjectExperiment
     ttlContinuation: enabled("ttl-continuation"),
     repoMapState: enabled("repo-map-state"),
     phaseEffort: enabled("phase-effort"),
+    scriptTools: enabled("script-tools"),
+    structuralGrep: enabled("structural-grep"),
   })
+}
+
+/** S21, Д16-бис: глобальные методики (каталог/инструменты хаба) видят переопределение проекта внутри fn. */
+export function withProjectExperiments<T>(projectExperiments: ProjectExperimentsOverride | undefined, fn: () => T): T {
+  return runWithTurnExperiments(projectExperiments, fn)
+}
+
+/** S21, Д16-бис: все методики (флаги хода + глобальные), включённые для хода с этим переопределением — для effective-config. */
+export function enabledExperimentsForProject(projectExperiments: ProjectExperimentsOverride | undefined): string[] {
+  return runWithTurnExperiments(projectExperiments, () => EXPERIMENT_NAMES.filter(n => experimentEnabled(n)))
 }
 
 /** S21, Д16: settings.experiments проекта (валидация — agent/store.ts). */

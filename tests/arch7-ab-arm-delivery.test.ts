@@ -59,6 +59,11 @@ describe("S21 Д16: приоритет «проект → env → пользов
     // до РП-2 методики 7.6b выключены по умолчанию — рука B обязана их включать
     expect(flagsA.maskBatches).toBe(DEFAULT_EXPERIMENTS.includes("mask-batches"))
     expect(flagsB.maskBatches).toBe(flagsA.maskBatches)
+    // X4/X10: флаги несут script-tools/structural-grep — иначе effective-config их не называл и стенд ставил config-invalid
+    expect(flagsB.scriptTools).toBe(true)
+    expect(flagsA.scriptTools).toBe(false)
+    expect(experimentFlagsFromProject(valid([...DEFAULT_EXPERIMENTS, "structural-grep"], true)).structuralGrep).toBe(true)
+    expect(flagsA.structuralGrep).toBe(false)
   })
   it("без переопределения — прежнее поведение (env/пользователь), A/A-детектор не срабатывает ложно", () => {
     const flags = experimentFlagsFromProject(undefined)
@@ -113,4 +118,20 @@ afterEach(() => {
   // временные каталоги не используются в этом тесте, но держим хук для
   // будущих интеграционных расширений (живой PATCH-смоук)
   void tmpdir; void path; void mkdtempSync; void rmSync
+})
+
+describe("S21 Д16-бис: глобальные методики под переопределением проекта (X2/X5/X6)", () => {
+  it("exclusive-рука: lazy-threshold/read-window-200/patch-syntax-check — ровно по списку проекта", async () => {
+    const { experimentEnabled } = await import("@/lib/mcp-hub/agent/experiments")
+    const { withProjectExperiments, enabledExperimentsForProject } = await import("@/lib/mcp-hub/agent/core/policy/settings-snapshot")
+    const a = valid(["loop-guard"], true)
+    const b = valid(["loop-guard", "lazy-threshold", "read-window-200", "patch-syntax-check"], true)
+    expect(withProjectExperiments(a, () => experimentEnabled("lazy-threshold"))).toBe(false)
+    expect(withProjectExperiments(b, () => experimentEnabled("lazy-threshold"))).toBe(true)
+    expect(withProjectExperiments(b, () => experimentEnabled("read-window-200"))).toBe(true)
+    // контекст сохраняется через await (исполнение инструментов асинхронно)
+    expect(await withProjectExperiments(b, async () => { await new Promise(r => setTimeout(r, 1)); return experimentEnabled("patch-syntax-check") })).toBe(true)
+    expect(enabledExperimentsForProject(b).sort()).toEqual(["lazy-threshold", "loop-guard", "patch-syntax-check", "read-window-200"])
+    expect(enabledExperimentsForProject(a)).toEqual(["loop-guard"])
+  })
 })

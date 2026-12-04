@@ -29,7 +29,7 @@ import { getChat, getChatMetadata, getProject, recoverAbandonedChat, titleFromTe
 import { codeIndexFor } from "../code-index/service"
 import { completionSpecOf, type TurnPolicy } from "./core/policy/build"
 import { modeOf, storedModeDelta, type ModeSelection, type StoredModeFlags } from "./core/policy/mode"
-import { readCodeIndexSettings, readExperiment, readUserSettings } from "./core/policy/settings-snapshot"
+import { readCodeIndexSettings, readExperiment, readUserSettings, withProjectExperiments } from "./core/policy/settings-snapshot"
 import { experimentAgentTools } from "../experiment-tools"
 import { TurnUsageMeter } from "./turn-usage"
 import { chatRepository } from "./core/chat-repository"
@@ -409,7 +409,8 @@ export class AgentSessionService {
     // s20 не заметил). experimentAgentTools идемпотентен: без флагов возвращает
     // вход без изменений.
     const projectExperiments = project.settings.experiments
-    let exposed = this.deps.listTools(policy.context.compactToolSchemas, project.settings.toolServers)
+    // S21, Д16-бис: lazy-threshold/agent-compact-tools читаются каталогом — под методиками проекта.
+    let exposed = withProjectExperiments(projectExperiments, () => this.deps.listTools(policy.context.compactToolSchemas, project.settings.toolServers))
     if (projectExperiments) {
       const has = (name: string) => projectExperiments.exclusive ? projectExperiments.list.includes(name) : projectExperiments.list.includes(name) || readExperiment(name as Parameters<typeof readExperiment>[0])
       exposed = experimentAgentTools(exposed, { scriptTools: has("script-tools"), structuralGrep: has("structural-grep") })

@@ -99,7 +99,7 @@ const FIXTURE: Record<string, Array<{ name: string; inputSchema: Record<string, 
 const PREFIX: Record<string, string> = { filesystem: "fs", git: "git" }
 
 /** Флаги методик по умолчанию (DEFAULT_EXPERIMENTS 7.6; методики 7.6b X4/X7/X10 выключены). */
-const DEFAULT_FLAGS: ExperimentFlags = Object.freeze({ loopGuard: true, exploreScout: false, phaseCheckpoint: false, deltaRead: true, lazyTools: true, maskBatches: true, ttlContinuation: true, repoMapState: false, phaseEffort: false })
+const DEFAULT_FLAGS: ExperimentFlags = Object.freeze({ loopGuard: true, exploreScout: false, phaseCheckpoint: false, deltaRead: true, lazyTools: true, maskBatches: true, ttlContinuation: true, repoMapState: false, phaseEffort: false, scriptTools: false, structuralGrep: false })
 
 export const CORE_SCHEMA_POLICIES = ["quality/normal", "quality/plan", "economy/normal", "economy/plan"] as const
 
