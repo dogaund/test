@@ -116,6 +116,29 @@ function normalizeVision(v: unknown): VisionCapability {
   return v === "weak" || v === "full" ? v : "none"
 }
 
+/**
+ * Валидация заявленного в конфиге набора уровней размышления (кастомные шлюзы
+ * вне MODELS_DEV_HOSTS — реестр models.dev про них молчит). Принимаем только
+ * массивы вида [{type:"effort",values:[...]}] / [{type:"toggle"}] /
+ * [{type:"budget_tokens",min,max}]; мусор → undefined (управления нет).
+ */
+function normalizeReasoningOptions(raw: unknown): ProviderModel["reasoningOptions"] {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined
+  const out: NonNullable<ProviderModel["reasoningOptions"]> = []
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue
+    const r = item as Record<string, unknown>
+    if (r.type === "effort" && Array.isArray(r.values) && r.values.every(v => typeof v === "string" && v.trim()) && r.values.length > 0) {
+      out.push({ type: "effort", values: r.values as string[] })
+    } else if (r.type === "toggle") {
+      out.push({ type: "toggle" })
+    } else if (r.type === "budget_tokens" && (r.min === undefined || isPositiveInt(r.min)) && (r.max === undefined || isPositiveInt(r.max))) {
+      out.push({ type: "budget_tokens", ...(r.min !== undefined ? { min: Number(r.min) } : {}), ...(r.max !== undefined ? { max: Number(r.max) } : {}) })
+    }
+  }
+  return out.length > 0 ? out : undefined
+}
+
 function normalizeToolCalling(v: unknown): ToolCallingMode {
   return v === "json-prompt" ? "json-prompt" : "native"
 }
@@ -294,6 +317,14 @@ function normalizeModels(raw: unknown, primaryModel: string, providerId = ""): P
           maxOutputTokens: isPositiveInt(r.maxOutputTokens) ? Math.floor(r.maxOutputTokens) : undefined,
           // Per-model переопределения лимитов (наследуются от провайдера, если не заданы).
           requestTimeoutMs: isPositiveInt(r.requestTimeoutMs) ? Math.floor(r.requestTimeoutMs) : undefined,
+          // Кастомные шлюзы вне MODELS_DEV_HOSTS (напр. dahl/inference.dahl.global):
+          // набор уровней размышления заявляется в конфиге оператором шлюза —
+          // реестр models.dev про него молчит. Без переноса набор терялся при
+          // каждой нормализации → reasoning_effort в запросе = 400 «Effort не
+          // поддерживается» → 3 фейла подряд → суточный бан эндпоинта (баг
+          // S21-очереди 2026-12-03). Реестр (reg.source==="provider") ниже
+          // по-прежнему перекрывает это значение своим.
+          reasoningOptions: normalizeReasoningOptions(r.reasoningOptions),
           pricing: optPricing(r.pricing),
           // Д34: лимиты модели живут в ЕДИНСТВЕННОМ поле `declaredLimits`.
           // Раньше минутный лимит можно было задать двумя способами — `model.rpm`

@@ -167,7 +167,43 @@ export function withLedgerCompaction(client: WorkerLLMClient, ledger: UsageLedge
 }
 
 /** ТЗ V39-06/09: основной/служебный запрос агента — общий допуск + метрики хода. */
+/**
+ * S21 Д87 (живая очередь dahl 2026-12-04): «провайдер занят» — 429
+ * model_concurrency или 502/503 «at capacity» — чужая временная занятость
+ * слота модели, а не провал запроса. Бесплатный dahl пропускает ~1 из 4
+ * запросов (замер 2026-12-04, Retry-After=10 с), и середина хода падала
+ * ошибкой, а прогон стенда уходил в infra. Повторяем ТОТ ЖЕ запрос по
+ * Retry-After в пределах MCP_HUB_BUSY_RETRY_MS (по умолчанию 0 — прежнее
+ * поведение; стенд A/B выставляет явно). Неудачные попытки не несут токенов.
+ */
+const PROVIDER_BUSY_RE = /model_concurrency|concurrency capacity|at concurrency|at capacity/i
+function providerBusyWaitMs(error: unknown): number | null {
+  const e = error as { status?: unknown; retryAfterMs?: unknown; message?: unknown } | null
+  const status = typeof e?.status === "number" ? e.status : null
+  const text = error instanceof Error ? error.message : String(error)
+  if (!(status === 429 || status === 502 || status === 503 || /\b(?:429|502|503)\b/.test(text))) return null
+  if (!PROVIDER_BUSY_RE.test(text)) return null
+  const ra = typeof e?.retryAfterMs === "number" && Number.isFinite(e.retryAfterMs) ? e.retryAfterMs : 10_000
+  return Math.min(Math.max(ra, 5_000), 60_000)
+}
+
 export async function meteredCompletion(port: TransportPort, run: ActiveRun, client: WorkerLLMClient, options: CompleteOptions, auxiliary = false): Promise<WorkerCompletion> {
+  const budgetMs = Number(process.env.MCP_HUB_BUSY_RETRY_MS ?? 0)
+  const deadline = Date.now() + (Number.isFinite(budgetMs) && budgetMs > 0 ? budgetMs : 0)
+  for (;;) {
+    try {
+      return await meteredCompletionOnce(port, run, client, options, auxiliary)
+    } catch (error) {
+      const waitMs = providerBusyWaitMs(error)
+      if (waitMs == null || run.finished || options.signal?.aborted || Date.now() + waitMs > deadline) throw error
+      port.logger.warn(`[transport] event=provider-busy-retry wait=${waitMs}ms model=${client.provider.id}/${client.provider.model}`)
+      await new Promise<void>((resolve) => setTimeout(resolve, waitMs))
+      if (run.finished || options.signal?.aborted) throw error
+    }
+  }
+}
+
+async function meteredCompletionOnce(port: TransportPort, run: ActiveRun, client: WorkerLLMClient, options: CompleteOptions, auxiliary: boolean): Promise<WorkerCompletion> {
   run.usageMeter.begin(auxiliary)
   try {
     const completion = await completeWithAdmission(client, options, { ledger: run.ledger, channel: auxiliary ? "auxiliary" : "main", structural: "if-missing" })

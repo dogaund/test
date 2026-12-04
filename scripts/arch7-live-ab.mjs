@@ -105,7 +105,10 @@ const DEFAULT_TASK_IDS = ["short-1", "short-2", "short-3", "long-1", "long-2", "
 const EXPERIMENT_TASK_SETS = {
   // X2 (Д5): 6 short + long-1 + обязательные stress/cmd; non-inferiority по
   // повторам long-1 требует --reps 5 (передаётся конфигом/CLI).
-  X2: ["short-1", "short-2", "short-3", "short-4", "short-5", "short-6", "long-1", "stress-1", "cmd-1"],
+  // S21 Д88: набор был 9 задач при минимуме ТЗ §8.3 = 10 — resolveTasks
+  // отказывал за 0 с («получено 9»), X2 в очереди не стартовал. Добавлена
+  // stress-2 (вторая обязательная stress, как в X0/DEFAULT).
+  X2: ["short-1", "short-2", "short-3", "short-4", "short-5", "short-6", "long-1", "stress-1", "stress-2", "cmd-1"],
   // X9a/X9b (Д6): 6 long + short + stress + cmd — 10 задач, устойчивость к
   // одному провалу пары; порог 4 из ≥6 long.
   "X9-explore-scout": ["long-1", "long-2", "long-3", "long-4", "long-5", "long-6", "short-1", "short-2", "stress-1", "cmd-1"],
@@ -119,7 +122,22 @@ const EXPERIMENT_TASK_SETS = {
 function resolveTasks(idsOpt, experimentId = null) {
   // S21, Д6: набор по умолчанию берётся из пер-экспериментного набора, если
   // он задан; --tasks по-прежнему переопределяет вручную.
-  const base = experimentId && EXPERIMENT_TASK_SETS[experimentId] ? EXPERIMENT_TASK_SETS[experimentId] : DEFAULT_TASK_IDS
+  // S21 Д6-бис (баг X9 живой очереди 2026-12-03): у X9 наборы объявлены в
+  // EXPERIMENT_TASK_SETS под составными ключами "X9-explore-scout" /
+  // "X9-phase-checkpoint", но --experiment обязан быть "X9" (EXPERIMENTS.find
+  // ищет по точному id). Составные ключи были мёртвым кодом: очередь звала
+  // --experiment X9 --methodology explore-scout без --tasks → base =
+  // DEFAULT_TASK_IDS (4 long) → отказ Д6 «X9 требует ≥ 6 long-задач» (rc=1,
+  // методика пропускалась очередью навсегда). Фикс: при составном ключе
+  // методологии — выбрать набор по нему.
+  let setKey = experimentId
+  if (experimentId && !EXPERIMENT_TASK_SETS[experimentId]) {
+    const methodologyOpt = option("--methodology", null)
+    if (methodologyOpt && EXPERIMENT_TASK_SETS[`${experimentId}-${methodologyOpt}`]) {
+      setKey = `${experimentId}-${methodologyOpt}`
+    }
+  }
+  const base = setKey && EXPERIMENT_TASK_SETS[setKey] ? EXPERIMENT_TASK_SETS[setKey] : DEFAULT_TASK_IDS
   const ids = idsOpt ? idsOpt.split(",").map(s => s.trim()).filter(Boolean) : base
   if (ids.length < 10 && !process.argv.includes("--smoke")) throw new Error(`ТЗ §8.3: не меньше 10 задач, получено ${ids.length} (смоук-запуск — флаг --smoke)`)
   const groups = new Set()

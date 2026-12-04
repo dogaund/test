@@ -398,8 +398,29 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
     : []
   const previousModel = !forcedModel && !stagnantSeries.length && stagnant >= switchAt && previousReply?.role === "assistant" ? previousReply.model : undefined
   const acquireOpts = { requireVision: scope.requireVision, requireTools: scope.tools.length > 0 }
-  let lease = port.deps.acquire(poolRole, scope.estimateTokens(), forcedModel, { ...acquireOpts, exclude: stagnantSeries.length ? stagnantSeries : previousModel })
-  if (!lease && profile.undersizedLeaseFallback) lease = port.deps.acquire(poolRole, 0, forcedModel, acquireOpts)
+  const acquireLease = () => {
+    let l = port.deps.acquire(poolRole, scope.estimateTokens(), forcedModel, { ...acquireOpts, exclude: stagnantSeries.length ? stagnantSeries : previousModel })
+    if (!l && profile.undersizedLeaseFallback) l = port.deps.acquire(poolRole, 0, forcedModel, acquireOpts)
+    return l
+  }
+  let lease = acquireLease()
+  // S21 Д87 (живая очередь dahl 2026-12-04): при пине модели (стенд A/B)
+  // удержание provider-busy (429 model_concurrency, backoff 2с→5 мин на все
+  // ключи модели) давало acquire=null, и ход мгновенно падал «модель
+  // недоступна: лимиты/breaker» — 141 из 150 прогонов X0 сгорели как infra за
+  // секунды, пока слот освобождался бы через ~10 с. Фейловера на соседнюю
+  // модель при пине нет по построению, поэтому ждём освобождения пина в
+  // пределах MCP_HUB_FORCED_MODEL_WAIT_MS (по умолчанию 0 — прежнее
+  // поведение для живых чатов; стенд выставляет явно).
+  if (!lease && forcedModel) {
+    const waitMs = Number(process.env.MCP_HUB_FORCED_MODEL_WAIT_MS ?? 0)
+    const deadline = Date.now() + (Number.isFinite(waitMs) && waitMs > 0 ? waitMs : 0)
+    while (!lease && Date.now() < deadline) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 3_000))
+      if (run.finished || run.abort.signal.aborted) return null
+      lease = acquireLease()
+    }
+  }
   if (!lease) {
     const message = scope.requireVision
       ? "в пуле нет ни одной модели с поддержкой картинок: добавьте vision-модель или уберите вложение"
