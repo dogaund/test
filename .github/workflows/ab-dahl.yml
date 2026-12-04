@@ -64,7 +64,8 @@ jobs:
           git -c user.name=ab-bot -c user.email=ab-bot@users.noreply.github.com commit -qm "ab-dahl chain ${{ inputs.chain }}" || true
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ab-results
       - name: next chain link
-        if: always()
+        # не перезапускать цепочку, если звено отменили вручную
+        if: ${{ !cancelled() }}
         run: |
           n=0
           for x in X0 X2 X1 X3 X4 X5 X6 X7 X8 X9-explore-scout X9-phase-checkpoint X10 X11 X12; do
