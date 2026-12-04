@@ -1,0 +1,14 @@
+{"experiment":"X10","task":"context-cache","arm":"B","rep":0,"success":false,"failureClass":"config"}
+{
+  "experiment": "X10",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "config-invalid",
+    "atTask": "context-cache",
+    "atRep": 0,
+    "detail": "рука B не доставлена: ожидались методики [delta-read,lazy-tools,loop-guard,mask-batches,structural-grep,ttl-continuation], хаб работал с [delta-read,lazy-tools,loop-guard,mask-batches,ttl-continuation] (S21 Д16 — дефект s20)"
+  }
+}
+Внимание: не найдены строки/блоки для: X10 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /tmp/gate-1796423691/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /tmp/gate-1796423691
