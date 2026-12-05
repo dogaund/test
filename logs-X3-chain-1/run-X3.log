@@ -1,0 +1,71 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X3/X3.runs.json) — запуск с нуля
+{"experiment":"X3","task":"explore-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X3","interimAfterRep":0,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":10,"stop":false}
+{"experiment":"X3","task":"long-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"long-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"B","rep":1,"success":false,"failureClass":"harness"}
+{"experiment":"X3","task":"explore-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-4","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X3","interimAfterRep":1,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":10,"stop":false}
+{"experiment":"X3","task":"explore-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"long-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"long-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"stress-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-6","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-5","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-4","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-4","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"cmd-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"short-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X3","task":"explore-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X3",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X3 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X3/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X3
