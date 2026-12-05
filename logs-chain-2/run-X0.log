@@ -1,0 +1,36 @@
+[resume] 1 прогонов infra/timeout/harness отброшены — будут пересняты
+[resume] 53 готовых прогонов загружено из /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X0/X0.runs.json; осталось выполнить 97
+{"experiment":"X0","task":"short-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-4","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"stress-1","arm":"B","rep":1,"success":false,"failureClass":"model"}
+{"experiment":"X0","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X0","interimAfterRep":1,"status":"нужно больше данных","reasonCode":null,"usedTasks":null,"stop":false}
+{"experiment":"X0","task":"short-4","arm":"B","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"short-4","arm":"A","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"long-5","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-5","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"stress-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"stress-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-2","arm":"B","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"short-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-3","arm":"A","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"short-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"stress-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"stress-1","arm":"A","rep":2,"success":false,"failureClass":"model"}
+{"experiment":"X0","task":"long-4","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-4","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-1","arm":"B","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"short-1","arm":"A","rep":2,"success":false,"failureClass":"timeout"}
+{"experiment":"X0","task":"long-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-6","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-6","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"long-3","arm":"B","rep":2,"success":false,"failureClass":"model"}
+{"experiment":"X0","task":"short-5","arm":"A","rep":2,"success":false,"failureClass":"model"}
+{"experiment":"X0","task":"short-5","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-6","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X0","task":"short-6","arm":"B","rep":2,"success":true,"failureClass":"ok"}
