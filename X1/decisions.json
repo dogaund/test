@@ -1,0 +1,9 @@
+[
+  {
+    "id": "X1",
+    "methodology": "mask-batches",
+    "status": "нужно больше данных",
+    "detail": "X0: правила не откалиброваны (FP=0.132; rule v2; X0 A/A recomputed for 10 tasks x 2 reps)",
+    "updatedAt": "2026-12-05T11:17:01.229Z"
+  }
+]
