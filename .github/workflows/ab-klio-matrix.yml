@@ -1,7 +1,7 @@
 name: ab-klio-matrix
 # Живой A/B на klio после X0: методики ПАРАЛЛЕЛЬНО, одна задача на методику
 # (свой раннер, свой хаб, внутри строго --lanes 1 — руки чередуются как раньше).
-# Все 10 ключей в каждой задаче, ротация adaptive-speed: расход расползается
+# Все ключи пула (1–10, с 2026-12-05 ещё 11–16) в каждой задаче, ротация adaptive-speed: расход расползается
 # ровно (замер 2026-12-04: 24 параллельных запроса на одном ключе без ошибок).
 # Калибровка — X0 из ветки ab-results-klio. Результаты каждой методики — в своей
 # ветке ab-results-klio-<X>, пульс — ab-live-klio-<X>. Цепочка: звено ≤5.5 ч,
@@ -24,6 +24,9 @@ on:
       reps:
         description: "повторов на задачу (AB_REPS → --reps основному прогону; пусто — по умолчанию стенда). Готовая методика с меньшим числом повторов добирается --resume от чекпоинта (scripts/ab-reps-reopen.mjs)"
         default: ""
+      reps_map:
+        description: "повторов по методикам (JSON-объект {\"X5\":9,\"X13\":15}); перекрывает reps для названных методик, прочие — reps. Пробрасывается в следующее звено"
+        default: "{}"
 permissions:
   contents: write
   actions: write
@@ -47,6 +50,14 @@ env:
   HUB_KEY_KILO_8: ${{ secrets.HUB_KEY_KILO_8 }}
   HUB_KEY_KILO_9: ${{ secrets.HUB_KEY_KILO_9 }}
   HUB_KEY_KILO_10: ${{ secrets.HUB_KEY_KILO_10 }}
+  # 2026-12-05: ключи 11–16 — в тот же пул klio (шаг «only klio» дописывает их в keys провайдера;
+  # пустой секрет не добавляется). 402/quota одного ключа → хаб выводит ключ в quota и ротирует остальные.
+  HUB_KEY_KILO_11: ${{ secrets.HUB_KEY_KILO_11 }}
+  HUB_KEY_KILO_12: ${{ secrets.HUB_KEY_KILO_12 }}
+  HUB_KEY_KILO_13: ${{ secrets.HUB_KEY_KILO_13 }}
+  HUB_KEY_KILO_14: ${{ secrets.HUB_KEY_KILO_14 }}
+  HUB_KEY_KILO_15: ${{ secrets.HUB_KEY_KILO_15 }}
+  HUB_KEY_KILO_16: ${{ secrets.HUB_KEY_KILO_16 }}
   AB_PROVIDER: klio
   AB_CFG_SUFFIX: klio
   AB_PRICE_IN: "0.036"
@@ -68,6 +79,8 @@ jobs:
       AB_QUEUE: ${{ matrix.exp }}
       AB_LIVE_BRANCH: ab-live-klio-${{ matrix.exp }}
       RES_BRANCH: ab-results-klio-${{ matrix.exp }}
+      # 2026-12-05: повторы по методике (reps_map) поверх общего reps — добор X5/X13/X15 и новые X17/X18 в одном звене
+      AB_REPS: ${{ fromJSON(inputs.reps_map || '{}')[matrix.exp] || inputs.reps }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -77,6 +90,8 @@ jobs:
       - name: only klio
         run: |
           node -e 'const fs=require("fs");const p="llm-providers.json";const j=JSON.parse(fs.readFileSync(p));for(const x of j.providers)x.enabled=x.id==="klio";fs.writeFileSync(p,JSON.stringify(j,null,2))'
+          # пул klio: ключи HUB_KEY_KILO_11..16 (если секрет задан) — в keys того же провайдера (имена env, не значения)
+          node -e 'const fs=require("fs");const p="llm-providers.json";const j=JSON.parse(fs.readFileSync(p));const k=j.providers.find(x=>x.id==="klio");for(let i=11;i<=16;i++){const env="HUB_KEY_KILO_"+i;if(!process.env[env]||k.keys.some(x=>x.apiKeyEnv===env))continue;k.keys.push({id:"kklio0"+i,apiKeyEnv:env,apiKey:"",enabled:true})}console.log("klio keys in pool: "+k.keys.length);fs.writeFileSync(p,JSON.stringify(j,null,2))'
       - name: restore X0 calibration and previous results
         run: |
           mkdir -p "$OUT"
@@ -101,6 +116,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           AB_CHAIN: ${{ inputs.chain }}
+          # X17 drex-context-controller: ключ Drex (Nace) — только в этом шаге, не логируется
+          HUB_KEY_NACE_1: ${{ secrets.HUB_KEY_NACE_1 }}
       - name: save results
         if: always()
         run: |
@@ -132,7 +149,7 @@ jobs:
           echo "not done: ${left[*]}"
           if [ ${#left[@]} -gt 0 ] && [ "${{ inputs.chain }}" -lt 40 ]; then
             exps="[$(IFS=,; echo "${left[*]}")]"
-            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" -f budget="${{ inputs.budget || '1.1' }}" -f reps="${{ inputs.reps }}" --ref main
+            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" -f budget="${{ inputs.budget || '1.1' }}" -f reps="${{ inputs.reps }}" -f reps_map='${{ inputs.reps_map || '{}' }}' --ref main
           fi
         env:
           GH_TOKEN: ${{ github.token }}
