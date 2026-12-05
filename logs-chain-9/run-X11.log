@@ -1,0 +1,20 @@
+[resume] 1 прогонов infra/timeout/harness отброшены — будут пересняты
+[resume] 49 готовых прогонов загружено из /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X11/X11.runs.json; осталось выполнить 11
+{"experiment":"X11","task":"short-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-4","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-4","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"cmd-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"cmd-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"long-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"short-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X11","task":"short-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X11",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X11/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X11

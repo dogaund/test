@@ -1,0 +1,12 @@
+[smoke] S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0 — продолжаю: смоук стенда, не замер
+{"experiment":"X9","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X9",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X9 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /tmp/gate-1796486213/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /tmp/gate-1796486213
+{"experiment":"X11","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}

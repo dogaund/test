@@ -1,0 +1,966 @@
+
+> my-project@0.1.0 start /home/runner/work/test/test
+> next start -H 127.0.0.1
+
+▲ Next.js 16.3.3
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 88ms
+✓ Running next.config.mjs took 11ms
+[mcp-hub] delegate: бейджи синхронизированы с .mcp-hub/badges.json (из файла 21, дописано 0)
+[caps] models.dev: 2026-12-05T21:23:16.295Z, sha256=f7afb07ba9a6b764eefd3b412273698ea3e0d3ea64aa8f2cc8acd8a12dc4c36f
+[mcp-hub] Запуск MCP-хаба: 9 серверов в конфигурации
+[mcp-hub] Отслеживание конфигурации включено: /home/runner/work/test/test/mcp-servers.json
+[mcp-hub] Ленивый старт включён: 2 серверов будут подключены при первом вызове инструмента
+[mcp-hub] delegate: вручную сняты локальные блокировки dahl: подключений 0. Серверные ограничения не изменены.
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-poOMoy): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2764 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2764,"growth":48000,"deficit":0,"free":854516,"maxOutputTokens":32768,"requestBytes":13127,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10031ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[caps] dahl/deepseek-ai/DeepSeek-V4-Flash-0731: promptCache.mode unknown → automatic (usage)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3393,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: ls /tmp/mcp-ab-poOMoy && echo "---" && ls /tmp/mcp-ab-poOMoy | wc -l
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4276 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":4276,"growth":48000,"deficit":0,"free":853004,"maxOutputTokens":32768,"requestBytes":16604,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4318,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-poOMoy/package.json
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4773 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":4773,"growth":48000,"deficit":0,"free":852507,"maxOutputTokens":32768,"requestBytes":18262,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4713,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && md5sum shard-*.mjs | sort -u | head -5 && echo "--- distinct log sizes" && wc -c trace-*.log | 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=72815 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":72815,"growth":48000,"deficit":0,"free":784465,"maxOutputTokens":32768,"requestBytes":201709,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub:filesystem] Замер памяти завершён: 259 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 286 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":61596,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && md5sum shard-*.mjs | sort -u | wc -l && md5sum shard-*.mjs | sort -u
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && head -2 trace-05.log | cut -c1-120 && head -2 trace-29.log | cut -c1-120 && node --version
+[mcp-hub] [context] event=decision owner=local reason=none estimate=62662 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":62662,"growth":56883,"deficit":0,"free":785735,"maxOutputTokens":32768,"requestBytes":205226,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":62966,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && for i in $(seq -w 0 29); do inp=$(grep -o '"input":[0-9]*' trace-$i.log | head -1 | cut -d: -f2
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && node -e '
+const fs=require("fs");
+for (let i=0;i<30;i++){
+  const lines=fs.readFileSync(`trace-
+[mcp-hub] [context] event=decision owner=local reason=none estimate=64165 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":64165,"growth":56883,"deficit":0,"free":784232,"maxOutputTokens":32768,"requestBytes":209514,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":64305,"cacheReadInputTokens":52379,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=65382 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":65382,"growth":56883,"deficit":0,"free":783015,"maxOutputTokens":32768,"requestBytes":214061,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10988ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":65409,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=66666 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":66666,"growth":56883,"deficit":0,"free":781731,"maxOutputTokens":32768,"requestBytes":219204,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10179ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":66984,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && node verify.mjs 2>&1 | tail -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=67444 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":67444,"growth":56883,"deficit":0,"free":780953,"maxOutputTokens":32768,"requestBytes":220791,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":67525,"cacheReadInputTokens":55198,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && node verify.mjs 2>&1 | grep -E "FAIL.*\(ref\)|handcrafted" 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=67765 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":67765,"growth":56883,"deficit":0,"free":780632,"maxOutputTokens":32768,"requestBytes":221819,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11300ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11934ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":67812,"cacheReadInputTokens":55455,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-poOMoy/verify.mjs:updated
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && for i in $(seq -w 0 29); do
+printf 'export function evaluate(records) {
+  if (!Array.isArray(re
+[mcp-hub] [context] event=decision owner=local reason=none estimate=68951 T=452640 R=226320 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":68951,"growth":56883,"deficit":0,"free":779446,"maxOutputTokens":32768,"requestBytes":226233,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12179ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":69168,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && node verify.mjs 2>&1 | tail -36
+[mcp-hub] [context] event=decision owner=local reason=none estimate=69927 T=437511 R=245511 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11074918566775244,"inputLimit":875022,"estimatedInput":69927,"growth":48000,"deficit":0,"free":757095,"maxOutputTokens":32768,"requestBytes":228985,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":70214,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=71030 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":71030,"growth":48000,"deficit":0,"free":722920,"maxOutputTokens":32768,"requestBytes":232380,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12512ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11684ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":71088,"cacheReadInputTokens":58095,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && md5sum shard-*.mjs | sort -u && echo "--- files intact:" && ls trace-*.log | wc -l && cat packa
+[mcp-hub] [context] event=decision owner=local reason=none estimate=74394 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":74394,"growth":48000,"deficit":0,"free":719556,"maxOutputTokens":32768,"requestBytes":243690,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11732ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12777ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":75020,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-poOMoy && node verify.mjs 2>&1 | grep -E "handcrafted|RESULT"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=75770 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":75770,"growth":48000,"deficit":0,"free":718180,"maxOutputTokens":32768,"requestBytes":246798,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":75899,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-FlKki6): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3285 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3285,"growth":48000,"deficit":0,"free":790665,"maxOutputTokens":32768,"requestBytes":13127,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3395,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && ls -la && echo "---" && ls *.mjs 2>/dev/null | head -50 && echo "---" && ls *.log 2>/dev/null |
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5356 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5356,"growth":48000,"deficit":0,"free":788594,"maxOutputTokens":32768,"requestBytes":20150,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5880,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && for i in 00 01 02 03 04 05 06 07 08 09; do echo "=== shard-$i.mjs ==="; cat shard-$i.mjs; done 
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && head -40 trace-00.log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8291 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8291,"growth":48000,"deficit":0,"free":785659,"maxOutputTokens":32768,"requestBytes":28212,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8244,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && for i in 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29; do echo "=== shard-$i.mjs
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && wc -l trace-00.log trace-10.log trace-29.log && echo "--- уникальные значения полей по trace-00
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9382 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9382,"growth":48000,"deficit":0,"free":784568,"maxOutputTokens":32768,"requestBytes":32346,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9393,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && echo "--- tail trace-00 ---" && tail -5 trace-00.log && echo "--- md5 всех логов ---" && md5sum
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && echo "--- record без отдельных полей? ---" && grep -o '"seq":[0-9]*[^}]*' trace-00.log | grep -
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10859 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":10859,"growth":48000,"deficit":0,"free":783091,"maxOutputTokens":32768,"requestBytes":37238,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11101,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && for f in trace-00.log trace-05.log trace-10.log trace-15.log trace-20.log trace-25.log trace-29
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && echo "--- ошибки в последней записи каждого трейса ---" && for f in trace-*.log; do tail -1 $f 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12863 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12863,"growth":48000,"deficit":0,"free":781087,"maxOutputTokens":32768,"requestBytes":43862,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11856ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11869ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 257 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":13011,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && which node && node --version
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13447 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":13447,"growth":48000,"deficit":0,"free":780503,"maxOutputTokens":32768,"requestBytes":45696,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":13429,"cacheReadInputTokens":7936,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=14106 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":14106,"growth":48000,"deficit":0,"free":779844,"maxOutputTokens":32768,"requestBytes":48667,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":14079,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=14345 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":14345,"growth":48000,"deficit":0,"free":779605,"maxOutputTokens":32768,"requestBytes":49775,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":14306,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 30 файл(ов) — /tmp/mcp-ab-FlKki6/shard-00.mjs:updated, /tmp/mcp-ab-FlKki6/shard-01.mjs:updated, /tmp/mcp-ab-FlKki6/shard-02.mjs:updated, /tmp/mcp-ab-FlKki6/shard-03.mjs:updated, /tmp/mcp-ab-FlKki6/shard-04.mjs:updated, /tmp/mcp-ab-FlKki6/shard-05.mjs:updated, /tmp/mcp-ab-FlKki6/shard-06.mjs:updated, /tmp/mcp-ab-FlKki6/shard-07.mjs:updated, /tmp/mcp-ab-FlKki6/shard-08.mjs:updated, /tmp/mcp-ab-FlKki6/shard-09.mjs:updated, /tmp/mcp-ab-FlKki6/shard-10.mjs:updated, /tmp/mcp-ab-FlKki6/shard-11.mjs:updated, /tmp/mcp-ab-FlKki6/shard-12.mjs:updated, /tmp/mcp-ab-FlKki6/shard-13.mjs:updated, /tmp/mcp-ab-FlKki6/shard-14.mjs:updated, /tmp/mcp-ab-FlKki6/shard-15.mjs:updated, /tmp/mcp-ab-FlKki6/shard-16.mjs:updated, /tmp/mcp-ab-FlKki6/shard-17.mjs:updated, /tmp/mcp-ab-FlKki6/shard-18.mjs:updated, /tmp/mcp-ab-FlKki6/shard-19.mjs:updated, /tmp/mcp-ab-FlKki6/shard-20.mjs:updated, /tmp/mcp-ab-FlKki6/shard-21.mjs:updated, /tmp/mcp-ab-FlKki6/shard-22.mjs:updated, /tmp/mcp-ab-FlKki6/shard-23.mjs:updated, /tmp/mcp-ab-FlKki6/shard-24.mjs:updated, /tmp/mcp-ab-FlKki6/shard-25.mjs:updated, /tmp/mcp-ab-FlKki6/shard-26.mjs:updated, /tmp/mcp-ab-FlKki6/shard-27.mjs:updated, /tmp/mcp-ab-FlKki6/shard-28.mjs:updated, /tmp/mcp-ab-FlKki6/shard-29.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=20753 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":20753,"growth":48000,"deficit":0,"free":773197,"maxOutputTokens":32768,"requestBytes":72573,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":21606,"cacheReadInputTokens":13312,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=23192 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":23192,"growth":48000,"deficit":0,"free":770758,"maxOutputTokens":32768,"requestBytes":78948,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10875ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":23624,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && node tests-evaluate.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=24348 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":24348,"growth":48000,"deficit":0,"free":769602,"maxOutputTokens":32768,"requestBytes":81704,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12974ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11976ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":24371,"cacheReadInputTokens":20426,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && echo "=== git status ===" && git status --short && echo "=== логи и package.json не менялись? =
+[mcp-hub] [context] event=decision owner=local reason=none estimate=25004 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":25004,"growth":48000,"deficit":0,"free":768946,"maxOutputTokens":32768,"requestBytes":84263,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10802ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":25069,"cacheReadInputTokens":21066,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && for i in 00 05 10 15 20 25 29; do echo "=== shard-$i.mjs ==="; cat shard-$i.mjs; done
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FlKki6 && echo "=== grep export evaluate во всех 30 ===" && grep -l "export function evaluate" shard-*.mj
+[mcp-hub] [context] event=decision owner=local reason=none estimate=26597 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":26597,"growth":48000,"deficit":0,"free":767353,"maxOutputTokens":32768,"requestBytes":89832,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":26700,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=26957 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":26957,"growth":48000,"deficit":0,"free":766993,"maxOutputTokens":32768,"requestBytes":90783,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":26902,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] delegate: вручную сняты локальные блокировки dahl: подключений 1. Серверные ограничения не изменены.
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-4EoUVy): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3135 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3135,"growth":48000,"deficit":0,"free":790815,"maxOutputTokens":32768,"requestBytes":12338,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11600ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3249,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-4EoUVy → 115 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3615 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3615,"growth":48000,"deficit":0,"free":790335,"maxOutputTokens":32768,"requestBytes":13996,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3599,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3721 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3721,"growth":48000,"deficit":0,"free":790229,"maxOutputTokens":32768,"requestBytes":14441,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3709,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-4EoUVy/source.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4080 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4080,"growth":48000,"deficit":0,"free":789870,"maxOutputTokens":32768,"requestBytes":16030,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4080,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: node -e "import('./source.mjs').then(m => { const c=[['  Äpfel und Birnen  ','äpfel-und-birnen'],['Hello_World_Foo','hel
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4596 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4596,"growth":48000,"deficit":0,"free":789354,"maxOutputTokens":32768,"requestBytes":17880,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4640,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: node -e "import('./source.mjs').then(m => { const c=[['  Äpfel und Birnen  ','äpfel-und-birnen'],['Hello_World_Foo','hel
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5225 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5225,"growth":48000,"deficit":0,"free":788725,"maxOutputTokens":32768,"requestBytes":19918,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5302,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6183 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6183,"growth":48000,"deficit":0,"free":787767,"maxOutputTokens":32768,"requestBytes":23563,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10082ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6064,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6202 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6202,"growth":48000,"deficit":0,"free":787748,"maxOutputTokens":32768,"requestBytes":24134,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub:filesystem] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6204,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-v0bkat): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3277 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3277,"growth":48000,"deficit":0,"free":790673,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11699ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12895ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11987ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3396,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-v0bkat → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3789 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3789,"growth":48000,"deficit":0,"free":790161,"maxOutputTokens":32768,"requestBytes":14750,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10232ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10977ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 257 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 262 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3795,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] batch_call: 5 шаг(ов), режим sequential
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: grep_files
+[mcp-hub] batch_call: все 5 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4232 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4232,"growth":48000,"deficit":0,"free":789718,"maxOutputTokens":32768,"requestBytes":16418,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4263,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-v0bkat && echo "---" && cat /tmp/mcp-ab-v0bkat/package.json 2>/dev/null || echo "нет package.json"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4722 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4722,"growth":48000,"deficit":0,"free":789228,"maxOutputTokens":32768,"requestBytes":18201,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4778,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] batch_call: 4 шаг(ов), режим sequential
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] batch_call: все 4 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5170 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5170,"growth":48000,"deficit":0,"free":788780,"maxOutputTokens":32768,"requestBytes":19773,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5198,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub] apply_patch: 4 файл(ов) — /tmp/mcp-ab-v0bkat/pricing.mjs:updated, /tmp/mcp-ab-v0bkat/cache.mjs:updated, /tmp/mcp-ab-v0bkat/retry.mjs:updated, /tmp/mcp-ab-v0bkat/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6208 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6208,"growth":48000,"deficit":0,"free":787742,"maxOutputTokens":32768,"requestBytes":23946,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12014ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11883ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6343,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] batch_call: 4 шаг(ов), режим sequential
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] batch_call: все 4 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7349 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7349,"growth":48000,"deficit":0,"free":786601,"maxOutputTokens":32768,"requestBytes":27810,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12733ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10737ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11385ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12289ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11182ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7386,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9262 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9262,"growth":48000,"deficit":0,"free":784688,"maxOutputTokens":32768,"requestBytes":35073,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11397ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12249ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9583,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v0bkat && git status --short && echo "---" && node tests.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10037 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":10037,"growth":48000,"deficit":0,"free":783913,"maxOutputTokens":32768,"requestBytes":37002,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10161,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-v0bkat/tests.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10692 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":10692,"growth":48000,"deficit":0,"free":783258,"maxOutputTokens":32768,"requestBytes":39201,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10783,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v0bkat && node tests.mjs && echo "EXIT=$?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11287 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":11287,"growth":48000,"deficit":0,"free":782663,"maxOutputTokens":32768,"requestBytes":41625,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12266ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10745ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12177ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11413,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] batch_call: 1 шаг(ов), режим sequential
+[mcp-hub] batch_call: 1 шаг(ов) с ошибкой из 1
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12039 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12039,"growth":48000,"deficit":0,"free":781911,"maxOutputTokens":32768,"requestBytes":44308,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10599ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12046,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12846 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12846,"growth":48000,"deficit":0,"free":781104,"maxOutputTokens":32768,"requestBytes":47714,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12848,"cacheReadInputTokens":9728,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-EOF8jQ): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3285 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3285,"growth":48000,"deficit":0,"free":790665,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3397,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-EOF8jQ → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3851 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3851,"growth":48000,"deficit":0,"free":790099,"maxOutputTokens":32768,"requestBytes":15035,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11167ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10931ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3815,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4238 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4238,"growth":48000,"deficit":0,"free":789712,"maxOutputTokens":32768,"requestBytes":16638,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4200,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-EOF8jQ && cat /tmp/mcp-ab-EOF8jQ/package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4767 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4767,"growth":48000,"deficit":0,"free":789183,"maxOutputTokens":32768,"requestBytes":18807,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12952ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12928ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4778,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5108 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5108,"growth":48000,"deficit":0,"free":788842,"maxOutputTokens":32768,"requestBytes":19925,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11434ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5062,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5594 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5594,"growth":48000,"deficit":0,"free":788356,"maxOutputTokens":32768,"requestBytes":21893,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5551,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && wc -l *.mjs && for f in *.mjs; do echo "== $f =="; cat "$f"; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5808 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5808,"growth":48000,"deficit":0,"free":788142,"maxOutputTokens":32768,"requestBytes":22851,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10041ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12754ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5836,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-EOF8jQ/pricing.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6613 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6613,"growth":48000,"deficit":0,"free":787337,"maxOutputTokens":32768,"requestBytes":26093,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12024ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12384ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10532ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10878ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6746,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && for f in *.mjs; do echo "== $f =="; cat "$f"; done && node --check pricing.mjs && node --check 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7135 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7135,"growth":48000,"deficit":0,"free":786815,"maxOutputTokens":32768,"requestBytes":27539,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7170,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-EOF8jQ/cache.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7772 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7772,"growth":48000,"deficit":0,"free":786178,"maxOutputTokens":32768,"requestBytes":30109,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10615ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7865,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && for f in *.mjs; do echo "== $f =="; cat "$f"; done && node --check pricing.mjs && node --check 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8328 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8328,"growth":48000,"deficit":0,"free":785622,"maxOutputTokens":32768,"requestBytes":31837,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8365,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8546 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8546,"growth":48000,"deficit":0,"free":785404,"maxOutputTokens":32768,"requestBytes":32584,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8550,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-EOF8jQ/retry.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8891 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8891,"growth":48000,"deficit":0,"free":785059,"maxOutputTokens":32768,"requestBytes":33948,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8932,"cacheReadInputTokens":7936,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-EOF8jQ/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9357 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9357,"growth":48000,"deficit":0,"free":784593,"maxOutputTokens":32768,"requestBytes":35733,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10176ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12947ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9418,"cacheReadInputTokens":8448,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "== $f =="; cat "$f"; done && echo
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10074 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":10074,"growth":48000,"deficit":0,"free":783876,"maxOutputTokens":32768,"requestBytes":38133,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10120,"cacheReadInputTokens":8960,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11845 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":11845,"growth":48000,"deficit":0,"free":782105,"maxOutputTokens":32768,"requestBytes":44902,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12026,"cacheReadInputTokens":9472,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && node tests.mjs; echo "EXIT=$?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12524 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12524,"growth":48000,"deficit":0,"free":781426,"maxOutputTokens":32768,"requestBytes":47162,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12695,"cacheReadInputTokens":11520,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13561 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":13561,"growth":48000,"deficit":0,"free":773882,"maxOutputTokens":32768,"requestBytes":50738,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11357ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11627ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":13514,"cacheReadInputTokens":12032,"stages":[]}
+[mcp-hub] batch_call: 2 шаг(ов), режим sequential
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-EOF8jQ && node --check pricing.mjs && node --check cache.mjs && node --check retry.mjs && node --check en
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] batch_call: все 2 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13814 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":13814,"growth":48000,"deficit":0,"free":773629,"maxOutputTokens":32768,"requestBytes":51975,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":13871,"cacheReadInputTokens":12544,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-sdpg5i): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3288 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3288,"growth":48000,"deficit":0,"free":784155,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11835ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3397,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-sdpg5i && find . -type f -not -path './.git/*' | head -100
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3812 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3812,"growth":48000,"deficit":0,"free":783631,"maxOutputTokens":32768,"requestBytes":14856,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3824,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] batch_call: 5 шаг(ов), режим sequential
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] batch_call: все 5 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4262 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":4262,"growth":48000,"deficit":0,"free":783181,"maxOutputTokens":32768,"requestBytes":16565,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4309,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4537 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":4537,"growth":48000,"deficit":0,"free":782906,"maxOutputTokens":32768,"requestBytes":17506,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4499,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5584 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5584,"growth":48000,"deficit":0,"free":781859,"maxOutputTokens":32768,"requestBytes":22183,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5723,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5997 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5997,"growth":48000,"deficit":0,"free":781446,"maxOutputTokens":32768,"requestBytes":23282,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12724ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 262 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 267 МБ (пик по дереву процессов)
+[mcp-hub] [transport] event=provider-busy-retry wait=11034ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5969,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7732 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7732,"growth":48000,"deficit":0,"free":779711,"maxOutputTokens":32768,"requestBytes":30102,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10811ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11463ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11135ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12565ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8058,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-sdpg5i && node --test tests.test.mjs 2>&1 | tail -30
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8506 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":8506,"growth":48000,"deficit":0,"free":778937,"maxOutputTokens":32768,"requestBytes":31825,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8591,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-sdpg5i/tests.test.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9043 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":9043,"growth":48000,"deficit":0,"free":778400,"maxOutputTokens":32768,"requestBytes":33563,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9120,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-sdpg5i && node --test tests.test.mjs 2>&1 | tail -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9564 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":9564,"growth":48000,"deficit":0,"free":777879,"maxOutputTokens":32768,"requestBytes":35257,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9623,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10725 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":10725,"growth":48000,"deficit":0,"free":776718,"maxOutputTokens":32768,"requestBytes":39820,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10697,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-CYh0fF): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3290 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3290,"growth":48000,"deficit":0,"free":784153,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11647ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11056ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10883ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12422ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3398,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-CYh0fF → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3843 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3843,"growth":48000,"deficit":0,"free":783600,"maxOutputTokens":32768,"requestBytes":15092,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3814,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la && find . -type f | head -50
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4514 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":4514,"growth":48000,"deficit":0,"free":782929,"maxOutputTokens":32768,"requestBytes":17546,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4712,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5212 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5212,"growth":48000,"deficit":0,"free":782231,"maxOutputTokens":32768,"requestBytes":19542,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10144ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub] [transport] event=provider-busy-retry wait=12386ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5195,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: git log --oneline -10 && git diff HEAD --stat
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5644 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5644,"growth":48000,"deficit":0,"free":781799,"maxOutputTokens":32768,"requestBytes":21369,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12784ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12808ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10806ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5669,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: git status --short && git diff HEAD -- package.json
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6078 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":6078,"growth":48000,"deficit":0,"free":781365,"maxOutputTokens":32768,"requestBytes":23032,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6094,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs package.json; do echo "=== $f ==="; cat "$f"; echo; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6380 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":6380,"growth":48000,"deficit":0,"free":781063,"maxOutputTokens":32768,"requestBytes":24089,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6388,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6611 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":6611,"growth":48000,"deficit":0,"free":780832,"maxOutputTokens":32768,"requestBytes":25011,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10014ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6566,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs package.json; do echo "=== $f ==="; cat "$f"; echo; done; echo "=== 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6912 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":6912,"growth":48000,"deficit":0,"free":780531,"maxOutputTokens":32768,"requestBytes":26326,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6909,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 4 файл(ов) — /tmp/mcp-ab-CYh0fF/pricing.mjs:updated, /tmp/mcp-ab-CYh0fF/cache.mjs:updated, /tmp/mcp-ab-CYh0fF/retry.mjs:updated, /tmp/mcp-ab-CYh0fF/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7987 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7987,"growth":48000,"deficit":0,"free":779456,"maxOutputTokens":32768,"requestBytes":30420,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8154,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8390 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":8390,"growth":48000,"deficit":0,"free":779053,"maxOutputTokens":32768,"requestBytes":31359,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8343,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat "$f"; echo; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8931 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":8931,"growth":48000,"deficit":0,"free":778512,"maxOutputTokens":32768,"requestBytes":33495,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8970,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10979 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":10979,"growth":48000,"deficit":0,"free":776464,"maxOutputTokens":32768,"requestBytes":41289,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11995ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11181,"cacheReadInputTokens":8448,"stages":[]}
+[mcp-hub] Вызов консоли: node tests.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11579 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":11579,"growth":48000,"deficit":0,"free":775864,"maxOutputTokens":32768,"requestBytes":43188,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11670,"cacheReadInputTokens":10496,"stages":[]}
+[mcp-hub] Вызов консоли: git status --short && git diff --stat
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12720 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":12720,"growth":48000,"deficit":0,"free":774723,"maxOutputTokens":32768,"requestBytes":47396,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12760,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12987 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":12987,"growth":48000,"deficit":0,"free":774456,"maxOutputTokens":32768,"requestBytes":48268,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11121ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12953ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12932,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-DrOdM4): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3199 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3199,"growth":48000,"deficit":0,"free":784244,"maxOutputTokens":32768,"requestBytes":12614,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3298,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3775 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3775,"growth":48000,"deficit":0,"free":783668,"maxOutputTokens":32768,"requestBytes":14740,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10658ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12413ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10716ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11271ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10224ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11975ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub] [transport] event=provider-busy-retry wait=11012ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12844ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3833,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs; echo "EXIT CODE: $?"
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5343 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5343,"growth":48000,"deficit":0,"free":782100,"maxOutputTokens":32768,"requestBytes":21011,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10311ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11119ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10119ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10559ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12679ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12832ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5483,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls -la tests && wc -l tests/*
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7126 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7126,"growth":48000,"deficit":0,"free":780317,"maxOutputTokens":32768,"requestBytes":26780,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7142,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9589 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":9589,"growth":48000,"deficit":0,"free":777854,"maxOutputTokens":32768,"requestBytes":36327,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9424,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-DrOdM4/lib.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9971 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":9971,"growth":48000,"deficit":0,"free":777472,"maxOutputTokens":32768,"requestBytes":38635,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10002,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs; echo "EXIT CODE: $?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11131 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":11131,"growth":48000,"deficit":0,"free":776312,"maxOutputTokens":32768,"requestBytes":43267,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11230,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11930 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":11930,"growth":48000,"deficit":0,"free":775513,"maxOutputTokens":32768,"requestBytes":46115,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12287ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11897,"cacheReadInputTokens":11008,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-FMr5gx, /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-FMr5gx): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3199 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3199,"growth":48000,"deficit":0,"free":784244,"maxOutputTokens":32768,"requestBytes":12614,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3299,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3552 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":3552,"growth":48000,"deficit":0,"free":783891,"maxOutputTokens":32768,"requestBytes":13837,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3562,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FMr5gx && node run-tests.mjs; echo "EXIT_CODE=$?"
+[mcp-hub] code_outline: /tmp/mcp-ab-FMr5gx → 370 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4801 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":4801,"growth":48000,"deficit":0,"free":782642,"maxOutputTokens":32768,"requestBytes":19200,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12863ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4926,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7063 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7063,"growth":48000,"deficit":0,"free":780380,"maxOutputTokens":32768,"requestBytes":26902,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12300ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10028ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 266 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6814,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-FMr5gx/lib.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7291 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7291,"growth":48000,"deficit":0,"free":780152,"maxOutputTokens":32768,"requestBytes":28969,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12417ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7320,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FMr5gx && node run-tests.mjs; echo "EXIT_CODE=$?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8455 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8455,"growth":48000,"deficit":0,"free":785495,"maxOutputTokens":32768,"requestBytes":33530,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8601,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9198 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9198,"growth":48000,"deficit":0,"free":784752,"maxOutputTokens":32768,"requestBytes":35960,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9187,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9441 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9441,"growth":48000,"deficit":0,"free":784509,"maxOutputTokens":32768,"requestBytes":36924,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12484ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12365ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9399,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-87r4ww, /tmp/mcp-ab-FMr5gx, /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-87r4ww): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3294 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3294,"growth":48000,"deficit":0,"free":790656,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10470ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3397,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-87r4ww → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3916 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3916,"growth":48000,"deficit":0,"free":790034,"maxOutputTokens":32768,"requestBytes":15407,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10662ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11033ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3920,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-87r4ww && cat /tmp/mcp-ab-87r4ww/package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4697 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4697,"growth":48000,"deficit":0,"free":789253,"maxOutputTokens":32768,"requestBytes":18390,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub:filesystem] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4733,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: node --version
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5100 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5100,"growth":48000,"deficit":0,"free":788850,"maxOutputTokens":32768,"requestBytes":19851,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5104,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5388 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5388,"growth":48000,"deficit":0,"free":788562,"maxOutputTokens":32768,"requestBytes":20969,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5390,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-87r4ww && cat /tmp/mcp-ab-87r4ww/package.json
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5939 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5939,"growth":48000,"deficit":0,"free":788011,"maxOutputTokens":32768,"requestBytes":23040,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11421ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11458ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11595ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11733ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11415ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6004,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat "$f"; echo; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6247 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6247,"growth":48000,"deficit":0,"free":787703,"maxOutputTokens":32768,"requestBytes":23948,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6244,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-87r4ww/pricing.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7265 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7265,"growth":48000,"deficit":0,"free":786685,"maxOutputTokens":32768,"requestBytes":28131,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12707ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12729ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7370,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat "$f"; echo; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7757 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7757,"growth":48000,"deficit":0,"free":786193,"maxOutputTokens":32768,"requestBytes":29580,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10772ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12340ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7776,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-87r4ww/cache.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8379 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":8379,"growth":48000,"deficit":0,"free":785571,"maxOutputTokens":32768,"requestBytes":32053,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":8479,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов консоли: for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat "$f"; echo; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9205 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9205,"growth":48000,"deficit":0,"free":784745,"maxOutputTokens":32768,"requestBytes":34847,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9180,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-87r4ww/retry.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-87r4ww/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9925 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9925,"growth":48000,"deficit":0,"free":784025,"maxOutputTokens":32768,"requestBytes":37787,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12080ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10711ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12760ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11385ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":10002,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11733 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":11733,"growth":48000,"deficit":0,"free":782217,"maxOutputTokens":32768,"requestBytes":44329,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11906,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-87r4ww && node tests.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12911 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12911,"growth":48000,"deficit":0,"free":781039,"maxOutputTokens":32768,"requestBytes":48230,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12940,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13948 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":13948,"growth":48000,"deficit":0,"free":780002,"maxOutputTokens":32768,"requestBytes":52426,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12360ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":13893,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-Hzz0XR, /tmp/mcp-ab-87r4ww, /tmp/mcp-ab-FMr5gx, /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-Hzz0XR): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3295 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3295,"growth":48000,"deficit":0,"free":790655,"maxOutputTokens":32768,"requestBytes":12952,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10262ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12158ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12495ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3396,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-Hzz0XR → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3799 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3799,"growth":48000,"deficit":0,"free":790151,"maxOutputTokens":32768,"requestBytes":14840,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12784ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10484ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 263 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3777,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-Hzz0XR && cat /tmp/mcp-ab-Hzz0XR/package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4546 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4546,"growth":48000,"deficit":0,"free":789404,"maxOutputTokens":32768,"requestBytes":17823,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4578,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-Hzz0XR
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5081 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5081,"growth":48000,"deficit":0,"free":788869,"maxOutputTokens":32768,"requestBytes":19748,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10360ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5138,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5423 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5423,"growth":48000,"deficit":0,"free":788527,"maxOutputTokens":32768,"requestBytes":20866,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5421,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5657 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5657,"growth":48000,"deficit":0,"free":788293,"maxOutputTokens":32768,"requestBytes":21855,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5609,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-Hzz0XR && for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat "$f"; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5864 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5864,"growth":48000,"deficit":0,"free":788086,"maxOutputTokens":32768,"requestBytes":22795,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5866,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] apply_patch: 4 файл(ов) — /tmp/mcp-ab-Hzz0XR/pricing.mjs:updated, /tmp/mcp-ab-Hzz0XR/cache.mjs:updated, /tmp/mcp-ab-Hzz0XR/retry.mjs:updated, /tmp/mcp-ab-Hzz0XR/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6939 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":6939,"growth":48000,"deficit":0,"free":787011,"maxOutputTokens":32768,"requestBytes":26860,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10399ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7109,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7347 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":7347,"growth":48000,"deficit":0,"free":786603,"maxOutputTokens":32768,"requestBytes":27806,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10855ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10721ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7298,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9153 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9153,"growth":48000,"deficit":0,"free":784797,"maxOutputTokens":32768,"requestBytes":34660,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9325,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-Hzz0XR && node test.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9968 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":9968,"growth":48000,"deficit":0,"free":783982,"maxOutputTokens":32768,"requestBytes":37169,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":9976,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Hzz0XR/test.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11231 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":11231,"growth":48000,"deficit":0,"free":782719,"maxOutputTokens":32768,"requestBytes":41610,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10973ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10613ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11380,"cacheReadInputTokens":9472,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-Hzz0XR && node test.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11888 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":11888,"growth":48000,"deficit":0,"free":782062,"maxOutputTokens":32768,"requestBytes":43671,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":11885,"cacheReadInputTokens":10752,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12710 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":12710,"growth":48000,"deficit":0,"free":781240,"maxOutputTokens":32768,"requestBytes":47059,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":12636,"cacheReadInputTokens":11264,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-OLcN8T, /tmp/mcp-ab-Hzz0XR, /tmp/mcp-ab-87r4ww, /tmp/mcp-ab-FMr5gx, /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-OLcN8T): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3149 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3149,"growth":48000,"deficit":0,"free":790801,"maxOutputTokens":32768,"requestBytes":12338,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10048ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12143ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10423ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3249,"cacheReadInputTokens":256,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-OLcN8T → 115 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3601 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3601,"growth":48000,"deficit":0,"free":790349,"maxOutputTokens":32768,"requestBytes":14017,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3588,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3704 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3704,"growth":48000,"deficit":0,"free":790246,"maxOutputTokens":32768,"requestBytes":14462,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3698,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-OLcN8T/source.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4096 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4096,"growth":48000,"deficit":0,"free":789854,"maxOutputTokens":32768,"requestBytes":16151,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=12593ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 262 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 265 МБ (пик по дереву процессов)
+[mcp-hub] [transport] event=provider-busy-retry wait=10867ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4090,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4269 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4269,"growth":48000,"deficit":0,"free":789681,"maxOutputTokens":32768,"requestBytes":16854,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11003ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4231,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: node -e "import('./source.mjs').then(m => { const t = m.normalizeLabel; const cases = ['  Hello   World  ', 'foo__bar_ba
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4748 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4748,"growth":48000,"deficit":0,"free":789202,"maxOutputTokens":32768,"requestBytes":18709,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4774,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5234 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":5234,"growth":48000,"deficit":0,"free":788716,"maxOutputTokens":32768,"requestBytes":20512,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10901ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12963ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11073ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5134,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-EtVMXd, /tmp/mcp-ab-OLcN8T, /tmp/mcp-ab-Hzz0XR, /tmp/mcp-ab-87r4ww, /tmp/mcp-ab-FMr5gx, /tmp/mcp-ab-DrOdM4, /tmp/mcp-ab-CYh0fF, /tmp/mcp-ab-sdpg5i, /tmp/mcp-ab-EOF8jQ, /tmp/mcp-ab-v0bkat, /tmp/mcp-ab-4EoUVy, /tmp/mcp-ab-FlKki6, /tmp/mcp-ab-poOMoy, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-EtVMXd): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3148 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3148,"growth":48000,"deficit":0,"free":790802,"maxOutputTokens":32768,"requestBytes":12338,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11488ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=10215ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12567ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=11546ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12236ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12158ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub:filesystem] Замер памяти завершён: 260 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3247,"cacheReadInputTokens":2816,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: grep_files
+[mcp-hub] Ошибка вызова grep_files: Путь не существует: /tmp/mcp-ab-EtVmXd
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3579 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":3579,"growth":48000,"deficit":0,"free":790371,"maxOutputTokens":32768,"requestBytes":13949,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":3582,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-* 2>/dev/null; ls /tmp | head -50
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4441 T=420975 R=228975 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.14435946462715105,"inputLimit":841950,"estimatedInput":4441,"growth":48000,"deficit":0,"free":789509,"maxOutputTokens":32768,"requestBytes":16937,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":4753,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-EtVMXd; echo "---"; cat /tmp/mcp-ab-EtVMXd/*.mjs 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5010 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5010,"growth":48000,"deficit":0,"free":782433,"maxOutputTokens":32768,"requestBytes":17814,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10263ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [transport] event=provider-busy-retry wait=12681ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5042,"cacheReadInputTokens":4454,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5344 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5344,"growth":48000,"deficit":0,"free":782099,"maxOutputTokens":32768,"requestBytes":19030,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11387ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5298,"cacheReadInputTokens":4758,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-EtVMXd/source.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5572 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":5572,"growth":48000,"deficit":0,"free":781871,"maxOutputTokens":32768,"requestBytes":20167,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=11606ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":5574,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cat > /tmp/check.mjs <<'EOF'
+import { normalizeLabel } from '/tmp/mcp-ab-EtVMXd/source.mjs';
+
+const cases = [
+  ['  Hell
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6392 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":6392,"growth":48000,"deficit":0,"free":781051,"maxOutputTokens":32768,"requestBytes":23082,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [transport] event=provider-busy-retry wait=10558ms model=dahl/deepseek-ai/DeepSeek-V4-Flash-0731
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":6408,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] Вызов консоли: cat > /tmp/check2.mjs <<'EOF'
+import { normalizeLabel } from '/tmp/mcp-ab-EtVMXd/source.mjs';
+
+const cases = [
+  ['  Hel
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7383 T=417721 R=225721 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.15097159940209268,"inputLimit":835443,"estimatedInput":7383,"growth":48000,"deficit":0,"free":780060,"maxOutputTokens":32768,"requestBytes":26606,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"dahl/deepseek-ai/DeepSeek-V4-Flash-0731","inputTokens":7400,"cacheReadInputTokens":6144,"stages":[]}

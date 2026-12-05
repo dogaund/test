@@ -1,0 +1,11 @@
+{"experiment":"X0","task":"context-cache","arm":"B","rep":0,"success":false,"failureClass":"model"}
+{"experiment":"X7","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X7",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X7 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /tmp/gate-1796429592/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /tmp/gate-1796429592
