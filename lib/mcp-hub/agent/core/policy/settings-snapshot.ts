@@ -40,6 +40,14 @@ export interface ExperimentFlags {
   readonly scriptTools: boolean
   /** ARCH7 7.6b (X10): grep_files mode "ast" в схемах хода. Для effective-config. */
   readonly structuralGrep: boolean
+  /** X13: подбор контекста по релевантности (agent/context-methods.ts). */
+  readonly relevanceRetrieval: boolean
+  /** X14: сжатие хвоста хода дешёвой моделью вместо маскирования. */
+  readonly cheapModelSummary: boolean
+  /** X15: склейка повторных чтений одного файла. */
+  readonly mergeRepeatReads: boolean
+  /** X16: обрезка вывода > 4000 токенов с recall. */
+  readonly truncateExpand: boolean
 }
 
 /** Настройки поступления результатов (ToolResultIngestor). */
@@ -121,6 +129,10 @@ export function experimentFlagsFromProject(projectExperiments: ProjectExperiment
     phaseEffort: enabled("phase-effort"),
     scriptTools: enabled("script-tools"),
     structuralGrep: enabled("structural-grep"),
+    relevanceRetrieval: enabled("relevance-retrieval"),
+    cheapModelSummary: enabled("cheap-summary"),
+    mergeRepeatReads: enabled("merge-repeat-reads"),
+    truncateExpand: enabled("truncate-expand"),
   })
 }
 

@@ -22,7 +22,7 @@
     "lib/mcp-hub/agent/context-recall.ts",
     "scripts/core-schema-snapshot.ts"
   ],
-  "sourcesHash": "4fbfc312fe945efc5cc4238afbdc24686edf404fa424de74231654583e61226f",
+  "sourcesHash": "b8ef7e64ea2be5af12d46ab60997e43f117558184d77ab6366e955c6df22444e",
   "policies": {
     "quality/normal": {
       "tools": [

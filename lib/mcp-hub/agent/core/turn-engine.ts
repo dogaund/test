@@ -9,6 +9,7 @@ import { evaluateTextReply, type StepVerdict } from "./turn-completion"
 import { runStepLoop, done, CONTINUE, RETRY, type StepOutcome, type StepReply } from "./step-kernel"
 import { recoverFromRequestError } from "./turn-recovery"
 import { withProjectExperiments } from "./policy/settings-snapshot"
+import { leaseSummaryGenerate } from "../context-methods"
 import { executeToolBatch, prefetchParallelReads, type ToolBatchContext } from "./tool-executor"
 import { prepareIterationContext, arrivalCapForInsertion } from "./context-engine"
 import { readFilesRegistry, liveStaleEconomics } from "./context-helpers"
@@ -338,6 +339,8 @@ export class TurnStepEngine {
       onProviderCompactionUsage: completion => completion.cost ?? (s.turn.lease.client.provider.freeTokens ? 0 : s.turn.lease.client.provider.pricing ? completionCost(completion.usage, s.turn.lease.client.provider) : null),
       currentUserMessage: s.currentUserMessage,
       onWorkingSet: (files, iteration) => { run.workingSetPaths = new Set(files); run.workingSetIteration = iteration },
+      // X14 (cheap-summary): сводка хвоста хода моделью пула summary/воркеров, токены учитываются в ходе.
+      cheapSummary: cfg.policy.context.cheapModelSummary ? leaseSummaryGenerate({ acquire: (role, tokens, forced, opts) => port.deps.acquire(role, tokens, forced, opts), complete: (lease, options) => port.meteredCompletion(run, lease.client, options, true) }) : undefined,
     })
     if (!prepared) return null
     if (prepared.maxOutputTokens !== undefined && run.prepared) run.prepared.maxOutputTokens = prepared.maxOutputTokens

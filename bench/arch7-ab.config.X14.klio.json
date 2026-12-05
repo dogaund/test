@@ -1,0 +1,38 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X14 cheap-summary: N2 сжатие хвоста хода дешёвой моделью (пул summary, иначе воркеров) вместо маскирования; сбой — прежнее сжатие. На klio-стенде единственный провайдер — та же DeepSeek V4.1 Flash, т.е. проверяется «сводка против маскирования», а не разница цен моделей; срабатывает только при пороге компакции. A = X0-базис (DEFAULT_EXPERIMENTS 7.6), B = базис + cheap-summary. Переключатель: MCP_HUB_EXPERIMENT → settings.experiments проекта (exclusive), методика контекста хода (ContextSpec), сверяется effective-config.experimentsAll.",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,cheap-summary"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "cacheFreeOnly": true
+}

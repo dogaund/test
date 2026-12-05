@@ -17,6 +17,7 @@ import { estimateTextTokens } from "../token-estimate"
 import { recordContextEvent } from "../context-journal"
 import { THRESHOLD_CURVES, type ArrivalCaps, type ThresholdCurve } from "./policy/table"
 import { sourceId } from "../summary-selection"
+import { applyContextMethods, cheapSummaryCompaction } from "../context-methods"
 import { iterationFacts, type PrepareIterationParams, type PrepareIterationResult } from "./iteration-context"
 export type { PrepareIterationParams, PrepareIterationResult } from "./iteration-context"
 
@@ -272,6 +273,13 @@ export async function prepareIterationContext(params: PrepareIterationParams): P
       stages,
     }).catch(error => params.logger.warn(`[context] event=journal-unavailable error=${String(error)}`))
   }
+  // X13/X15: вид запроса (транскрипт не меняется, recall находит оригиналы).
+  const methods = applyContextMethods(outgoing, params.context)
+  if (methods.stages.length) {
+    params.logger.info(`[context] event=context-methods ${JSON.stringify({ stages: methods.stages, before: countInput(outgoing), after: countInput(methods.messages) })}`)
+    outgoing = methods.messages
+    refreshSnapshot()
+  }
   const reviewed = params.reviewStep ? await params.reviewStep(economyChanged, outgoing, tools()) : { outgoing, maxOutputTokens: undefined }
   if (!reviewed) return null
   // ТЗ-АРХ-4-АУДИТ (P1-03): финальная форма запроса неизменяема ПОСЛЕ review.
@@ -342,6 +350,17 @@ export async function prepareIterationContext(params: PrepareIterationParams): P
   async function localCompact() {
     if (await retrofitArtifactsChanged()) stages.push("retrofit-artifacts")
     await applyOversizedUser()
+    // X14: хвост хода — сводка дешёвой моделью до маскирования; сбой/нечего сжимать — прежний путь.
+    if (params.context.cheapModelSummary && params.cheapSummary && countInput(outgoing) > policy.R) {
+      const summarized = await cheapSummaryCompaction(outgoing, params.cheapSummary, { signal: params.signal, contextTokens: snapshot.inputLimit, onError: error => params.logger.warn(`[context] event=cheap-summary-failed error=${String(error)}`) })
+      if (summarized && countInput(summarized) < countInput(outgoing)) {
+        params.transcript.replaceAll(...summarized)
+        outgoing = resyncOutgoing()
+        stages.push("cheap-summary")
+        refreshSnapshot()
+        if (countInput(outgoing) <= policy.R) return
+      }
+    }
     await physical(false)
     if (params.context.economyStage && countInput(outgoing) > policy.R) {
       const optimized = await params.prepareEconomy(messages, policy)

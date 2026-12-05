@@ -189,7 +189,7 @@ function fatal(port: TurnEnginePort, run: ActiveRun, message: string, error = ne
 }
 
 /** S21, Д16: имена включённых методик из флагов снимка (для effective-config). */
-function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean; scriptTools: boolean; structuralGrep: boolean }): string[] {
+function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean; scriptTools: boolean; structuralGrep: boolean; relevanceRetrieval: boolean; cheapModelSummary: boolean; mergeRepeatReads: boolean; truncateExpand: boolean }): string[] {
   const names: string[] = []
   if (flags.loopGuard) names.push("loop-guard")
   if (flags.exploreScout) names.push("explore-scout")
@@ -203,6 +203,11 @@ function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boole
   // X4/X10: инструменты руки B добавляет session.ts по тем же флагам проекта; без них стенд видел config-invalid.
   if (flags.scriptTools) names.push("script-tools")
   if (flags.structuralGrep) names.push("structural-grep")
+  // X13–X16: методики сборки контекста (ContextSpec хода).
+  if (flags.relevanceRetrieval) names.push("relevance-retrieval")
+  if (flags.cheapModelSummary) names.push("cheap-summary")
+  if (flags.mergeRepeatReads) names.push("merge-repeat-reads")
+  if (flags.truncateExpand) names.push("truncate-expand")
   return names
 }
 

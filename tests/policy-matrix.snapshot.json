@@ -35,7 +35,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -97,7 +101,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -159,7 +167,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -221,7 +233,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -283,7 +299,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -345,7 +365,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -407,7 +431,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -469,7 +497,11 @@
       "clearAtLeast": 8000,
       "deltaRead": true,
       "skeletonGuard": true,
-      "indexSkeletons": true
+      "indexSkeletons": true,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -573,7 +605,11 @@
           "everyIterations": 20,
           "cooldownMs": 60000
         }
-      }
+      },
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -677,7 +713,11 @@
           "everyIterations": 20,
           "cooldownMs": 60000
         }
-      }
+      },
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -739,7 +779,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -801,7 +845,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -863,7 +911,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -925,7 +977,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -987,7 +1043,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1049,7 +1109,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1111,7 +1175,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -1173,7 +1241,11 @@
       "clearAtLeast": 0,
       "deltaRead": false,
       "skeletonGuard": false,
-      "indexSkeletons": false
+      "indexSkeletons": false,
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -1277,7 +1349,11 @@
           "everyIterations": 20,
           "cooldownMs": 60000
         }
-      }
+      },
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1381,7 +1457,11 @@
           "everyIterations": 20,
           "cooldownMs": 60000
         }
-      }
+      },
+      "relevanceRetrieval": false,
+      "cheapModelSummary": false,
+      "mergeRepeatReads": false,
+      "truncateExpand": false
     },
     "completion": {
       "continueAcrossTurns": false,

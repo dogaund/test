@@ -1,0 +1,38 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X13 relevance-retrieval: N1 подбор контекста по релевантности (BM25 + пути; последние 4 пачки и закреплённые не трогаются). A = X0-базис (DEFAULT_EXPERIMENTS 7.6), B = базис + relevance-retrieval. Переключатель: MCP_HUB_EXPERIMENT → settings.experiments проекта (exclusive), методика контекста хода (ContextSpec), сверяется effective-config.experimentsAll.",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,relevance-retrieval"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "cacheFreeOnly": true
+}

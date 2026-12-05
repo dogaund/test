@@ -10,6 +10,8 @@ import { protectedContext } from '../protected-context'
 import { sourceId } from '../summary-selection'
 import { computeStaleAllow } from './context-fsm'
 import type { ContextRow } from './policy/table'
+import type { ContextMethodFlags } from './policy/build'
+import type { CheapSummaryGenerate } from '../context-methods'
 
 export interface PrepareIterationParams {
   chatId: string
@@ -20,7 +22,9 @@ export interface PrepareIterationParams {
   messages: ChatMessage[]
   getTools: () => ToolDef[]
   /** ARCH6 §4.2: контекстная ось политики хода (кривая порогов и стадии). */
-  context: Pick<ContextRow, "curve" | "automaticViews" | "economyStage" | "clearAtLeast">
+  context: Pick<ContextRow, "curve" | "automaticViews" | "economyStage" | "clearAtLeast"> & ContextMethodFlags
+  /** X14 (cheap-summary): генератор сводки дешёвой моделью (пул summary, иначе воркеров). */
+  cheapSummary?: CheapSummaryGenerate
   budget: ContextBudget
   settings: ReturnType<typeof resolveTokenEconomy>
   /** Свежесть кэша: lastRequestAt / TTL / смена модели (факты — из сессии). */

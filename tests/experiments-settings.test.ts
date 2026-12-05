@@ -94,7 +94,7 @@ describe("методики ТЗ(13) из настроек интерфейса",
   })
 
   it("список имён методик стабилен (ARCH7 7.1–7.2: удалены anchors/sparse-lines/stable-prefix/code-bundle/ast-skeleton/post-patch-status/economy-telemetry/ingest-normalization)", () => {
-    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "read-window-200", "patch-syntax-check", "ttl-continuation", "script-tools", "phase-effort", "structural-grep"])
+    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "read-window-200", "patch-syntax-check", "ttl-continuation", "script-tools", "phase-effort", "structural-grep", "relevance-retrieval", "cheap-summary", "merge-repeat-reads", "truncate-expand"])
   })
 
   it("дефолт методик — измеренные H2/H4/H3 + Ingest t=0 + компакт-схемы + Delta-Read; замороженные выключены (ARCH7 7.1)", () => {

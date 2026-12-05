@@ -18,6 +18,9 @@ on:
       fresh:
         description: "методики, начинаемые с нуля без чекпоинта (JSON-массив): прежние данные невалидны"
         default: '[]'
+      budget:
+        description: "потолок расхода на методику, $ (AB_BUDGET_USD; накопительно по звеньям)"
+        default: "1.1"
 permissions:
   contents: write
   actions: write
@@ -45,8 +48,9 @@ env:
   AB_CFG_SUFFIX: klio
   AB_PRICE_IN: "0.036"
   AB_PRICE_OUT: "0.50"
-  # потолок расхода на методику (накопительно по звеньям): 1.5 (X0) + 7 × 1.1 = 9.2 из $10
-  AB_BUDGET_USD: "1.1"
+  # потолок расхода на методику (накопительно по звеньям): по умолчанию 1.1; X13–X16 (2026-12-05) —
+  # input budget (остаток Kilo), штатная остановка — 402/quota провайдера (BUDGET_STOP по n402).
+  AB_BUDGET_USD: ${{ inputs.budget || '1.1' }}
 jobs:
   ab:
     runs-on: ubuntu-latest
@@ -123,7 +127,7 @@ jobs:
           echo "not done: ${left[*]}"
           if [ ${#left[@]} -gt 0 ] && [ "${{ inputs.chain }}" -lt 40 ]; then
             exps="[$(IFS=,; echo "${left[*]}")]"
-            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" --ref main
+            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" -f budget="${{ inputs.budget || '1.1' }}" --ref main
           fi
         env:
           GH_TOKEN: ${{ github.token }}

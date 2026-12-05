@@ -313,7 +313,7 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // через settings.experiments проекта не доставляются — сверять их со списком
   // руки значило бы ломать каждый прогон ложным config-invalid (живой смоук
   // X0 это показал: 9 в env против 5 флаговых у хаба).
-  const FLAG_EXPERIMENTS = new Set(["loop-guard", "explore-scout", "phase-checkpoint", "delta-read", "lazy-tools", "mask-batches", "ttl-continuation", "repo-map-state", "phase-effort", "script-tools", "structural-grep"])
+  const FLAG_EXPERIMENTS = new Set(["loop-guard", "explore-scout", "phase-checkpoint", "delta-read", "lazy-tools", "mask-batches", "ttl-continuation", "repo-map-state", "phase-effort", "script-tools", "structural-grep", "relevance-retrieval", "cheap-summary", "merge-repeat-reads", "truncate-expand"])
   const expectedAll = (armConfig.env?.MCP_HUB_EXPERIMENT ?? "").split(",").map(s => s.trim()).filter(Boolean)
   const effective = metrics.effectiveConfig
   // S21, Д16-бис: хаб с experimentsAll сообщает ВСЕ методики хода (глобальные

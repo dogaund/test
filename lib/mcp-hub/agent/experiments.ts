@@ -14,6 +14,12 @@
  * бенч и галочки UI переключали методики без пересоздания синглтонов хаба.
  *
  * Константы живут в defaults/experiments.ts (клиент-безопасный модуль для UI).
+ *
+ * X13–X16 (relevance-retrieval, cheap-summary, merge-repeat-reads,
+ * truncate-expand) — методики КОНТЕКСТА ХОДА: читаются один раз в снимке
+ * (experimentFlagsFromProject → ContextSpec), поэтому переопределение проекта
+ * (рука B) доставляется и без runWithTurnExperiments; experimentEnabled ниже
+ * знает их по общему реестру EXPERIMENT_NAMES (effective-config.experimentsAll).
  */
 
 import { AsyncLocalStorage } from "node:async_hooks"
