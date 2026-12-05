@@ -1,0 +1,15 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12/X12.runs.json) — запуск с нуля
+{"experiment":"X12","task":"short-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X12","task":"short-3","arm":"B","rep":0,"success":true,"failureClass":"config"}
+{
+  "experiment": "X12",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "config-invalid",
+    "atTask": "short-3",
+    "atRep": 0,
+    "detail": "рука B (X12): MCP_BENCH_MODE=economy ожидает контекст «quality», ход шёл с «economy» (Д16)"
+  }
+}
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12

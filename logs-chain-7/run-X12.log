@@ -1,0 +1,12 @@
+[resume] 56 готовых прогонов загружено из /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12/X12.runs.json; осталось выполнить 4
+{"experiment":"X12","task":"stress-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X12","task":"stress-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X12","task":"stress-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X12","task":"stress-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X12",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X12
