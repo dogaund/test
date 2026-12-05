@@ -1,0 +1,102 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X5/X5.runs.json) — запуск с нуля
+{"experiment":"X5","task":"short-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-2","arm":"A","rep":0,"success":false,"failureClass":"model"}
+{"experiment":"X5","task":"short-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X5","interimAfterRep":0,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":10,"stop":false}
+{"experiment":"X5","task":"cmd-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"cmd-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"short-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"stress-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-4","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","task":"long-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X5","interimAfterRep":1,"status":"принято","reasonCode":"accepted","usedTasks":10,"stop":true}
+{
+  "experiment": "X5",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "decision-early-stop",
+    "atTask": "long-4",
+    "atRep": 1,
+    "detail": "интерим: принято (accepted), задач в сравнении 10, мед. -14.3% — СТОП: принято на интериме (строгий порог 97.5%)",
+    "decision": {
+      "id": "X5",
+      "methodology": "read-window-200",
+      "quality": {
+        "ok": true,
+        "solvedTasksA": 10,
+        "solvedTasksB": 10,
+        "shareDropInTasks": 0,
+        "catastrophic": [],
+        "totalTasks": 10,
+        "cmhP": 0.5570301897746721,
+        "shareDropPp": -3.3333333333333326,
+        "regression": false,
+        "catastrophicRelevant": false,
+        "reps": 3
+      },
+      "status": "принято",
+      "economy": {
+        "status": "принято",
+        "reasonCode": "accepted",
+        "medianPercent": -14.270501855105234,
+        "boot": {
+          "lower": -41.452085786180945,
+          "upper": -1.1868239172992308,
+          "resamples": 2000,
+          "n": 10,
+          "strict": true
+        },
+        "meetsThreshold": true,
+        "bootNegative": true,
+        "thresholdPercent": -5,
+        "usedTasks": [
+          "short-3",
+          "long-1",
+          "short-1",
+          "long-4",
+          "stress-2",
+          "cmd-1",
+          "short-2",
+          "stress-1",
+          "long-2",
+          "long-3"
+        ],
+        "skipped": []
+      }
+    }
+  }
+}
+Внимание: не найдены строки/блоки для: X5 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X5/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X5
