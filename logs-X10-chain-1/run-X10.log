@@ -1,0 +1,33 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X10/X10.runs.json) — запуск с нуля
+{"experiment":"X10","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-6","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-6","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-5","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"explore-5","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X10","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X10",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "activation-missing",
+    "atTask": "long-1",
+    "atRep": 0,
+    "detail": "10 измеренных прогонов руки B без срабатывания structural-grep — методика не срабатывает на этих задачах"
+  }
+}
+Внимание: не найдены строки/блоки для: X10 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X10/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X10
