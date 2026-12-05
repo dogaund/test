@@ -1,0 +1,83 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-dahl/X7/X7.runs.json) — запуск с нуля
+{"experiment":"X7","task":"short-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"short-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"stress-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"stress-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"short-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"short-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X7","interimAfterRep":0,"status":"принято","reasonCode":"accepted","usedTasks":10,"stop":true}
+{
+  "experiment": "X7",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "decision-early-stop",
+    "atTask": "cmd-1",
+    "atRep": 0,
+    "detail": "интерим: принято (accepted), задач в сравнении 10, мед. -51.9% — СТОП: принято на интериме (строгий порог 97.5%)",
+    "decision": {
+      "id": "X7",
+      "methodology": "phase-effort",
+      "quality": {
+        "ok": true,
+        "solvedTasksA": 10,
+        "solvedTasksB": 10,
+        "shareDropInTasks": 0,
+        "catastrophic": [],
+        "totalTasks": 10,
+        "cmhP": 0.5000000005248086,
+        "shareDropPp": 0,
+        "regression": false,
+        "catastrophicRelevant": false,
+        "reps": 3
+      },
+      "status": "принято",
+      "economy": {
+        "status": "принято",
+        "reasonCode": "accepted",
+        "medianPercent": -51.948692721867346,
+        "boot": {
+          "lower": -64.73865907576767,
+          "upper": -9.56874851604146,
+          "resamples": 2000,
+          "n": 10,
+          "strict": true
+        },
+        "meetsThreshold": true,
+        "bootNegative": true,
+        "thresholdPercent": -15,
+        "usedTasks": [
+          "short-3",
+          "stress-2",
+          "long-4",
+          "stress-1",
+          "short-1",
+          "long-3",
+          "short-2",
+          "long-2",
+          "long-1",
+          "cmd-1"
+        ],
+        "skipped": []
+      },
+      "guardOk": true,
+      "secondaryGuardOk": true
+    }
+  }
+}
+Внимание: не найдены строки/блоки для: X7 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X7/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-dahl/X7

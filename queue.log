@@ -1,0 +1,28 @@
+[queue] hub старт 12-04T05:03:20
+[queue] hub up 12-04T05:03:23
+[queue] X0 старт (попытка 0) 12-04T05:23:24
+[queue] hub старт 12-04T10:30:01
+[queue] hub up 12-04T10:30:05
+[queue] X0 старт (попытка 0) 12-04T10:50:05
+[queue] hub старт 12-04T15:56:38
+[queue] hub up 12-04T15:56:42
+[queue] X0 старт (попытка 0) 12-04T16:16:42
+[queue] hub старт 12-04T21:23:01
+[queue] hub up 12-04T21:23:05
+[queue] X0 старт (попытка 0) 12-04T21:43:05
+[queue] X0 финиш rc=0 12-05T00:13:02
+[queue] X7 старт (попытка 0) 12-05T00:26:45
+[queue] X7 финиш rc=0 12-05T01:37:34
+[queue] проход очереди завершён 12-05T01:37:44
+[queue] X0 уже готов — пропуск 12-05T04:29:19
+[queue] X7 уже готов — пропуск 12-05T04:29:19
+[queue] hub старт 12-05T04:29:19
+[queue] hub up 12-05T04:29:22
+[queue] X12 старт (попытка 0) 12-05T04:42:58
+[queue] X12 финиш rc=0 12-05T04:48:14
+[queue] X9-phase-checkpoint health-gate #1 не прошёл — жду 2 мин 12-05T04:48:24
+[queue] X9-phase-checkpoint health-gate #2 не прошёл — жду 2 мин 12-05T04:50:24
+[queue] X9-phase-checkpoint health-gate #3 не прошёл — жду 2 мин 12-05T04:52:24
+[queue] X9-phase-checkpoint health-gate #4 не прошёл — жду 2 мин 12-05T04:54:24
+[queue] X9-phase-checkpoint health-gate #5 не прошёл — жду 2 мин 12-05T04:56:25
+[queue] X9-phase-checkpoint health-gate #6 не прошёл — жду 2 мин 12-05T04:58:25

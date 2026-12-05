@@ -1,0 +1,56 @@
+{"experiment":"X12","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X12","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"config"}
+{
+  "experiment": "X12",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "config-invalid",
+    "atTask": "context-cache",
+    "atRep": 0,
+    "detail": "рука B (X12): MCP_BENCH_MODE=economy ожидает контекст «quality», ход шёл с «economy» (Д16)"
+  }
+}
+Предпросмотр обновлённого отчёта: /tmp/gate-1796444962/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /tmp/gate-1796444962
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+arch7-live-ab failed: Error: S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0
+    at resolveTasks (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:163:18)
+    at main (file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:929:17)
+    at file:///home/runner/work/test/test/scripts/arch7-live-ab.mjs:981:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

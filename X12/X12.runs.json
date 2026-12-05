@@ -1,0 +1,405 @@
+[
+  {
+    "task": "short-3",
+    "group": "short",
+    "arm": "A",
+    "rep": 0,
+    "success": true,
+    "metrics": {
+      "inputTokens": 25116,
+      "outputTokens": 1618,
+      "reasoningTokens": 501,
+      "cacheReadInputTokens": 12288,
+      "cacheCreationInputTokens": 0,
+      "cost": null,
+      "firstRequestCacheShare": 0.8669950738916257,
+      "iterations": 17,
+      "toolCalls": 4,
+      "compressions": 0,
+      "emergencyCompressions": 0,
+      "apiErrors": null,
+      "autoRetries": null,
+      "ttftMs": 88845,
+      "weighted_input_cost": null,
+      "weighted_input_cost_unit": "USD",
+      "cache_hit_ratio": null,
+      "overflow_errors": 0,
+      "physical_fail": 0,
+      "rereads": 0,
+      "filesTouched": 1,
+      "compactions_per_task": 0,
+      "compaction_cost": 0,
+      "cache_rewrite_cost": 0,
+      "gross_context_savings": 0,
+      "net_context_savings": 0,
+      "repeated_actions_after_compaction": 0,
+      "repeat_actions_per_compaction": null,
+      "costFree": false,
+      "toolNames": {
+        "code_outline": 1,
+        "read_file_range": 1,
+        "apply_patch": 1,
+        "run_command": 1
+      },
+      "requestUsage": [
+        {
+          "at": 1796445944676,
+          "kind": "first",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3248,
+          "cacheRead": 2816,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796445944677,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3609,
+          "cacheRead": 2816,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796445944677,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3718,
+          "cacheRead": 3328,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796445944677,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 4178,
+          "cacheRead": 2816,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796445944677,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 4779,
+          "cacheRead": 256,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796445944677,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 5584,
+          "cacheRead": 256,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        }
+      ],
+      "requestComposition": {
+        "requests": 6,
+        "systemTokens": 2904,
+        "toolSchemaTokens": 16518,
+        "toolCount": 114,
+        "historyTokens": 2533,
+        "toolResultTokens": 2669,
+        "taskTokens": 534,
+        "imageTokens": 0
+      },
+      "durationMs": 165513,
+      "endReason": "final",
+      "failure": null,
+      "explorationCallsBeforeFirstEdit": 2,
+      "failedEdits": 0,
+      "guardViolations": 0,
+      "continuationCacheHitRate": null,
+      "verifyOutputTokens": 0,
+      "servedBy": [
+        {
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "requests": 7
+        }
+      ],
+      "effectiveConfig": {
+        "experiments": [
+          "loop-guard",
+          "delta-read",
+          "lazy-tools",
+          "mask-batches",
+          "ttl-continuation"
+        ],
+        "experimentsAll": [
+          "bash-filter",
+          "loop-guard",
+          "lazy-tools",
+          "agent-compact-tools",
+          "delta-read",
+          "mask-batches",
+          "lazy-threshold",
+          "patch-syntax-check",
+          "ttl-continuation"
+        ],
+        "contextMode": "quality",
+        "persistMode": false,
+        "reasoningEffort": null,
+        "maxIterations": 8,
+        "hooks": []
+      },
+      "unknownToolCalls": {
+        "count": 0,
+        "names": {}
+      },
+      "censored": true,
+      "iterationLimit": null,
+      "doneEvent": {
+        "status": "idle",
+        "turnOutcome": "completed",
+        "stopped": false,
+        "goalStatus": "verified",
+        "endReason": null
+      },
+      "transientErrors": [],
+      "turnKinds": {
+        "user": 1
+      },
+      "truncated": false,
+      "streamsWithoutDone": 0,
+      "benchDeadlineHit": false,
+      "eventsIncomplete": true,
+      "engineRequests": 6,
+      "missingMetrics": [
+        "cost",
+        "apiErrors",
+        "autoRetries",
+        "weighted_input_cost",
+        "cache_hit_ratio",
+        "repeat_actions_per_compaction",
+        "failure",
+        "continuationCacheHitRate",
+        "iterationLimit"
+      ]
+    },
+    "timedOut": false,
+    "failureClass": "ok",
+    "configMismatch": null,
+    "censored": true,
+    "verifyCode": 0,
+    "verifyTail": "",
+    "adapterCode": 0
+  },
+  {
+    "task": "short-3",
+    "group": "short",
+    "arm": "B",
+    "rep": 0,
+    "success": true,
+    "metrics": {
+      "inputTokens": 23825,
+      "outputTokens": 1136,
+      "reasoningTokens": 386,
+      "cacheReadInputTokens": 12288,
+      "cacheCreationInputTokens": 0,
+      "cost": null,
+      "firstRequestCacheShare": 0.8669950738916257,
+      "iterations": 15,
+      "toolCalls": 4,
+      "compressions": 0,
+      "emergencyCompressions": 0,
+      "apiErrors": null,
+      "autoRetries": null,
+      "ttftMs": 77803,
+      "weighted_input_cost": null,
+      "weighted_input_cost_unit": "USD",
+      "cache_hit_ratio": null,
+      "overflow_errors": 0,
+      "physical_fail": 0,
+      "rereads": 1,
+      "filesTouched": 1,
+      "compactions_per_task": 0,
+      "compaction_cost": 0,
+      "cache_rewrite_cost": 0,
+      "gross_context_savings": 0,
+      "net_context_savings": 0,
+      "repeated_actions_after_compaction": 0,
+      "repeat_actions_per_compaction": null,
+      "costFree": false,
+      "toolNames": {
+        "grep_files": 1,
+        "read_file_range": 2,
+        "apply_patch": 1
+      },
+      "requestUsage": [
+        {
+          "at": 1796446093904,
+          "kind": "first",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3248,
+          "cacheRead": 2816,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796446093905,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3598,
+          "cacheRead": 3072,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796446093905,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 3707,
+          "cacheRead": 256,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796446093905,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 4141,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796446093905,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 4404,
+          "cacheRead": 3328,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        },
+        {
+          "at": 1796446093905,
+          "kind": "tool-round",
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "input": 4727,
+          "cacheRead": 2816,
+          "cacheWrite": 0,
+          "reasoningEffort": null,
+          "effortSupported": null
+        }
+      ],
+      "requestComposition": {
+        "requests": 6,
+        "systemTokens": 2904,
+        "toolSchemaTokens": 16518,
+        "toolCount": 114,
+        "historyTokens": 1934,
+        "toolResultTokens": 2266,
+        "taskTokens": 534,
+        "imageTokens": 0
+      },
+      "durationMs": 133980,
+      "endReason": "final",
+      "failure": null,
+      "explorationCallsBeforeFirstEdit": 2,
+      "failedEdits": 0,
+      "guardViolations": 0,
+      "continuationCacheHitRate": null,
+      "verifyOutputTokens": 0,
+      "servedBy": [
+        {
+          "providerId": "dahl",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "requests": 7
+        }
+      ],
+      "effectiveConfig": {
+        "experiments": [
+          "loop-guard",
+          "delta-read",
+          "lazy-tools",
+          "mask-batches",
+          "ttl-continuation"
+        ],
+        "experimentsAll": [
+          "bash-filter",
+          "loop-guard",
+          "lazy-tools",
+          "agent-compact-tools",
+          "delta-read",
+          "mask-batches",
+          "lazy-threshold",
+          "patch-syntax-check",
+          "ttl-continuation"
+        ],
+        "contextMode": "economy",
+        "persistMode": false,
+        "reasoningEffort": null,
+        "maxIterations": 8,
+        "hooks": []
+      },
+      "unknownToolCalls": {
+        "count": 0,
+        "names": {}
+      },
+      "censored": true,
+      "iterationLimit": null,
+      "doneEvent": {
+        "status": "idle",
+        "turnOutcome": "completed",
+        "stopped": false,
+        "goalStatus": "verified",
+        "endReason": null
+      },
+      "transientErrors": [],
+      "turnKinds": {
+        "user": 1
+      },
+      "truncated": false,
+      "streamsWithoutDone": 0,
+      "benchDeadlineHit": false,
+      "eventsIncomplete": true,
+      "engineRequests": 6,
+      "missingMetrics": [
+        "cost",
+        "apiErrors",
+        "autoRetries",
+        "weighted_input_cost",
+        "cache_hit_ratio",
+        "repeat_actions_per_compaction",
+        "failure",
+        "continuationCacheHitRate",
+        "iterationLimit"
+      ]
+    },
+    "timedOut": false,
+    "failureClass": "config",
+    "configMismatch": "рука B (X12): MCP_BENCH_MODE=economy ожидает контекст «quality», ход шёл с «economy» (Д16)",
+    "censored": true,
+    "verifyCode": 0,
+    "verifyTail": "",
+    "adapterCode": 0
+  }
+]
