@@ -1,0 +1,9 @@
+{
+  "id": "explore-3",
+  "group": "explore",
+  "seed": 93,
+  "variant": "signature",
+  "timeoutSeconds": 1200,
+  "maxIterations": 40,
+  "fixtureCommit": "fc51d76744c6635113bfd65978f0da20958f7b47"
+}

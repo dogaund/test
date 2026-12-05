@@ -1,5 +1,5 @@
 {
-  "_note": "dahl-перемер s21+: X3 repo-map-state: A=DEFAULT_EXPERIMENTS (без repo_map в <state>), B=DEFAULT+repo-map-state. Переключатель: MCP_HUB_EXPERIMENT (agent/experiments.ts); потребитель флага — turn-engine.ts:268 (cfg.runtime.experiments.repoMapState).",
+  "_note": "dahl-перемер s21+: X3 repo-map-state: A=DEFAULT_EXPERIMENTS (без repo_map в <state>), B=DEFAULT+repo-map-state. Переключатель: MCP_HUB_EXPERIMENT (agent/experiments.ts); потребитель флага — turn-engine.ts:268 (cfg.runtime.experiments.repoMapState). РЕВИЗИЯ 2026-12-05: набор задач — explore-1…6 (проект ledger ~45 файлов: trace/rename/signature, bench/explore-fixtures.mjs) + short-1/long-1/stress-1/cmd-1; обе руки MCP_BENCH_INDEX_WARM=1 — кодовый индекс прогрет до хода (иначе repoMapForState возвращает null, пока индекс строится, и repo_map в <state> не попадает).",
   "providers": [
     {
       "id": "dahl",
@@ -32,6 +32,7 @@
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
         "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_INDEX_WARM": "1",
         "MCP_BENCH_CACHE_PROVIDERS": "dahl"
       },
       "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
@@ -45,6 +46,7 @@
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
         "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,repo-map-state",
+        "MCP_BENCH_INDEX_WARM": "1",
         "MCP_BENCH_CACHE_PROVIDERS": "dahl"
       },
       "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"

@@ -12,12 +12,13 @@
  * порта; производные кэши (компактные схемы, классификатор, ревизия, настройки
  * каскада) ключуются значениями снимка.
  */
+import { matchCodeIndexTools } from "./code-index-match"
 import { createHash } from "node:crypto"
 import { buildAliasMaps, type AliasMaps } from "./aliases"
 import { writeToolSettings } from "./config"
 import { ToolClassifier } from "./tool-classes"
 import { type AggregatedTool, buildMetaTools, formatSearchResults, isHybridCoreTool, type ExposedTool } from "./meta-tools"
-import { buildAgentCoreSet, formatDeferredGroups, type CoreSet } from "./tool-core-set"
+import { CODE_INDEX_GROUP, buildAgentCoreSet, codeIndexDeferredTool, formatDeferredGroups, type CoreSet } from "./tool-core-set"
 import { ToolSearchEngine } from "./search/tool-search"
 import { buildBatchCallTool } from "./batch-call"
 import { AGENT_ONLY_NATIVE_TOOLS, buildNativeTools, CODE_INDEX_TOOL_NAMES } from "./native-tools"
@@ -401,8 +402,14 @@ export class ToolDirectory {
    */
   getAgentToolCatalog(servers?: string[]): string | null {
     const s = this.core.settings()
-    if (!this.core.experiment("lazy-tools")) return null
+    if (!this.core.experiment("lazy-tools") && !this.core.experiment("lazy-code-index")) return null
     return formatDeferredGroups(this.agentCoreSet(servers, s).deferred)
+  }
+
+  /** Проверка срабатывания X2/X18: сторонние схемы отложены порогом, схемы индекса отложены. */
+  agentToolDeferrals(servers?: string[]): { thresholdDeferred: boolean; thirdPartyTokens: number; codeIndexDeferred: number } {
+    const set = this.agentCoreSet(servers, this.core.settings())
+    return { thresholdDeferred: set.thresholdDeferred, thirdPartyTokens: set.thirdPartyTokens, codeIndexDeferred: set.deferred.get(CODE_INDEX_GROUP)?.length ?? 0 }
   }
 
   /** Набор инструментов агента (чат, воркер) — ядро §4.2 (tool-core-set.ts). */
@@ -417,6 +424,7 @@ export class ToolDirectory {
       prefixOf: server => this.getEffectivePrefix(server, s),
       lazy: this.core.experiment("lazy-tools"),
       threshold: this.core.experiment("lazy-threshold"),
+      lazyCodeIndex: this.core.experiment("lazy-code-index"),
       playwrightPanel: Object.values(s.config.mcpServers).some(server => !!server.playwrightPanel),
       estimate: tool => this.estimateToolTokensCached(tool.server, tool.name, this.getEffectivePrefix(tool.server, s), tool.description ?? "", tool.inputSchema),
       metaEnabled: name => this.isToolEnabled(SYSTEM_SERVER_NAME, name, s),
@@ -600,6 +608,12 @@ export class ToolDirectory {
     return { tools, revision, unchanged, shortened: false }
   }
 
+  /** X18: инструменты индекса, отложенные методикой lazy-code-index в этом ходе (пусто — методика выкл). */
+  private deferredCodeIndexTools(s: HubSettingsSnapshot): AggregatedTool[] {
+    if (!this.core.experiment("lazy-code-index")) return []
+    return this.nativeTools(s, true).filter(t => CODE_INDEX_TOOL_NAMES.has(t.name)).map(codeIndexDeferredTool)
+  }
+
   /** search_tools: каскадный поиск по разрешённым в проекте инструментам (исполнитель стадии execute). */
   async callSearchTools(args: Record<string, unknown> | undefined) {
     const query = typeof args?.query === "string" ? args.query : ""
@@ -612,6 +626,13 @@ export class ToolDirectory {
     // модель перечисляет группу целиком, не угадывая ключевые слова).
     const server = typeof args?.server === "string" ? args.server.trim() : ""
     const s = this.core.settings()
+    // X18 lazy-code-index: отложенные встроенные инструменты индекса ищутся рядом с серверными.
+    const codeIndex = this.deferredCodeIndexTools(s)
+    if (server && codeIndex.length && (server === CODE_INDEX_GROUP || server === "hub__code-index")) {
+      const results: ExposedTool[] = codeIndex.map(tool => ({ name: tool.prefixedName, description: tool.description ?? "", inputSchema: detail ? this.getDetailSchema(tool.inputSchema) : minimalSchema(tool.inputSchema) }))
+      this.core.logger.info(null, `search_tools(server="${server}"): выданы инструменты кодового индекса, ${results.length} шт.`)
+      return { content: [{ type: "text" as const, text: formatSearchResults(results, `server:${server}`) }] }
+    }
     if (server) {
       const aggregated = this.getAggregatedTools(false, false, s)
       // ТЗ-3 (B10): группа сервера обязана быть разрешена в текущем проекте —
@@ -658,9 +679,8 @@ export class ToolDirectory {
     this.lastSearchTop3 = new Set(
       outcome.results.slice(0, 3).map((r) => this.canonicalToolName(r.tool.prefixedName)),
     )
-    const results: ExposedTool[] = outcome.results
-      .map(({ tool }) => tool)
-      .filter((tool) => this.isToolAllowedInContext(tool.prefixedName))
+    const results: ExposedTool[] = [...matchCodeIndexTools(codeIndex, query), ...outcome.results.map(({ tool }) => tool)]
+      .filter((tool) => CODE_INDEX_TOOL_NAMES.has(tool.prefixedName) || this.isToolAllowedInContext(tool.prefixedName))
       .slice(0, Math.max(1, Math.min(Math.floor(limit) || 5, 10)))
       .map((tool) => ({
         name: tool.prefixedName,

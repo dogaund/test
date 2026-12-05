@@ -84,6 +84,43 @@ describe("ленивая выдача схем агенту (правка 1, H3 
     expect(catalog!.indexOf("filesystem:")).toBeLessThan(catalog!.indexOf("git:"))
   })
 
+  it("X18 lazy-code-index: схемы индекса за search_tools (группа code-index, голые имена); срабатывание видно в agentToolDeferrals", async () => {
+    const manager = await setup()
+    const { withProjectExperiments } = await import("@/lib/mcp-hub/agent/core/policy/settings-snapshot")
+    const { DEFAULT_EXPERIMENTS } = await import("@/lib/mcp-hub/defaults/experiments")
+    const off = { list: [...DEFAULT_EXPERIMENTS], exclusive: true }
+    const on = { list: [...DEFAULT_EXPERIMENTS, "lazy-code-index"], exclusive: true }
+    const INDEX = ["code_outline", "code_refs", "code_search", "code_symbol"]
+    const offNames = withProjectExperiments(off, () => manager.getAgentTools().map(t => t.name))
+    for (const name of INDEX) expect(offNames).toContain(name)
+    expect(withProjectExperiments(off, () => manager.agentToolDeferrals().codeIndexDeferred)).toBe(0)
+    const onNames = withProjectExperiments(on, () => manager.getAgentTools().map(t => t.name))
+    for (const name of INDEX) expect(onNames).not.toContain(name)
+    expect(withProjectExperiments(on, () => manager.agentToolDeferrals().codeIndexDeferred)).toBe(INDEX.length)
+    expect(withProjectExperiments(on, () => manager.getAgentToolCatalog([]))).toContain("- code-index: 4 (code_outline, code_refs, code_search, code_symbol)")
+    const group = await withProjectExperiments(on, () => manager.callFromEndpoint("search_tools", { server: "code-index" }))
+    const groupText = (group.content as Array<{ text?: string }>).map(c => c.text).join("\n")
+    for (const name of INDEX) expect(groupText).toContain(name)
+    const byQuery = await withProjectExperiments(on, () => manager.callFromEndpoint("search_tools", { query: "code_outline структура файла" }))
+    expect((byQuery.content as Array<{ text?: string }>).map(c => c.text).join("\n")).toContain("code_outline")
+    // Вызов отложенного инструмента индекса — call_tool голым именем (resolve: native), не «server__tool».
+    const outlineCall = await withProjectExperiments(on, () => manager.callFromEndpoint("call_tool", { name: "code_outline", arguments: { path: "no-such-dir-x18" } }).then(r => JSON.stringify(r), e => String(e)))
+    expect(outlineCall).not.toContain("Некорректное имя инструмента")
+    // Без методики группа code-index не существует.
+    const offGroup = await withProjectExperiments(off, () => manager.callFromEndpoint("search_tools", { server: "code-index" }))
+    expect((offGroup.content as Array<{ text?: string }>).map(c => c.text).join("\n")).toContain("не найден")
+  })
+
+  it("matchCodeIndexTools: совпадение по словам имени/описания (≥ 3 символов), сильнейшее первым", async () => {
+    const { matchCodeIndexTools } = await import("@/lib/mcp-hub/code-index-match")
+    const t = (name: string, description: string) => ({ server: "code-index", name, prefixedName: name, description, inputSchema: { type: "object" } })
+    const tools = [t("code_outline", "структура файла: символы"), t("code_refs", "ссылки на символ"), t("code_search", "поиск по коду")]
+    expect(matchCodeIndexTools(tools, "outline").map(x => x.name)).toEqual(["code_outline"])
+    expect(matchCodeIndexTools(tools, "ссылки символ").map(x => x.name)).toEqual(["code_refs", "code_outline"])
+    expect(matchCodeIndexTools(tools, "a b")).toEqual([])
+    expect(matchCodeIndexTools(tools, "browser")).toEqual([])
+  })
+
   it("каталог уважает фильтр серверов проекта (toolServers)", async () => {
     const manager = await setup()
     const catalog = manager.getAgentToolCatalog(["filesystem"])

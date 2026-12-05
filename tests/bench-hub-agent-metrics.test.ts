@@ -244,3 +244,37 @@ describe("Ревизия №1/№3: фатальность ошибки и ви�
     expect(counters.doneEvent?.endReason).toBeNull()
   })
 })
+
+describe("2026-12-05: срабатывания методик (methodActivations) и X6 без смещения", () => {
+  const REFUSAL = "apply_patch: правка вносит синтаксическую ошибку — ни один файл не изменён (проверка до записи)\na.ts:3 ..."
+  it("X6: отказ проверки до записи — preWriteRefusals и активация patch-syntax-check, НЕ failedEdits", () => {
+    const { counters } = reduceAgentEvents([toolStart("1", PATCH), toolEnd("1", false, REFUSAL), toolStart("2", PATCH), toolEnd("2", false, "контекст не найден")])
+    expect(counters.preWriteRefusals).toBe(1)
+    expect(counters.failedEdits).toBe(1)
+    expect(counters.methodActivations).toEqual({ "patch-syntax-check": 1 })
+  })
+  it("X6: запись с синтаксической ошибкой (микро-проверка после правки) — syntaxBrokenWrites", () => {
+    const { counters } = reduceAgentEvents([toolStart("1", PATCH), toolEnd("1", true, "ok\n[микро-проверка синтаксиса сразу после правки — 2 проблем(ы)]")])
+    expect(counters.syntaxBrokenWrites).toBe(1)
+    expect(counters.failedEdits).toBe(0)
+  })
+  it("X4/X10: run_script и grep_files mode ast считаются только при успехе; обычный grep — нет", () => {
+    const { counters } = reduceAgentEvents([
+      toolStart("1", "run_script", { code: "1" }), toolEnd("1", true, "ok"),
+      toolStart("2", "run_script", { code: "1" }), toolEnd("2", false, "ошибка"),
+      toolStart("3", "grep_files", { pattern: "foo($A)", mode: "ast" }), toolEnd("3", true, "a.ts:1"),
+      toolStart("4", "grep_files", { pattern: "foo" }), toolEnd("4", true, "a.ts:1"),
+    ])
+    expect(counters.methodActivations).toEqual({ "script-tools": 1, "structural-grep": 1 })
+  })
+  it("X11: вывод хука (> 0 токенов) — активация hook-verify; событие хаба method-activation — по имени", () => {
+    const { counters } = reduceAgentEvents([
+      toolStart("1", PATCH), toolEnd("1", true, "ok [hook] a.mjs: SyntaxError"),
+      { type: "method-activation", method: "lazy-threshold" },
+      { type: "method-activation", method: "lazy-threshold" },
+      { type: "method-activation", method: "cheap-summary", detail: "x" },
+    ], { hookVerifyTokens: (text: string) => (text.includes("[hook]") ? 7 : 0) })
+    expect(counters.verifyOutputTokens).toBe(7)
+    expect(counters.methodActivations).toEqual({ "hook-verify": 1, "lazy-threshold": 2, "cheap-summary": 1 })
+  })
+})

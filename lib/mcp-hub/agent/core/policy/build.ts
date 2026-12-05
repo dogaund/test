@@ -13,12 +13,10 @@ import { CONTEXT_TABLE, GOAL_LIMITS, PHASE_CHECKPOINT_DENIALS, type ContextRow, 
 import type { ContextMode, ModeSelection } from "./mode"
 import type { ExperimentFlags, PromptSettings, SettingsSnapshot } from "./settings-snapshot"
 
-/** X13–X16: флаги автоматических методик сборки контекста (agent/context-methods.ts). */
+/** X13–X14: флаги автоматических методик сборки контекста (agent/context-methods.ts). */
 export interface ContextMethodFlags {
   readonly relevanceRetrieval?: boolean
   readonly cheapModelSummary?: boolean
-  readonly mergeRepeatReads?: boolean
-  readonly truncateExpand?: boolean
 }
 
 /** Контекстная ось с наложенными методиками и настройками индекса. */
@@ -68,7 +66,7 @@ export interface TurnPolicy {
 
 type IndexSettings = { enabled: boolean; skeletonReadThresholdLines: number }
 
-function contextSpecOf(mode: ContextMode, experiments: Pick<ExperimentFlags, "deltaRead" | "phaseCheckpoint" | "maskBatches"> & Partial<Pick<ExperimentFlags, "relevanceRetrieval" | "cheapModelSummary" | "mergeRepeatReads" | "truncateExpand">>, codeIndex: IndexSettings): ContextSpec {
+function contextSpecOf(mode: ContextMode, experiments: Pick<ExperimentFlags, "deltaRead" | "phaseCheckpoint" | "maskBatches"> & Partial<Pick<ExperimentFlags, "relevanceRetrieval" | "cheapModelSummary">>, codeIndex: IndexSettings): ContextSpec {
   const row = CONTEXT_TABLE[mode]
   return Object.freeze({
     ...row,
@@ -78,11 +76,9 @@ function contextSpecOf(mode: ContextMode, experiments: Pick<ExperimentFlags, "de
     phaseCheckpoint: row.phaseCheckpoint && experiments.phaseCheckpoint,
     // ARCH7 7.6 (X1): пачки маскирования — под методикой mask-batches.
     clearAtLeast: experiments.maskBatches ? row.clearAtLeast : 0,
-    // X13–X16: автоматические методики сборки контекста (agent/context-methods.ts).
+    // X13–X14: автоматические методики сборки контекста (agent/context-methods.ts).
     relevanceRetrieval: experiments.relevanceRetrieval === true,
     cheapModelSummary: experiments.cheapModelSummary === true,
-    mergeRepeatReads: experiments.mergeRepeatReads === true,
-    truncateExpand: experiments.truncateExpand === true,
   })
 }
 

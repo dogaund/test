@@ -15,8 +15,7 @@
  *
  * Константы живут в defaults/experiments.ts (клиент-безопасный модуль для UI).
  *
- * X13–X16 (relevance-retrieval, cheap-summary, merge-repeat-reads,
- * truncate-expand) — методики КОНТЕКСТА ХОДА: читаются один раз в снимке
+ * X13–X14 (relevance-retrieval, cheap-summary) — методики КОНТЕКСТА ХОДА: читаются один раз в снимке
  * (experimentFlagsFromProject → ContextSpec), поэтому переопределение проекта
  * (рука B) доставляется и без runWithTurnExperiments; experimentEnabled ниже
  * знает их по общему реестру EXPERIMENT_NAMES (effective-config.experimentsAll).
@@ -30,7 +29,7 @@ const RAW = () => process.env.MCP_HUB_EXPERIMENT ?? ""
 
 /**
  * S21, Д16-бис: методики ПРОЕКТА в асинхронном контексте хода. Глобальные
- * методики (lazy-threshold, patch-syntax-check, read-window-200, bash-filter,
+ * методики (lazy-threshold, patch-syntax-check, bash-filter,
  * agent-compact-tools) читаются каталогом и инструментами хаба вне снимка
  * хода — без этого контекста рука B живого A/B для X2/X5/X6 не доставлялась
  * (обе руки шли на настройках процесса хаба = A/A). Ход оборачивает схемы и

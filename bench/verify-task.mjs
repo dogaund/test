@@ -5,6 +5,9 @@ import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { taskDefinitions,fixtureFiles } from "./fixtures.mjs"
 import {contextCases,contextReferenceFiles} from './context-fixtures.mjs'
+import {syntaxVerify} from './syntax-fixtures.mjs'
+import { exploreVerify } from './explore-fixtures.mjs'
+import { aggregateVerify } from './aggregate-fixtures.mjs'
 const [id, workspace] = process.argv.slice(2), task = taskDefinitions.find(task => task.id === id)
 if (!task || !workspace) throw new Error("Нужны taskId и workspace")
 const load = name => import(pathToFileURL(path.resolve(workspace, name)).href)
@@ -19,6 +22,15 @@ if(task.group==='cmd' || task.group==='loop') {
   }
   const run = spawnSync("node", ["run-tests.mjs"], { cwd: workspace, encoding: "utf8", timeout: 120000 })
   assert.equal(run.status, 0, `набор тестов не проходит:\n${(run.stdout ?? "").split("\n").filter(l => /failed|×/.test(l)).slice(0, 15).join("\n")}`)
+} else if(task.group==='syntax') {
+  // X6 «syntax-fragile»: поведенческая проверка результата (bench/syntax-fixtures.mjs).
+  await syntaxVerify(task, workspace)
+} else if(task.group==='explore') {
+  // X3/X10 «разведка»: сводка совпадает с эталоном + проверки варианта (bench/explore-fixtures.mjs).
+  await exploreVerify(task, workspace)
+} else if(task.group==='aggregate') {
+  // X4 «агрегация»: итоговый JSON совпадает с эталоном, данные не тронуты.
+  aggregateVerify(task, workspace)
 } else if(task.group==='context') {
   const references=contextReferenceFiles(task),originals=fixtureFiles(task)
   for(const[name,code]of Object.entries(references)) {

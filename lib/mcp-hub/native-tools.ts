@@ -425,8 +425,6 @@ export type ReadRangeArgs = {
  */
 export interface ReadRangeOptions {
   fullRead?: "whole" | "window"
-  /** Окно по умолчанию при offset без limit и при обрезке крупного файла (120; X5 — 200). */
-  window?: number
 }
 
 export async function readFileRange(rawArgs: Record<string, unknown>, allowedDirectories: string[], baseDir?: string, opts: ReadRangeOptions = {}): Promise<string> {
@@ -452,7 +450,8 @@ export async function readFileRange(rawArgs: Record<string, unknown>, allowedDir
   if (looksBinary(buf)) throw new Error(`Бинарный файл: ${filePath} — read_file_range работает только с текстом`)
 
   const lines = buf.toString("utf8").split("\n")
-  const window = Math.max(1, Math.min(Math.floor(opts.window ?? READ_WINDOW_DEFAULT), 500))
+  // Окно при offset без limit и при обрезке крупного файла — 120 строк (окно 200, X5, отклонено живым A/B).
+  const window = READ_WINDOW_DEFAULT
   const ranged = typeof args.offset === "number" || typeof args.limit === "number"
   const tail = typeof args.tail === "number" && args.tail > 0 ? Math.floor(args.tail) : 0
   // Без диапазона: файл целиком (≤ 400 строк или режим whole), иначе — первое окно.

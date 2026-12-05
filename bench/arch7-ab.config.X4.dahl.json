@@ -1,5 +1,5 @@
 {
-  "_note": "dahl-перемер s21+: X4 script-tools: A=DEFAULT, B=DEFAULT+script-tools (run_script в песочнице node:vm). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts (ExperimentTools.handles/runScript).",
+  "_note": "dahl-перемер s21+: X4 script-tools: A=DEFAULT, B=DEFAULT+script-tools (run_script в песочнице node:vm). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts (ExperimentTools.handles/runScript). РЕВИЗИЯ 2026-12-05: набор задач — aggregate-1…6 (сводка по 24 файлам данных: продажи/сервисы/логи, bench/aggregate-fixtures.mjs) + short-1/long-1/stress-1/cmd-1; в песочнице run_script есть tools.read(path) — сырой текст файла (без нумерации read_file_range), описание инструмента прямо называет случай «нужен только итог по нескольким файлам».",
   "providers": [
     {
       "id": "dahl",

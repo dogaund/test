@@ -1,0 +1,9 @@
+{
+  "id": "aggregate-1",
+  "group": "aggregate",
+  "seed": 131,
+  "variant": "sales",
+  "timeoutSeconds": 900,
+  "maxIterations": 30,
+  "fixtureCommit": "d0ba4f09919a6c8272b091273f69bbff25cc8ad3"
+}

@@ -131,6 +131,29 @@ describe("ядро §4.2: TOOL_OVERLAPS, прямые инструменты, п
     expect(always).not.toContain("context7__get-library-docs")
   })
 
+  it("срабатывание X2: thresholdDeferred — только когда порог отложил сторонние схемы", () => {
+    const third = [tool("context7", "resolve-library-id"), tool("context7", "get-library-docs")]
+    expect(buildAgentCoreSet(baseInput(third, { estimate: () => 1000 }))).toMatchObject({ thresholdDeferred: false, thirdPartyTokens: 2000 })
+    expect(buildAgentCoreSet(baseInput(third, { estimate: () => 6000 }))).toMatchObject({ thresholdDeferred: true, thirdPartyTokens: 12000 })
+    // Без lazy-threshold откладывается всегда — это не срабатывание порога.
+    expect(buildAgentCoreSet(baseInput(third, { estimate: () => 6000, threshold: false })).thresholdDeferred).toBe(false)
+    expect(buildAgentCoreSet(baseInput([])).thirdPartyTokens).toBe(0)
+  })
+
+  it("X18 lazy-code-index: схемы индекса — в отложенной группы code-index, дубли индекса по-прежнему скрыты", () => {
+    const aggregated = [tool("filesystem", "list_directory"), tool("filesystem", "write_file")]
+    const off = buildAgentCoreSet(baseInput(aggregated)).tools.map(t => t.name)
+    for (const name of ["code_outline", "code_search", "code_refs", "code_symbol"]) expect(off).toContain(name)
+    const set = buildAgentCoreSet(baseInput(aggregated, { lazyCodeIndex: true }))
+    const names = set.tools.map(t => t.name)
+    for (const name of ["code_outline", "code_search", "code_refs", "code_symbol"]) expect(names).not.toContain(name)
+    expect(names).toContain("search_tools")
+    expect(names).not.toContain("filesystem__list_directory")
+    expect(set.deferred.get("code-index")?.map(t => t.prefixedName).sort()).toEqual(["code_outline", "code_refs", "code_search", "code_symbol"])
+    expect(formatDeferredGroups(set.deferred)).toContain("у группы code-index — голое имя")
+    expect(formatDeferredGroups(buildAgentCoreSet(baseInput([tool("filesystem", "move_file")])).deferred)).not.toContain("code-index")
+  })
+
   it("браузер: один набор — chrome-devtools по умолчанию, playwright при включённой панели", () => {
     const browsers = [tool("chrome-devtools", "navigate_page"), tool("chrome-devtools", "take_snapshot"), tool("playwright", "browser_navigate"), tool("playwright", "browser_snapshot")]
     const cdt = buildAgentCoreSet(baseInput(browsers)).tools.map(t => t.name)
@@ -176,9 +199,8 @@ describe("единый читатель read_file_range (§4.2)", () => {
     expect(windowed).toContain("code_outline")
   })
 
-  it("offset без limit — окно 120 строк (X5: 200 под методикой read-window-200); tail — последние строки", async () => {
+  it("offset без limit — окно 120 строк (окно 200, X5, удалено 2026-12-05); tail — последние строки", async () => {
     expect(await readFileRange({ path: big, offset: 10 }, [], dir)).toContain("Показаны строки 10–129")
-    expect(await readFileRange({ path: big, offset: 10 }, [], dir, { window: 200 })).toContain("Показаны строки 10–209")
     expect(await readFileRange({ path: small, tail: 5 }, [], dir)).toContain("Показаны строки 296–300")
   })
 

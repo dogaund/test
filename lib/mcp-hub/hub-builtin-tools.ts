@@ -27,7 +27,6 @@ import { CodeIndexTools } from "./hub-code-index-tools"
 import { ExperimentTools } from "./experiment-tools"
 import { patchSyntaxRegressions } from "./patch-syntax-gate"
 import { runPostToolBatchHooks } from "./pipeline/hooks"
-import { READ_WINDOW_ALTERNATIVE, READ_WINDOW_DEFAULT } from "./defaults/core-tools"
 import { buildCorrectedEditArgs, singleEditArgs, whitespaceTolerantMatch } from "./edit-tolerance"
 import { ResourceGate } from "./resource-gate"
 import { consumerProfileOf } from "./pipeline/profile"
@@ -216,7 +215,7 @@ export class BuiltinTools {
       const guardDirs = s.dirsEnforced ? s.allowedDirectories : []
       // ARCH7 §4.2: единый читатель — без диапазона файл целиком (≤ 400 строк;
       // крупнее — целиком внешнему клиенту и при включённом индексе, где скелет
-      // уже отдал Skeleton Guard водителя), окно 120 строк (X5: 200).
+      // уже отдал Skeleton Guard водителя), окно 120 строк.
       // X10 (structural-grep): mode "ast" — сопоставитель по AST или честный отказ.
       const structural = name === "grep_files" ? this.experiments.structuralMatcher(args) : undefined
       if (typeof structural === "string") return { content: [{ type: "text" as const, text: structural }] }
@@ -225,7 +224,6 @@ export class BuiltinTools {
           ? await grepFiles(args, guardDirs, panelProjectDir, structural)
           : await readFileRange(args, guardDirs, panelProjectDir, {
             fullRead: builtinProfile.kind === "external" || s.codeIndex.enabled ? "whole" : "window",
-            window: this.core.experiment("read-window-200") ? READ_WINDOW_ALTERNATIVE : READ_WINDOW_DEFAULT,
           })
       const result = { content: [{ type: "text" as const, text }] }
       // c15 (аудит c14, C14-3, дыра 3): воркеру — только безпотерьная чистка,

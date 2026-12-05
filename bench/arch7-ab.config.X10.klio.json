@@ -1,5 +1,5 @@
 {
-  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X10 structural-grep: A=DEFAULT (grep_files обычный), B=DEFAULT+structural-grep (режим ast для grep_files). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts:221 (this.experiments.structuralMatcher).",
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта): X10 structural-grep: A=DEFAULT (grep_files обычный), B=DEFAULT+structural-grep (режим ast для grep_files). Переключатель: MCP_HUB_EXPERIMENT; потребитель — hub-builtin-tools.ts:221 (this.experiments.structuralMatcher). РЕВИЗИЯ 2026-12-05: набор задач — explore-1…6 (проект ledger ~45 файлов: trace/rename/signature, bench/explore-fixtures.mjs) + short-1/long-1/stress-1/cmd-1; обе руки MCP_BENCH_INDEX_WARM=1 — кодовый индекс прогрет до хода (иначе repoMapForState возвращает null, пока индекс строится, и ast-поиск и карта отвечают по неполному индексу).",
   "providers": [
     {
       "id": "klio",
@@ -17,7 +17,8 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_INDEX_WARM": "1"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
     },
@@ -29,7 +30,8 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,structural-grep"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,structural-grep",
+        "MCP_BENCH_INDEX_WARM": "1"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
     }

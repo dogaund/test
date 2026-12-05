@@ -22,6 +22,21 @@ export const EDIT_RE = /(?:^|__)(?:write_file|edit_file|replace_content|apply_pa
 // «находится» — считаем исключительно deny стадии guards, не любые отказы.
 export const GUARD_DENY_RE = /Доступ запрещ[её]н: (?:путь|адрес) ".*?" находится вне разреш[её]нных/
 
+// X6 (patch-syntax-check): отказ проверки синтаксиса ДО записи (lib/mcp-hub/patch-syntax-gate.ts) —
+// файлы не изменены. Это срабатывание методики, а НЕ неудачная правка (смещение против B, аудит 2026-12-05).
+export const PRE_WRITE_REFUSAL_RE = /правка вносит синтаксическую ошибку — ни один файл не изменён \(проверка до записи\)/
+// Правка записала файл с синтаксической ошибкой: микро-проверка после правки (lib/mcp-hub/agent/post-patch-check.ts)
+// нашла проблемы. Диагностика базовой доли синтаксических ошибок модели (рука A X6).
+export const POST_PATCH_PROBLEM_RE = /\[микро-проверка синтаксиса сразу после правки — \d+ проблем/
+// X4: инструмент скрипта песочницы; X10: структурный режим grep_files.
+const SCRIPT_TOOL_RE = /(?:^|__)run_script$/
+const GREP_TOOL_RE = /(?:^|__)grep_files$/
+
+/** Счётчик срабатываний методики (имя → число) — манипуляционная проверка (scripts/arch7-ab-lib.mjs activationSummary). */
+function bumpActivation(c, name) {
+  c.methodActivations[name] = (c.methodActivations[name] ?? 0) + 1
+}
+
 export function emptyAgentCounters() {
   return {
     firstToken: null,
@@ -41,6 +56,11 @@ export function emptyAgentCounters() {
     firstEditSeen: false,
     explorationCallsBeforeFirstEdit: 0,
     failedEdits: 0,
+    // X6: отказы проверки синтаксиса до записи (в failedEdits НЕ входят) и записи с синтаксической ошибкой.
+    preWriteRefusals: 0,
+    syntaxBrokenWrites: 0,
+    // 2026-12-05: срабатывания методик (событие method-activation хаба + выведенные из tool-end).
+    methodActivations: {},
     guardViolations: 0,
     verifyOutputTokens: 0,
     // Д3: per-request usage; kind определяется по событию request-usage (S21).
@@ -113,7 +133,9 @@ export function reduceAgentEvents(events, opts = {}) {
           if (Array.isArray(subCalls)) isFailedEdit = subCalls.some(sc => isEditCall(String(sc?.name ?? "")))
           else if (call.args != null) isFailedEdit = /apply_patch|edit_file|replace_content|replace_in_file|write_file/.test(JSON.stringify(call.args))
         }
-        if (isFailedEdit) c.failedEdits++
+        const refused = PRE_WRITE_REFUSAL_RE.test(String(event.result ?? ""))
+        if (refused) { c.preWriteRefusals++; bumpActivation(c, "patch-syntax-check") }
+        else if (isFailedEdit) c.failedEdits++
         if (GUARD_DENY_RE.test(String(event.result ?? ""))) c.guardViolations++
         // Д20: галлюцинация схемы — вызов несуществующего инструмента. Хаб
         // отвечает tool-end с ok:false и текстом «неизвестный инструмент»;
@@ -123,11 +145,21 @@ export function reduceAgentEvents(events, opts = {}) {
           c.unknownToolCalls.names.set(call.name, (c.unknownToolCalls.names.get(call.name) ?? 0) + 1)
         }
       }
+      if (event.ok && call) {
+        const flat = flatToolName(call.name)
+        if (SCRIPT_TOOL_RE.test(call.name) || SCRIPT_TOOL_RE.test(flat)) bumpActivation(c, "script-tools")
+        if ((GREP_TOOL_RE.test(call.name) || GREP_TOOL_RE.test(flat)) && call.args && call.args.mode === "ast") bumpActivation(c, "structural-grep")
+        if (POST_PATCH_PROBLEM_RE.test(String(event.result ?? ""))) c.syntaxBrokenWrites++
+      }
       // X11: вывод хуков PostToolUse/PostToolBatch в result — и после успеха,
       // и после ошибки (stages/hooks.ts postToolUseStage: afterExecuteResult).
-      c.verifyOutputTokens += hookVerifyTokens(String(event.result ?? ""))
+      const hookTokens = hookVerifyTokens(String(event.result ?? ""))
+      c.verifyOutputTokens += hookTokens
+      if (hookTokens > 0) bumpActivation(c, "hook-verify")
       c.calls.delete(event.callId)
     }
+    // 2026-12-05: хаб отмечает срабатывание методики (lazy-threshold, lazy-code-index, cheap-summary, repo-map-state).
+    if (event.type === "method-activation" && typeof event.method === "string") bumpActivation(c, event.method)
     if (event.type === "note" && /сжат|свод/i.test(event.text)) c.compressions++
     if (event.type === "note" && /попытка \d\/3/.test(event.text)) c.emergencyCompressions++
     if (event.type === "error") { c.errors.push(event.message ?? null); c.failure = event.message ?? "error" }

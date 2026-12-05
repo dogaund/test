@@ -1,0 +1,29 @@
+export type Listener<T> = (value: T, previous: T) => void
+export type Unsubscribe = () => void
+
+export interface Store<S extends Record<string, unknown>> {
+  get(): Readonly<S>
+  set(patch: Partial<S>): void
+  subscribe(listener: Listener<Readonly<S>>): Unsubscribe
+}
+
+export function createStore<S extends Record<string, unknown>>(initial: S): Store<S> {
+  let state: Readonly<S> = Object.freeze({ ...initial })
+  const listeners = new Set<Listener<Readonly<S>>>()
+  return {
+    get: () => state,
+    set(patch) {
+      const previous = state
+      state = Object.freeze({ ...state, ...patch })
+      listeners.forEach((listener) => {
+        listener(state, previous)
+      })
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+  }
+}

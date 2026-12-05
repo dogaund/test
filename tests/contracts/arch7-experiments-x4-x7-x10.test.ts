@@ -81,6 +81,15 @@ describe("X4: run_script — песочница node:vm", () => {
     expect((await runToolScript(`print("x".repeat(500))`, echoHost(), LIMITS)).text).toMatch(/вывод скрипта обрезан/)
   })
 
+  it("tools.read: сырой текст файла без нумерации и хвоста read_file_range, с дочитыванием страниц (ревизия X4)", async () => {
+    const pages: Record<number, string> = { 1: "    1  [1,\n\n[Показаны строки 1–1 из 2. Продолжение: offset=2]", 2: "    2  2]\n\n[Показаны строки 2–2, конец файла (2 строк)]" }
+    const seen: unknown[] = []
+    const host: ScriptToolHost = { call: async (name, args) => { seen.push([name, args.offset]); return { text: pages[Number(args.offset)], isError: false } } }
+    const outcome = await runToolScript(`print(JSON.parse(await tools.read("data.json")).length)`, host, { ...LIMITS, maxCalls: 5 })
+    expect(outcome).toEqual({ text: "2", calls: 2, isError: false })
+    expect(seen).toEqual([["read_file_range", 1], ["read_file_range", 2]])
+  })
+
   it("нет require/process/eval: только tools.call и print", async () => {
     expect((await runToolScript(`print(typeof require, typeof process)`, echoHost(), LIMITS)).text).toBe("undefined undefined")
     expect((await runToolScript(`eval("1")`, echoHost(), LIMITS)).isError).toBe(true)

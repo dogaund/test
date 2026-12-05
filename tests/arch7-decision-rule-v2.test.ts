@@ -104,7 +104,7 @@ describe("правило решения v2 (95 % двусторонний)", () 
   })
 
   it("decideExperiment и CI X8 несут версию правила", () => {
-    const x5 = EXPERIMENTS.find(e => e.id === "X5")!
+    const x5 = EXPERIMENTS.find(e => e.id === "X13")!
     const tasks = Array.from({ length: 10 }, (_, i) => `t${i}`)
     const ctx = { medianA: Object.fromEntries(tasks.map(t => [t, 1000])), medianB: Object.fromEntries(tasks.map((t, i) => [t, 800 + i * 10])), solvedByTaskA: Object.fromEntries(tasks.map(t => [t, 3])), solvedByTaskB: Object.fromEntries(tasks.map(t => [t, 3])), totalTasks: 10, resamples: 2000, rng: mulberry32(1), extra: {} }
     const d = decideExperiment(x5, ctx)
@@ -123,16 +123,16 @@ describe("правило решения v2 (95 % двусторонний)", () 
   })
 })
 
-describe("X6 снят с замера, X11 в очереди dahl", () => {
-  it("X6: status dropped с причиной; прочие не сняты", () => {
-    expect(droppedExperimentReason("X6")).toMatch(/0 в 7 из 10 задач/)
-    expect(droppedExperimentReason("X6")).toMatch(/1 на 30/)
-    expect(droppedExperimentReason("X6")).toMatch(/postPatchCheck/)
-    for (const e of EXPERIMENTS.filter(x => x.id !== "X6")) expect(droppedExperimentReason(e.id)).toBeNull()
+describe("X6 возвращён в замер, X5/X15/X16 удалены, X11 в очереди dahl", () => {
+  it("X6 не снят; X5/X15/X16 — removed с причиной; прочие не сняты", () => {
+    expect(droppedExperimentReason("X6")).toBeNull()
+    for (const id of ["X5", "X15", "X16"]) expect(droppedExperimentReason(id)).toMatch(/удал/i)
+    for (const e of EXPERIMENTS.filter(x => !["X5", "X15", "X16"].includes(x.id))) expect(droppedExperimentReason(e.id)).toBeNull()
     const src = readFileSync(path.join(root, "scripts/arch7-live-ab.mjs"), "utf8")
     expect(src).toMatch(/droppedExperimentReason\(experimentId\)[\s\S]*--allow-dropped/)
     const w = readFileSync(path.join(root, ".github/workflows/ab-klio-matrix.yml"), "utf8")
     expect(w).not.toMatch(/default: '\[[^\]]*"X6"/)
+    expect(w).not.toMatch(/default: '\[[^\]]*"X5"/)
   })
   it("ab-dahl: X11 после X9-phase-checkpoint", () => {
     const w = readFileSync(path.join(root, ".github/workflows/ab-dahl.yml"), "utf8")

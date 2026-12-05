@@ -37,9 +37,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -103,9 +101,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -169,9 +165,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -235,9 +229,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -301,9 +293,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -367,9 +357,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -433,9 +421,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -499,9 +485,7 @@
       "skeletonGuard": true,
       "indexSkeletons": true,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -607,9 +591,7 @@
         }
       },
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -715,9 +697,7 @@
         }
       },
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -781,9 +761,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -847,9 +825,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -913,9 +889,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -979,9 +953,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -1045,9 +1017,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1111,9 +1081,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1177,9 +1145,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -1243,9 +1209,7 @@
       "skeletonGuard": false,
       "indexSkeletons": false,
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": true,
@@ -1351,9 +1315,7 @@
         }
       },
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,
@@ -1459,9 +1421,7 @@
         }
       },
       "relevanceRetrieval": false,
-      "cheapModelSummary": false,
-      "mergeRepeatReads": false,
-      "truncateExpand": false
+      "cheapModelSummary": false
     },
     "completion": {
       "continueAcrossTurns": false,

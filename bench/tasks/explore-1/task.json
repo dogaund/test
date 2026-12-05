@@ -1,0 +1,9 @@
+{
+  "id": "explore-1",
+  "group": "explore",
+  "seed": 91,
+  "variant": "trace",
+  "timeoutSeconds": 1200,
+  "maxIterations": 40,
+  "fixtureCommit": "25e8b97a781284024fa01fd8e692d8cc1d2b0926"
+}

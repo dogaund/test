@@ -9,6 +9,7 @@ import { evaluateTextReply, type StepVerdict } from "./turn-completion"
 import { runStepLoop, done, CONTINUE, RETRY, type StepOutcome, type StepReply } from "./step-kernel"
 import { recoverFromRequestError } from "./turn-recovery"
 import { withProjectExperiments } from "./policy/settings-snapshot"
+import { methodActivationEvent } from "./method-activations"
 import { leaseSummaryGenerate } from "../context-methods"
 import { executeToolBatch, prefetchParallelReads, type ToolBatchContext } from "./tool-executor"
 import { prepareIterationContext, arrivalCapForInsertion } from "./context-engine"
@@ -269,6 +270,8 @@ export class TurnStepEngine {
     // ARCH7 §4.3 (7.6, X3): карта репозитория — один раз, в первом запросе задачи пользователя.
     if (iter === 0 && cfg.runtime.experiments.repoMapState && (run.turnKind ?? "user") === "user") {
       this.repoMap = (await repoMapForState(this.project.dir, cfg.runtime.codeIndex, s.currentUserMessage?.content ?? "")) ?? undefined
+      // Манипуляционная проверка X3: карта действительно попала в <state> первого запроса.
+      if (this.repoMap) port.emit(run, methodActivationEvent("repo-map-state", `${this.repoMap.length} симв.`))
     } else if (iter > 0) this.repoMap = undefined
     const buildState = (compactionOccurred: boolean, view: { outgoing: ChatMessage[]; stale: ReadonlyMap<string, string>; compactionContext?: string }): string => {
       if (view.compactionContext) this.compactionContext = view.compactionContext
@@ -343,6 +346,8 @@ export class TurnStepEngine {
       cheapSummary: cfg.policy.context.cheapModelSummary ? leaseSummaryGenerate({ acquire: (role, tokens, forced, opts) => port.deps.acquire(role, tokens, forced, opts), complete: (lease, options) => port.meteredCompletion(run, lease.client, options, true) }) : undefined,
     })
     if (!prepared) return null
+    // Манипуляционная проверка X14: сводка хвоста дешёвой моделью действительно сжала контекст.
+    if (prepared.stages.includes("cheap-summary")) port.emit(run, methodActivationEvent("cheap-summary", `итерация ${iter}`))
     if (prepared.maxOutputTokens !== undefined && run.prepared) run.prepared.maxOutputTokens = prepared.maxOutputTokens
     const outgoing = prepared.outgoing
     run.liveContext = { policy: prepared.policy, estimatedInput: prepared.countInput(outgoing), estimateSource: budget.estimateSource, ephemeralState: prepared.stateContent, providerName: s.turn.lease.client.provider.protocol === "anthropic" ? "Anthropic" : "OpenAI" }
@@ -533,7 +538,7 @@ export class TurnStepEngine {
 
   /** PLAN_TOOLS → EXECUTE_TOOLS → INGEST_RESULTS (единый каркас ToolExecutor). */
   private executeTools(iter: number, completionText: string, toolCalls: ToolCall[]): Promise<StepVerdict> {
-    // S21, Д16-бис: инструменты хаба (patch-syntax-check, read-window-200, bash-filter) читают методики
+    // S21, Д16-бис: инструменты хаба (patch-syntax-check, bash-filter) читают методики
     // глобально — исполнение батча идёт под переопределением проекта (рука A/B живого стенда).
     return withProjectExperiments(this.project.settings.experiments, () => this.executeToolsInner(iter, completionText, toolCalls))
   }

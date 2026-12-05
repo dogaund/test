@@ -10,7 +10,8 @@ import type { TurnConfig } from "./turn-config"
 import type { GoalSpec } from "./goal-spec"
 import type { TurnCommitOutcome } from "./turn-commit"
 import { ToolCatalog, type ToolVisibilityContext } from "./tool-catalog"
-import { enabledExperimentsForProject } from "./policy/settings-snapshot"
+import { enabledExperimentsForProject, withProjectExperiments } from "./policy/settings-snapshot"
+import { methodActivationEvent } from "./method-activations"
 import { TurnTranscript, lastRealStoredUserIndex } from "./transcript"
 import { TurnState } from "./turn-state"
 import { SupervisorController, rollbackVetoedTask } from "./supervisor-controller"
@@ -191,7 +192,7 @@ function fatal(port: TurnEnginePort, run: ActiveRun, message: string, error = ne
 }
 
 /** S21, Д16: имена включённых методик из флагов снимка (для effective-config). */
-function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean; scriptTools: boolean; structuralGrep: boolean; relevanceRetrieval: boolean; cheapModelSummary: boolean; mergeRepeatReads: boolean; truncateExpand: boolean }): string[] {
+function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boolean; phaseCheckpoint: boolean; deltaRead: boolean; lazyTools: boolean; maskBatches: boolean; ttlContinuation: boolean; repoMapState: boolean; phaseEffort: boolean; scriptTools: boolean; structuralGrep: boolean; lazyCodeIndex: boolean; relevanceRetrieval: boolean; cheapModelSummary: boolean }): string[] {
   const names: string[] = []
   if (flags.loopGuard) names.push("loop-guard")
   if (flags.exploreScout) names.push("explore-scout")
@@ -205,11 +206,10 @@ function enabledExperimentNames(flags: { loopGuard: boolean; exploreScout: boole
   // X4/X10: инструменты руки B добавляет session.ts по тем же флагам проекта; без них стенд видел config-invalid.
   if (flags.scriptTools) names.push("script-tools")
   if (flags.structuralGrep) names.push("structural-grep")
-  // X13–X16: методики сборки контекста (ContextSpec хода).
+  if (flags.lazyCodeIndex) names.push("lazy-code-index")
+  // X13–X14: методики сборки контекста (ContextSpec хода).
   if (flags.relevanceRetrieval) names.push("relevance-retrieval")
   if (flags.cheapModelSummary) names.push("cheap-summary")
-  if (flags.mergeRepeatReads) names.push("merge-repeat-reads")
-  if (flags.truncateExpand) names.push("truncate-expand")
   return names
 }
 
@@ -315,7 +315,7 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
   // Состав поля experiments: только методики, доставляемые КОНТЕКСТОМ ХОДА
   // (ExperimentFlags: цикл, маски, TTL, lazy-tools, repo-map, scout,
   // checkpoint, phase-effort) — глобальные (bash-filter, agent-compact-tools,
-  // lazy-threshold, patch-syntax-check, read-window-200) читаются вне хода
+  // lazy-threshold, patch-syntax-check) читаются вне хода
   // (tool-directory/hub-builtin-tools/bash-tool) и в сверке руки не участвуют:
   // стенду важно, что ХОД получил свою конфигурацию, а не что глобальный
   // каталог хаба где-то совпал. Стенд сверяет только пересечение списков.
@@ -339,6 +339,13 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
     // (запрет голым именем убирает инструмент из схем и исполнения, ToolCatalog).
     codeIndexTools: config.runtime.codeIndex?.enabled === false ? [] : [...CODE_INDEX_TOOL_NAMES].filter(name => !schemaDeniedByRules(project.settings.permissions, name)).sort(),
   })
+  // Манипуляционная проверка срабатывания (method-activation): X2 — сторонние схемы отложены
+  // порогом lazy-threshold, X18 — схемы кодового индекса отложены за search_tools.
+  const deferrals = withProjectExperiments(project.settings.experiments, () => port.deps.toolDeferrals?.(project.settings.toolServers))
+  if (deferrals?.thresholdDeferred) port.emit(run, methodActivationEvent("lazy-threshold", `сторонние схемы ${deferrals.thirdPartyTokens} ток. > порога — за search_tools`))
+  if (deferrals?.codeIndexDeferred && scope.tools.some(t => t.name === "search_tools") && !scope.tools.some(t => CODE_INDEX_TOOL_NAMES.has(t.name))) {
+    port.emit(run, methodActivationEvent("lazy-code-index", `${deferrals.codeIndexDeferred} схем индекса отложены`))
+  }
   if (!policy.access.readOnly && !hasWriteTool(scope.tools)) port.emit(run, { type: "note", text: NO_WRITE_WARNING })
   scope.canDelegate = scope.tools.some(t => DELEGATE_TOOL_ALIASES.has(t.name))
   const textParts = new Map<number, RequestTextPart[]>()

@@ -120,18 +120,18 @@ afterEach(() => {
   void tmpdir; void path; void mkdtempSync; void rmSync
 })
 
-describe("S21 Д16-бис: глобальные методики под переопределением проекта (X2/X5/X6)", () => {
-  it("exclusive-рука: lazy-threshold/read-window-200/patch-syntax-check — ровно по списку проекта", async () => {
+describe("S21 Д16-бис: глобальные методики под переопределением проекта (X2/X6/X18)", () => {
+  it("exclusive-рука: lazy-threshold/lazy-code-index/patch-syntax-check — ровно по списку проекта", async () => {
     const { experimentEnabled } = await import("@/lib/mcp-hub/agent/experiments")
     const { withProjectExperiments, enabledExperimentsForProject } = await import("@/lib/mcp-hub/agent/core/policy/settings-snapshot")
     const a = valid(["loop-guard"], true)
-    const b = valid(["loop-guard", "lazy-threshold", "read-window-200", "patch-syntax-check"], true)
+    const b = valid(["loop-guard", "lazy-threshold", "lazy-code-index", "patch-syntax-check"], true)
     expect(withProjectExperiments(a, () => experimentEnabled("lazy-threshold"))).toBe(false)
     expect(withProjectExperiments(b, () => experimentEnabled("lazy-threshold"))).toBe(true)
-    expect(withProjectExperiments(b, () => experimentEnabled("read-window-200"))).toBe(true)
+    expect(withProjectExperiments(b, () => experimentEnabled("lazy-code-index"))).toBe(true)
     // контекст сохраняется через await (исполнение инструментов асинхронно)
     expect(await withProjectExperiments(b, async () => { await new Promise(r => setTimeout(r, 1)); return experimentEnabled("patch-syntax-check") })).toBe(true)
-    expect(enabledExperimentsForProject(b).sort()).toEqual(["lazy-threshold", "loop-guard", "patch-syntax-check", "read-window-200"])
+    expect(enabledExperimentsForProject(b).sort()).toEqual(["lazy-code-index", "lazy-threshold", "loop-guard", "patch-syntax-check"])
     expect(enabledExperimentsForProject(a)).toEqual(["loop-guard"])
   })
 })

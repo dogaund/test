@@ -149,6 +149,7 @@ export class McpHubManager {
   /** ARCH7 §4.2 (этап 7.6): ядро инструментов агента (чат, воркер). */
   getAgentTools(servers?: string[]): ExposedTool[] { return this.directory.getAgentTools(servers) }
   getAgentToolCatalog(servers?: string[]): string | null { return this.directory.getAgentToolCatalog(servers) }
+  agentToolDeferrals(servers?: string[]) { return this.directory.agentToolDeferrals(servers) }
   listToolsForClient(knownRevision?: string | null, servers?: string[]): ReturnType<ToolDirectory["listToolsForClient"]> { return this.directory.listToolsForClient(knownRevision, servers) }
 
   /**

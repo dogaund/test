@@ -1,0 +1,40 @@
+// Конвейер стадий с колбэками: каждая стадия вызывает cb(error, result).
+export function runStages(stages, input, done) {
+  const log = []
+  const next = (index, value) => {
+    if (index >= stages.length) return done(null, value, log)
+    const stage = stages[index]
+    const retries = stage.retries ?? 0
+    const attempt = (used) => {
+      setImmediate(() => {
+        let settled = false
+        let timer = null
+        const finish = (error, result, thrown) => {
+          if (settled) return
+          settled = true
+          clearTimeout(timer)
+          if (error) {
+            if (used < retries) {
+              log.push(`stage ${stage.name} retry ${used + 1}/${retries}: ${error.message}`)
+              return attempt(used + 1)
+            }
+            log.push(`stage ${stage.name} ${thrown ? "threw" : "failed"}: ${error.message}`)
+            return done(error, null, log)
+          }
+          log.push(`stage ${stage.name} ok: ${JSON.stringify(result)}`)
+          next(index + 1, result)
+        }
+        if (stage.timeoutMs) {
+          timer = setTimeout(() => finish(new Error(`stage ${stage.name} timed out after ${stage.timeoutMs}ms`)), stage.timeoutMs)
+        }
+        try {
+          stage.run(value, (error, result) => finish(error, result, false))
+        } catch (thrown) {
+          finish(thrown, null, true)
+        }
+      })
+    }
+    attempt(0)
+  }
+  next(0, input)
+}
