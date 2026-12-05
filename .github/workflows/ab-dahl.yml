@@ -26,7 +26,9 @@ env:
   HUB_KEY_DAHL_1: ${{ secrets.HUB_KEY_DAHL_1 }}
   HUB_KEY_DAHL_2: ${{ secrets.HUB_KEY_DAHL_2 }}
   # 2026-12-05: часть очереди sandbase перенесена на dahl для ускорения
-  AB_QUEUE: "X0 X7 X12 X9-phase-checkpoint"
+  # 2026-12-05: X11 (тихая проверка исправлена в 77a12cb) перепрогоняется на dahl после X9-phase-checkpoint;
+  # пишет в $OUT/X11 ветки ab-results (там X11 не было) — старые 60 klio-прогонов X11 не трогаются
+  AB_QUEUE: "X0 X7 X12 X9-phase-checkpoint X11"
 jobs:
   ab:
     runs-on: ubuntu-latest

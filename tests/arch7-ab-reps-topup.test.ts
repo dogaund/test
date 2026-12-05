@@ -44,15 +44,25 @@ describe("ab klio 2026-12-05: добор повторов", () => {
   })
   it("calibrationGateDecision: шумный A/A → rule-uncalibrated с пересчётом под задачи×повторы", () => {
     const noisy = Array.from({ length: 75 }, (_, i) => [-45, -30, -10, 5, 20, 50, 80, -20, 10, -35][i % 10])
-    const d = calibrationGateDecision({ experimentId: "X13", decision: accepted, x0PairedPercents: noisy, expRuns: runsFor(tasks10, 3), rng: mulberry32(1) })
+    // правило v1 (90 %) — шумный A/A не калибруется; правило v2 (95 %, текущее) на тех же парах — калибруется
+    const d = calibrationGateDecision({ experimentId: "X13", decision: { ...accepted, ruleVersion: 1 }, x0PairedPercents: noisy, expRuns: runsFor(tasks10, 3), rng: mulberry32(1) })
     expect(d.reasonCode).toBe("rule-uncalibrated")
     expect(d.uncalibratedDecision.status).toBe("принято")
     expect(d.calibrationTried.sampleSize).toBe(10)
     expect(d.calibrationTried.perTaskReps).toBe(3)
+    expect(d.calibrationTried.ruleVersion).toBe(1)
+    const d2 = calibrationGateDecision({ experimentId: "X13", decision: accepted, x0PairedPercents: noisy, expRuns: runsFor(tasks10, 3), rng: mulberry32(1) })
+    expect(d2.status).toBe("принято")
+    expect(d2.calibration.ruleVersion).toBe(2)
+    expect(d2.calibration.aaFalsePositiveRateEconomy).toBeLessThan(d.calibrationTried.aaFalsePositiveRateEconomy)
   })
   it("calibrationGateDecision: без пар X0 — прежний pass из X0.result.json", () => {
-    const ok = { aaCalibration: { pass: true, perThreshold: {}, aaFalsePositiveRateEconomy: 0.05 } }
+    const ok = { aaCalibration: { pass: true, ruleVersion: 2, perThreshold: {}, aaFalsePositiveRateEconomy: 0.05 } }
     expect(calibrationGateDecision({ experimentId: "X13", decision: accepted, x0Result: ok }).status).toBe("принято")
+    // запись X0 без ruleVersion — правило v1: решению v2 она не годится (калибровка тем же правилом, что решение)
+    const okV1 = { aaCalibration: { pass: true, perThreshold: {}, aaFalsePositiveRateEconomy: 0.05 } }
+    expect(calibrationGateDecision({ experimentId: "X13", decision: accepted, x0Result: okV1 }).reasonCode).toBe("rule-uncalibrated")
+    expect(calibrationGateDecision({ experimentId: "X13", decision: { ...accepted, ruleVersion: 1 }, x0Result: okV1 }).status).toBe("принято")
     const bad = { aaCalibration: { pass: false, perThreshold: {}, aaFalsePositiveRateEconomy: 0.128 } }
     expect(calibrationGateDecision({ experimentId: "X13", decision: accepted, x0Result: bad }).reasonCode).toBe("rule-uncalibrated")
     expect(calibrationGateDecision({ experimentId: "X13", decision: { status: "нужно больше данных" }, x0Result: bad }).status).toBe("нужно больше данных")

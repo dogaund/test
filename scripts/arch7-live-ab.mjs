@@ -37,6 +37,7 @@ import {
   experimentRequiresCheck, extractMetric, budgetLoopGuardIndex, mulberry32,
   aaCalibration, classifyRun, isMeasurementRun, NON_MEASUREMENT_CLASSES, continuationCacheStats,
   expectedContextMode, scopeTaskCountCheck, calibrationGateDecision, verifyHookCommandsObservable,
+  DECISION_RULE_VERSION, decisionRule, droppedExperimentReason,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -62,6 +63,12 @@ const UPDATE_REPORT = flag("--update-report")
 const SMOKE = process.argv.includes("--smoke")
 const REPS = Math.max(SMOKE ? 1 : 3, Number(option("--reps", SMOKE ? "1" : "3")))
 const RESAMPLES = Math.max(2000, Number(option("--resamples", "2000")))
+// 2026-12-05: версия правила решения (DECISION_RULES в arch7-ab-lib.mjs).
+// По умолчанию — текущая (v2: бутстреп 95 % двусторонний); одна на решение,
+// интерим, калибровку X0 и гейт. --rule-version 1 — только для сравнения
+// при --recompute (воспроизвести прежний 90 %-вердикт на тех же данных).
+const RULE_VERSION = decisionRule(option("--rule-version", String(DECISION_RULE_VERSION))).version
+const RULE_META = { ruleVersion: RULE_VERSION, decisionRule: decisionRule(RULE_VERSION).label }
 // S21, Д23 (досрочная остановка по решению): после каждой ЗАВЕРШЁННОЙ пары
 // (обе руки задачи×повтора записаны) пересчитывается вердикт decideExperiment
 // по всем собранным прогонам. Остановка — только когда интерим-вердикт
@@ -495,7 +502,7 @@ function runDry(tasks) {
         runs.push({ task: task.id, group: task.group, arm, rep, success: usage.success, failureClass: usage.success ? "ok" : "model", metrics: { ...usage, servedBy: usage.servedBy ?? [{ providerId: provider.id, model: null, requests: 1 }] } })
       }
       const agg = aggregate(runs, experiment, provider)
-      const ctx = { ...agg, resamples: RESAMPLES, rng: mulberry32(1), extra: { guardViolations: 0, secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: median_(runs.filter(r => r.arm === "B").map(r => r.metrics.continuationCacheHitRate)), continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1) }) } }
+      const ctx = { ...agg, resamples: RESAMPLES, rng: mulberry32(1), ruleVersion: RULE_VERSION, extra: { guardViolations: 0, secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: median_(runs.filter(r => r.arm === "B").map(r => r.metrics.continuationCacheHitRate)), continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
       const decision = decideExperiment(experiment, ctx)
       const detail = summarizeDecision(experiment, decision)
       decisions.push({ id: experiment.id, methodology, status: decision.status, detail, updatedAt: new Date().toISOString() })
@@ -587,6 +594,8 @@ function summarizeDecision(experiment, decision) {
  *    → economyDecision upperP/lowerP). Из upper(0.975)<0 следует upper(0.95)<0,
  *    из lower(0.025)>0 следует lower(0.05)>0: интерим-стоп ⇒ финальный вердикт
  *    на тех же данных имеет ТОТ ЖЕ статус (проверяется тестом Д23);
+ *    2026-12-05, правило v2: финал сам 97.5%/2.5% — интерим совпадает с ним
+ *    (инвариант «интерим-стоп ⇒ тот же финальный статус» сохраняется);
  *  - «принято» требует usedTasks ≥ INTERIM_MIN_TASKS+2 либо ПОЛНОЕ покрытие
  *    задач области правила (для X2: 1 long-1 + 6 short = весь scoped-набор);
  *  - «удалено» (no-gain/harmful) требует usedTasks ≥ INTERIM_MIN_TASKS;
@@ -610,7 +619,7 @@ function interimDecisionStop(runs, experiment, providers, primaryProvider) {
   if (!requiresCheck.ok) return { stop: false, note: `интерим: not-applicable (${requiresCheck.reasonCode}) — не останавливаем, финал вынесет вердикт` }
   const continuationCacheHitRateB = median_(runs.filter(r => r.arm === "B").map(r => r.metrics?.continuationCacheHitRate))
   const rng = mulberry32(SEED)
-  const ctx = { ...agg, resamples: RESAMPLES, rng, interimStrict: true, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1) }) } }
+  const ctx = { ...agg, resamples: RESAMPLES, rng, interimStrict: true, ruleVersion: RULE_VERSION, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
   const decision = decideExperiment(experiment, ctx)
   const rule = experiment.rule
   if (rule.kind === "aaCalibration") return { stop: false, decision, note: "интерим: X0-калибровка — досрочная остановка не применяется" }
@@ -676,6 +685,9 @@ function interimDecisionStop(runs, experiment, providers, primaryProvider) {
 async function runLiveExperiment(config, experimentId, tasks, destination) {
   const experiment = EXPERIMENTS.find(e => e.id === experimentId)
   if (!experiment) throw new Error(`Неизвестный эксперимент ${experimentId}; допустимые: ${EXPERIMENTS.map(e => e.id).join(", ")}`)
+  // 2026-12-05: снятый эксперимент (status: "dropped") не гоняется вживую — платные прогоны без смысла
+  const dropped = droppedExperimentReason(experimentId)
+  if (dropped && !flag("--allow-dropped")) throw new Error(`${experimentId} снят с замера (${dropped}); пересчёт старых данных — --recompute, принудительно — --allow-dropped`)
   if (!config.arms?.A?.command || !config.arms?.B?.command) throw new Error("Нужны config.arms.A.command и config.arms.B.command (по образцу bench/README.md)")
   const providers = validateProviders(config.providers, { requireLive: true, cacheFreeOnly: config.cacheFreeOnly === true })
   const primaryProvider = providers.find(p => p.supportsCache) ?? providers[0]
@@ -833,7 +845,7 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
   const requiresCheck = experimentRequiresCheck(experiment.requires, { provider: actualProvider, effortSupported: effortSupported.length ? effortSupported.some(Boolean) : undefined })
   if (!requiresCheck.ok) {
     const decision = { status: "нужно больше данных", reasonCode: requiresCheck.reasonCode, reason: requiresCheck.reason }
-    return { experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED }
+    return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED }
   }
   // X8 (§8.3, rateThreshold): continuationCacheHitRate должен попасть в ctx.extra
   // и для живого прогона, не только для --dry (runDry строкой выше считает его
@@ -849,14 +861,14 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     // Ревизия №2: FP-rate правила — прогоном economyDecision на A/A-ресэмплах
     // (размер выборки = число задач эксперимента), а не доля |Δ| > 15 %.
     const nTasks = new Set(runs.map(r => r.task)).size
-    aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000 })
+    aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000, ruleVersion: RULE_VERSION })
   }
-  const ctx = { ...agg, resamples: RESAMPLES, rng, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1) }) } }
+  const ctx = { ...agg, resamples: RESAMPLES, rng, ruleVersion: RULE_VERSION, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
   const ruled = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers)
   // --smoke (1 повтор) — проверка стенда, не измерение: вердикт не выносится,
   // иначе X0 c n=2 давал «удалено» и мог попасть в отчёт/калибровку.
   const decision = SMOKE ? { id: ruled.id, methodology: ruled.methodology, status: "нужно больше данных", reasonCode: "smoke", reason: "smoke-прогон (1 повтор): вердикт не выносится", uncalibratedDecision: ruled, quality: ruled.quality } : ruled
-  return { experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult }
+  return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult }
 }
 
 /**
@@ -877,7 +889,7 @@ function applyCalibrationGate(experimentId, decision, runs = [], providers = nul
     const x0Runs = JSON.parse(readFileSync(resolve(dirname(file), "X0.runs.json"), "utf8"))
     if (providers) x0PairedPercents = Object.values(pairTokenPercents(x0Runs.filter(r => isMeasurementRun(r)), providers))
   } catch {}
-  return calibrationGateDecision({ experimentId, decision, x0Result, x0PairedPercents, expRuns: runs, rng: mulberry32(SEED + 3), allowUncalibrated: flag("--allow-uncalibrated"), file })
+  return calibrationGateDecision({ experimentId, decision, x0Result, x0PairedPercents, expRuns: runs, rng: mulberry32(SEED + 3), allowUncalibrated: flag("--allow-uncalibrated"), file, ruleVersion: RULE_VERSION })
 }
 
 /** S21, Д17: парные проценты A/B по фактическим провайдерам (для X0-калибровки). */
@@ -917,10 +929,16 @@ async function recomputeExperiment(config, experimentId, sourceDir, tasks, desti
   const runsPath = resolve(sourceDir, `${experimentId}.runs.json`)
   if (!existsSync(runsPath)) throw new Error(`--recompute: нет ${runsPath}`)
   const runs = JSON.parse(readFileSync(runsPath, "utf8"))
-  let statusBefore = null
+  let statusBefore = null, decisionBefore = null
   const beforePath = resolve(sourceDir, `${experimentId}.result.json`)
   if (existsSync(beforePath)) {
-    try { statusBefore = JSON.parse(readFileSync(beforePath, "utf8"))?.decision?.status ?? null } catch {}
+    try {
+      const before = JSON.parse(readFileSync(beforePath, "utf8"))
+      const d = before?.decision ?? {}
+      statusBefore = d.status ?? null
+      const inner = d.uncalibratedDecision ?? d
+      decisionBefore = { status: d.status ?? null, reasonCode: d.reasonCode ?? null, ruleVersion: before?.ruleVersion ?? 1, uncalibratedStatus: d.uncalibratedDecision?.status ?? null, medianPercent: inner.economy?.medianPercent ?? null, lower: inner.economy?.boot?.lower ?? null, upper: inner.economy?.boot?.upper ?? null, aaFalsePositiveRateEconomy: d.aaCalibration?.aaFalsePositiveRateEconomy ?? before?.aaCalibration?.aaFalsePositiveRateEconomy ?? null }
+    } catch {}
   }
   // Д16: старые прогоны могли быть A/A — смотрим на наличие effectiveConfig
   // в метриках (s20 его не собирал) и на одинаковые env рук.
@@ -931,9 +949,20 @@ async function recomputeExperiment(config, experimentId, sourceDir, tasks, desti
   const agg = aggregate(runs, experiment, primaryProvider, providers)
   const continuationCacheHitRateB = median_(runs.filter(r => r.arm === "B").map(r => r.metrics?.continuationCacheHitRate))
   const rng = mulberry32(SEED)
-  const ctx = { ...agg, resamples: RESAMPLES, rng, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics?.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1) }) } }
-  const decision = decideExperiment(experiment, ctx)
-  return { experiment, decision, runs, provider: primaryProvider, seed: SEED, recomputed: true, sourceDir, statusBefore, armConfigCheck, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples }
+  // 2026-12-05: пересчёт — тем же путём, что финал живого прогона: X0 —
+  // A/A-калибровка (раньше recompute её не считал → X0 «нет валидных пар»),
+  // прочие — через гейт калибровки (--calibration <X0.result.json>, рядом
+  // X0.runs.json), всё одной версией правила RULE_VERSION.
+  let aaCalibrationResult = null
+  if (experimentId === "X0" || config.aaMode) {
+    // как в живом пути X0 (runLiveExperiment): все пары, без фильтра — пересчёт v1 воспроизводит запись
+    const percentsByPair = Object.values(pairTokenPercents(runs, providers))
+    const nTasks = new Set(runs.map(r => r.task)).size
+    aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000, ruleVersion: RULE_VERSION })
+  }
+  const ctx = { ...agg, resamples: RESAMPLES, rng, ruleVersion: RULE_VERSION, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics?.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
+  const decision = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers)
+  return { ...RULE_META, experiment, decision, runs, provider: primaryProvider, seed: SEED, recomputed: true, sourceDir, statusBefore, decisionBefore, armConfigCheck, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult }
 }
 
 async function main() {
@@ -970,8 +999,8 @@ async function main() {
       const srcName = resolve(recomputeDir).split("/").filter(Boolean).pop() ?? experimentId
       const outName = srcName.startsWith("X9") ? `${srcName}.recompute.json` : `${experimentId}.recompute.json`
       writeFileSync(resolve(destination, outName), JSON.stringify(result, null, 2))
-      console.log(JSON.stringify({ experiment: experimentId, recomputed: true, status: result.decision.status, reasonCode: result.decision.reasonCode ?? null, statusBefore: result.statusBefore ?? null, servedByMismatches: result.servedByMismatches ?? 0 }, null, 2))
-      decisions = [{ id: experimentId, methodology: option("--methodology", Array.isArray(result.experiment.methodology) ? result.experiment.methodology[0] : result.experiment.methodology), status: result.decision.status, detail: `recompute (rules s21): ${summarizeDecision(result.experiment, result.decision)}`, updatedAt: new Date().toISOString() }]
+      console.log(JSON.stringify({ experiment: experimentId, recomputed: true, ruleVersion: RULE_VERSION, status: result.decision.status, reasonCode: result.decision.reasonCode ?? null, statusBefore: result.statusBefore ?? null, servedByMismatches: result.servedByMismatches ?? 0 }, null, 2))
+      decisions = [{ id: experimentId, methodology: option("--methodology", Array.isArray(result.experiment.methodology) ? result.experiment.methodology[0] : result.experiment.methodology), status: result.decision.status, detail: `recompute (rule v${RULE_VERSION}): ${summarizeDecision(result.experiment, result.decision)}`, updatedAt: new Date().toISOString() }]
     } else {
       const result = await runLiveExperiment(config, experimentId, tasks, destination)
       writeFileSync(resolve(destination, `${experimentId}.result.json`), JSON.stringify(result, null, 2))

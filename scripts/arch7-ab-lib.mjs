@@ -35,7 +35,9 @@ export const EXPERIMENTS = [
   { id: "X3", methodology: "repo-map-state", hypothesis: "repo_map (PageRank, 1K) в <state> в начале задачи", metric: "разведочные вызовы до первой правки, токены", threshold: "−15% разведочных вызовов", rule: { kind: "pairedPercent", percent: -15, metricKey: "explorationCallsBeforeFirstEdit", secondary: "effectiveInputTokens", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X4", methodology: "script-tools", hypothesis: "Скрипт вызывает инструменты (песочница), когда результат чтений нужен отфильтрованным/агрегированным (ревизия 2026-12-04: не по счётчику ≥ 3 чтений)", metric: "токены на задачах разведки", threshold: "−25%, 0 нарушений guards", rule: { kind: "pairedPercent", percent: -25, requireZero: "guardViolations" } },
   { id: "X5", methodology: "read-window-200", hypothesis: "Окно read_file_range 120 против 200 строк (низкий приоритет: опубликованный оптимум SWE-agent ≈ 100 строк; кандидат на замену — окно по границам символа)", metric: "доля решённых, повторные чтения", threshold: "не-ухудшение, токены −5%", rule: { kind: "nonInferiorityPlusPercent", percent: -5, secondaryMetricKey: "rereads" } },
-  { id: "X6", methodology: "patch-syntax-check", hypothesis: "apply_patch с проверкой синтаксиса", metric: "доля неудачных правок, итерации", threshold: "−20% неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "failedEditRate", secondary: "iterations", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
+  // 2026-12-05 (решение пользователя): X6 снят как неизмеримый на этой модели
+  // (DeepSeek V4.1 Flash, klio). Данные X6 (ab-results-klio-X6, *-invalid) не удаляются.
+  { id: "X6", status: "dropped", dropped: { date: "2026-12-05", reason: "неизмерим на этой модели: базовая доля неудачных правок 0 в 7 из 10 задач, синтаксических ошибок 1 на 30 прогонов руки A, runtime.postPatchCheck включён в обеих руках — метрике failedEditRate нечего сокращать (вдобавок отказ pre-write проверки в B считается неудачной правкой — смещение против B)" }, methodology: "patch-syntax-check", hypothesis: "apply_patch с проверкой синтаксиса", metric: "доля неудачных правок, итерации", threshold: "−20% неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "failedEditRate", secondary: "iterations", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X7", methodology: "phase-effort", hypothesis: "Усилие по фазам (low на разведке)", metric: "выходные и reasoning-токены", threshold: "−15% при не-ухудшении", requires: { reasoningEffort: true }, rule: { kind: "pairedPercent", percent: -15, metricKey: "outputPlusReasoningTokens" } },
   { id: "X8", methodology: "ttl-continuation", hypothesis: "Автопродолжение в пределах TTL", metric: "доля попаданий в кэш у продолжений", threshold: "≥ 90% попаданий и прирост к A, токены не выше A +5%", requires: { promptCache: true }, rule: { kind: "rateThreshold", metricKey: "continuationCacheHitRate", minRate: 0.9, minContinuations: 20, minTasks: 4, guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X9", methodology: ["explore-scout", "phase-checkpoint"], hypothesis: "explore-scout и phase-checkpoint вживую (каждый отдельно)", metric: "токены и доля решённых на long-задачах", threshold: "удалить при экономии < 10%", requires: { promptCache: true }, rule: { kind: "freezeOrRemove", percent: -10, scope: "long" } },
@@ -98,6 +100,51 @@ export function pairedBootstrap(diffs, { resamples = 2000, rng = Math.random, st
   return bootstrapCI(diffs, { resamples, rng, statistic, lowerP: 0.05, upperP: 0.95 })
 }
 
+/* ------------------------------------------------------------------------ *
+ * Версии правила решения (2026-12-05, решение пользователя).               *
+ * Правило: бутстреп-интервал медианы парной разницы; «принято» — верх < 0  *
+ * (и медиана ≤ порога), «вредно» — низ > 0, «нет выигрыша» — низ > порога. *
+ *  v1 — 90 % двусторонний (5 % / 95 %): на A/A X0 klio ложные вердикты     *
+ *       12,8 % (dahl 11,5 %) при допуске 10 % → rule-uncalibrated.         *
+ *  v2 — 95 % двусторонний (2,5 % / 97,5 %), те же границы, что у прежнего  *
+ *       interim-strict. Выбран он, а не «95 % односторонний»: односторонний*
+ *       95 % — это ровно граница 95 % (верх) / 5 % (низ), т.е. то же, что  *
+ *       v1, и FP не меняет; ≈9 % на klio X0 давал именно 2,5 %/97,5 %.      *
+ * Версия ОДНА на все решения: economyDecision, nonInferiorityDecision,     *
+ * CI разности X8 (continuationCacheStats), A/A-калибровка X0 (aaCalibration*
+ * гоняет тот же economyDecision той же версии) и гейт калибровки. Порог    *
+ * допуска A/A-FP (10 %) не меняется.                                       *
+ * Интерим (досрочная остановка): в v1 был строже финала (2,5/97,5 против   *
+ * 5/95); в v2 совпадает с финалом (2,5/97,5) — инвариант «интерим-стоп ⇒   *
+ * тот же финальный вердикт на тех же данных» сохраняется (равные границы). *
+ * ------------------------------------------------------------------------ */
+export const DECISION_RULES = Object.freeze({
+  1: Object.freeze({ version: 1, label: "bootstrap 90% two-sided (5%/95%)", lowerP: 0.05, upperP: 0.95, interimLowerP: 0.025, interimUpperP: 0.975 }),
+  2: Object.freeze({ version: 2, label: "bootstrap 95% two-sided (2.5%/97.5%)", lowerP: 0.025, upperP: 0.975, interimLowerP: 0.025, interimUpperP: 0.975 }),
+})
+/** Текущая версия правила для всех будущих решений стенда. */
+export const DECISION_RULE_VERSION = 2
+
+/** 2026-12-05: эксперимент снят с замера (status: "dropped") — живой прогон отказывает, пересчёт/--dry работают. */
+export function droppedExperimentReason(experimentId) {
+  const e = EXPERIMENTS.find(x => x.id === experimentId)
+  return e?.status === "dropped" ? (e.dropped?.reason ?? "снят с замера") : null
+}
+
+export function decisionRule(version = DECISION_RULE_VERSION) {
+  const rule = DECISION_RULES[Number(version)]
+  if (!rule) throw new Error(`неизвестная версия правила решения: ${version} (есть: ${Object.keys(DECISION_RULES).join(", ")})`)
+  return rule
+}
+
+/** Бутстреп-интервал решения по версии правила (финал или интерим). */
+export function decisionCI(diffs, { ruleVersion = DECISION_RULE_VERSION, interimStrict = false, resamples = 2000, rng = Math.random, statistic = median } = {}) {
+  const rule = decisionRule(ruleVersion)
+  const lowerP = interimStrict ? rule.interimLowerP : rule.lowerP
+  const upperP = interimStrict ? rule.interimUpperP : rule.upperP
+  return { ...bootstrapCI(diffs, { resamples, rng, statistic, lowerP, upperP }), lowerP, upperP, ruleVersion: rule.version, ...(interimStrict ? { strict: true } : {}) }
+}
+
 /** Относительная разница в процентах: (b - a) / |a| * 100; null если a <= 0. */
 export function percentDiff(a, b) {
   if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return null
@@ -143,8 +190,9 @@ export function pairedPercentsByTask(medianA, medianB) {
  * «нужно больше данных»: на выборке < 4 медиана и бутстреп статистически
  * не информативны при протоколе из 10 задач.
  */
-export function economyDecision(percents, thresholdPercent, { resamples = 2000, rng = Math.random, minTasks = 4, interimStrict = false } = {}) {
-  if (percents.length < minTasks) return { status: "нужно больше данных", reason: `валидных задач для парного сравнения: ${percents.length} (< ${minTasks})`, medianPercent: median(percents), boot: null, reasonCode: "insufficient-pairs" }
+export function economyDecision(percents, thresholdPercent, { resamples = 2000, rng = Math.random, minTasks = 4, interimStrict = false, ruleVersion = DECISION_RULE_VERSION } = {}) {
+  const rv = decisionRule(ruleVersion).version
+  if (percents.length < minTasks) return { status: "нужно больше данных", reason: `валидных задач для парного сравнения: ${percents.length} (< ${minTasks})`, medianPercent: median(percents), boot: null, reasonCode: "insufficient-pairs", ruleVersion: rv }
   const medianPercent = median(percents)
   // S21, Д23: интерим-решение (досрочная остановка) — более строгий
   // бутстреп-интервал 97.5%/2.5% вместо 90%: событие «upper(0.975) < 0»
@@ -152,9 +200,12 @@ export function economyDecision(percents, thresholdPercent, { resamples = 2000, 
   // по строгому порогу гарантирует тот же вердикт у финальных правил на тех
   // же данных — многократные взгляды не надувают ошибку I рода сверх
   // финального уровня.
-  const boot = interimStrict
-    ? { ...pairedBootstrap(percents, { resamples, rng }), ...bootstrapCI(percents, { resamples, rng, lowerP: 0.025, upperP: 0.975 }), strict: true }
-    : pairedBootstrap(percents, { resamples, rng })
+  // 2026-12-05: границы — по версии правила (decisionCI, DECISION_RULES).
+  // v1: интерим 97,5/2,5 строже финала 95/5; v2: финал = интерим = 97,5/2,5.
+  // (v1 считал интерим после лишнего 90%-бутстрепа тем же rng — сохранено,
+  // чтобы пересчёт v1 был байт-в-байт прежним.)
+  if (interimStrict && rv === 1) pairedBootstrap(percents, { resamples, rng })
+  const boot = decisionCI(percents, { ruleVersion: rv, interimStrict, resamples, rng })
   const meetsThreshold = medianPercent !== null && medianPercent <= thresholdPercent
   const bootNegative = boot.upper !== null && boot.upper < 0
   // S21, Д11: статусу сопутствует reasonCode — «удалено» обязано различать
@@ -178,7 +229,7 @@ export function economyDecision(percents, thresholdPercent, { resamples = 2000, 
   const status = reasonCode === "accepted" ? "принято"
     : reasonCode === "inconclusive-ci" ? "нужно больше данных"
     : "удалено"
-  return { status, reasonCode, medianPercent, boot, meetsThreshold, bootNegative, thresholdPercent }
+  return { status, reasonCode, medianPercent, boot, meetsThreshold, bootNegative, thresholdPercent, ruleVersion: rv }
 }
 
 /**
@@ -188,17 +239,17 @@ export function economyDecision(percents, thresholdPercent, { resamples = 2000, 
  * УЛУЧШЕНИЕ. Принято, если верх 90 % CI медианы парной разницы ≤ margin
  * (по умолчанию +5 %): методика не хуже базовой больше чем на margin.
  */
-export function nonInferiorityDecision(percents, marginPercent = 5, { resamples = 2000, rng = Math.random, minTasks = 5, interimStrict = false } = {}) {
-  if (percents.length < minTasks) return { status: "нужно больше данных", reason: `валидных повторов для non-inferiority: ${percents.length} (< ${minTasks})`, medianPercent: median(percents), boot: null, reasonCode: "insufficient-pairs" }
+export function nonInferiorityDecision(percents, marginPercent = 5, { resamples = 2000, rng = Math.random, minTasks = 5, interimStrict = false, ruleVersion = DECISION_RULE_VERSION } = {}) {
+  const rv = decisionRule(ruleVersion).version
+  if (percents.length < minTasks) return { status: "нужно больше данных", reason: `валидных повторов для non-inferiority: ${percents.length} (< ${minTasks})`, medianPercent: median(percents), boot: null, reasonCode: "insufficient-pairs", ruleVersion: rv }
   const medianPercent = median(percents)
-  // S21, Д23: интерим — строгий 97.5%-интервал (см. economyDecision)
-  const boot = interimStrict
-    ? { ...pairedBootstrap(percents, { resamples, rng }), ...bootstrapCI(percents, { resamples, rng, lowerP: 0.025, upperP: 0.975 }), strict: true }
-    : pairedBootstrap(percents, { resamples, rng })
+  // S21, Д23 / 2026-12-05: границы по версии правила (см. economyDecision)
+  if (interimStrict && rv === 1) pairedBootstrap(percents, { resamples, rng })
+  const boot = decisionCI(percents, { ruleVersion: rv, interimStrict, resamples, rng })
   const upper = boot.upper
-  if (upper !== null && upper <= marginPercent) return { status: "принято", reasonCode: "accepted", medianPercent, boot, marginPercent }
-  if (upper !== null && medianPercent !== null && medianPercent > marginPercent) return { status: "удалено", reasonCode: "no-gain", medianPercent, boot, marginPercent }
-  return { status: "нужно больше данных", reasonCode: "inconclusive-ci", medianPercent, boot, marginPercent }
+  if (upper !== null && upper <= marginPercent) return { status: "принято", reasonCode: "accepted", medianPercent, boot, marginPercent, ruleVersion: rv }
+  if (upper !== null && medianPercent !== null && medianPercent > marginPercent) return { status: "удалено", reasonCode: "no-gain", medianPercent, boot, marginPercent, ruleVersion: rv }
+  return { status: "нужно больше данных", reasonCode: "inconclusive-ci", medianPercent, boot, marginPercent, ruleVersion: rv }
 }
 
 /**
@@ -361,7 +412,9 @@ export function budgetLoopGuardIndex(orderedPairs) {
 // k пар из пула (как правило видит задачу с k повторами). По умолчанию 1 —
 // прежнее поведение (запись X0.result.json не меняется). Гейт вызывает с
 // фактическими nTasks/reps эксперимента (calibrationForExperiment).
-export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, qualityPairs = null, thresholds = AA_DEFAULT_THRESHOLDS, nTasks = null, resamples = 1000, rng = Math.random, maxFalseRate = 0.10 } = {}) {
+export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, qualityPairs = null, thresholds = AA_DEFAULT_THRESHOLDS, nTasks = null, resamples = 1000, rng = Math.random, maxFalseRate = 0.10, ruleVersion = DECISION_RULE_VERSION } = {}) {
+  // 2026-12-05: калибровка — ТЕМ ЖЕ правилом (той же версией), что решение
+  const rv = decisionRule(ruleVersion).version
   // Ревизия №2: прежняя мера (доля пар с |Δ| > 15 %) — это мера ШУМА, а не
   // частоты ложных вердиктов правила. Теперь FP-rate считается прямо:
   // на A/A-данных (истинный эффект 0) ресэмплируются наборы из nTasks пар
@@ -393,7 +446,7 @@ export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, quali
           for (let q = 0; q < k; q++) draws.push(centered[Math.floor(rng() * centered.length)])
           sample.push(median(draws))
         }
-        const d = economyDecision(sample, threshold, { resamples: 200, rng })
+        const d = economyDecision(sample, threshold, { resamples: 200, rng, ruleVersion: rv })
         if (d.reasonCode === "accepted") accepted++
         else if (d.reasonCode === "harmful") harmful++
       }
@@ -405,7 +458,7 @@ export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, quali
   const aaFalsePositiveRateEconomy = worst
   const pass = aaFalsePositiveRateEconomy !== null && aaFalsePositiveRateEconomy <= maxFalseRate
     && (aaFalsePositiveRateQuality === null || aaFalsePositiveRateQuality <= maxFalseRate)
-  return { pass, aaFalsePositiveRateEconomy, aaFalsePositiveRateQuality, perThreshold, noiseShareOver15, biasPercent, sdLog: sdOf(logs), n: values.length, sampleSize: size, reps, perTaskReps: Math.max(1, Math.floor(perTaskReps)) }
+  return { pass, ruleVersion: rv, decisionRule: decisionRule(rv).label, maxFalseRate, aaFalsePositiveRateEconomy, aaFalsePositiveRateQuality, perThreshold, noiseShareOver15, biasPercent, sdLog: sdOf(logs), n: values.length, sampleSize: size, reps, perTaskReps: Math.max(1, Math.floor(perTaskReps)) }
 }
 
 /**
@@ -416,8 +469,8 @@ export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, quali
  * повторов (ложный rule-uncalibrated при достаточном числе повторов, и
  * наоборот — заниженный FP для эксперимента с меньшим числом задач).
  */
-export function calibrationForExperiment(x0PairedPercents, { nTasks, repsPerTask, rng, resamples = 1000, maxFalseRate = 0.10 } = {}) {
-  return aaCalibration(x0PairedPercents, { nTasks, perTaskReps: repsPerTask, reps: repsPerTask, rng, resamples, maxFalseRate })
+export function calibrationForExperiment(x0PairedPercents, { nTasks, repsPerTask, rng, resamples = 1000, maxFalseRate = 0.10, ruleVersion = DECISION_RULE_VERSION } = {}) {
+  return aaCalibration(x0PairedPercents, { nTasks, perTaskReps: repsPerTask, reps: repsPerTask, rng, resamples, maxFalseRate, ruleVersion })
 }
 
 function sdOf(values) {
@@ -467,7 +520,7 @@ export function isMeasurementRun(run) {
  * Прежняя метрика (медиана по B доли запросов с cacheRead > 0) не имела
  * контроля, была бинарной и взвешивала задачи по числу прогонов.
  */
-export function continuationCacheStats(runs, { knownCacheProviders = null, resamples = 2000, rng = Math.random } = {}) {
+export function continuationCacheStats(runs, { knownCacheProviders = null, resamples = 2000, rng = Math.random, ruleVersion = DECISION_RULE_VERSION } = {}) {
   const arms = { A: { read: 0, input: 0, requests: 0, tasks: new Set() }, B: { read: 0, input: 0, requests: 0, tasks: new Set() } }
   const perTask = {}
   for (const run of runs) {
@@ -486,9 +539,9 @@ export function continuationCacheStats(runs, { knownCacheProviders = null, resam
   }
   const rate = a => a.input > 0 ? a.read / a.input : null
   const diffs = Object.values(perTask).filter(t => t.A.input > 0 && t.B.input > 0).map(t => t.B.read / t.B.input - t.A.read / t.A.input)
-  const boot = diffs.length ? bootstrapCI(diffs, { resamples, rng, statistic: values => values.reduce((s, v) => s + v, 0) / values.length }) : { lower: null, upper: null }
+  const boot = diffs.length ? decisionCI(diffs, { ruleVersion, resamples, rng, statistic: values => values.reduce((s, v) => s + v, 0) / values.length }) : { lower: null, upper: null }
   const summary = a => ({ rate: rate(a), requests: a.requests, tasks: a.tasks.size, cacheRead: a.read, input: a.input })
-  return { A: summary(arms.A), B: summary(arms.B), pairedTasks: diffs.length, meanDiff: diffs.length ? diffs.reduce((s, v) => s + v, 0) / diffs.length : null, diffLower: boot.lower, diffUpper: boot.upper }
+  return { A: summary(arms.A), B: summary(arms.B), ruleVersion: decisionRule(ruleVersion).version, pairedTasks: diffs.length, meanDiff: diffs.length ? diffs.reduce((s, v) => s + v, 0) / diffs.length : null, diffLower: boot.lower, diffUpper: boot.upper }
 }
 
 /**
@@ -497,7 +550,7 @@ export function continuationCacheStats(runs, { knownCacheProviders = null, resam
  * (задаётся как sd log-разностей). Если мощность < 0,8 при nMax повторов —
  * эксперимент не запускается (reasonCode: "underpowered").
  */
-export function plannedPower(effectPercent, thresholdPercent, sdLog, { nTasks = 10, reps = 3, resamples = 400, rng = Math.random } = {}) {
+export function plannedPower(effectPercent, thresholdPercent, sdLog, { nTasks = 10, reps = 3, resamples = 400, rng = Math.random, ruleVersion = DECISION_RULE_VERSION } = {}) {
   // симуляция: истинный эффект в лог-шкале, шум sdLog
   const effectLog = Math.log(1 + effectPercent / 100); void thresholdPercent
 
@@ -508,7 +561,7 @@ export function plannedPower(effectPercent, thresholdPercent, sdLog, { nTasks = 
       const diff = effectLog + sdLog * normalQuantile(rng())
       percents.push((Math.exp(diff) - 1) * 100)
     }
-    const decision = economyDecision(percents, thresholdPercent, { resamples: 200, rng, minTasks: 4 })
+    const decision = economyDecision(percents, thresholdPercent, { resamples: 200, rng, minTasks: 4, ruleVersion })
     if (decision.status === "принято") accepted++
   }
   return accepted / resamples
@@ -671,11 +724,12 @@ export function extractMetric(usage, provider, metricKey) {
 export function decideExperiment(experiment, ctx) {
   const { rule } = experiment
   const quality = qualityNonRegression(ctx.solvedByTaskA, ctx.solvedByTaskB, ctx.totalTasks)
-  const base = { id: experiment.id, methodology: experiment.methodology, quality }
+  const ruleVersion = decisionRule(ctx.ruleVersion ?? DECISION_RULE_VERSION).version
+  const base = { id: experiment.id, methodology: experiment.methodology, quality, ruleVersion }
 
   const economyOn = (medianA, medianB, percent, opts = {}) => {
     const { percents, usedTasks, skipped } = pairedPercentsByTask(medianA, medianB)
-    const decision = economyDecision(percents, percent, { resamples: ctx.resamples, rng: ctx.rng, minTasks: opts.minTasks, interimStrict: ctx.interimStrict === true })
+    const decision = economyDecision(percents, percent, { resamples: ctx.resamples, rng: ctx.rng, minTasks: opts.minTasks, interimStrict: ctx.interimStrict === true, ruleVersion })
     return { ...decision, usedTasks, skipped }
   }
 
@@ -803,11 +857,16 @@ export function scopeTaskCountCheck(experimentId, tasks, { smoke = false, recomp
  * эксперимента (calibrationForExperiment); иначе — прежний pass из
  * X0.result.json. Иначе — «нужно больше данных», reasonCode rule-uncalibrated.
  */
-export function calibrationGateDecision({ experimentId, decision, x0Result = null, x0PairedPercents = null, expRuns = [], rng = Math.random, allowUncalibrated = false, file = null } = {}) {
+export function calibrationGateDecision({ experimentId, decision, x0Result = null, x0PairedPercents = null, expRuns = [], rng = Math.random, allowUncalibrated = false, file = null, ruleVersion = null } = {}) {
   if (experimentId === "X0" || decision.status === "нужно больше данных") return decision
   if (allowUncalibrated) return { ...decision, calibration: "bypassed (--allow-uncalibrated)" }
-  const stored = x0Result?.aaCalibration ?? x0Result?.decision?.aaCalibration ?? null
-  let cal = stored, scope = "X0 as recorded"
+  // 2026-12-05: калибровка обязана быть посчитана ТЕМ ЖЕ правилом, что решение.
+  // Версия решения — из decision (decideExperiment пишет ruleVersion), иначе
+  // аргумент, иначе текущая. Записанная калибровка X0 без ruleVersion — v1.
+  const rv = decisionRule(decision.ruleVersion ?? decision.economy?.ruleVersion ?? ruleVersion ?? DECISION_RULE_VERSION).version
+  const storedRaw = x0Result?.aaCalibration ?? x0Result?.decision?.aaCalibration ?? null
+  const stored = storedRaw && (storedRaw.ruleVersion ?? 1) === rv ? storedRaw : null
+  let cal = stored, scope = storedRaw && !stored ? `X0 as recorded is rule v${storedRaw.ruleVersion ?? 1}, decision rule v${rv}` : "X0 as recorded"
   if (Array.isArray(x0PairedPercents) && x0PairedPercents.length >= 4 && expRuns.length) {
     const per = {}
     for (const r of expRuns) {
@@ -818,12 +877,12 @@ export function calibrationGateDecision({ experimentId, decision, x0Result = nul
     const counts = used.map(t => Math.min(per[t]?.A ?? 0, per[t]?.B ?? 0)).filter(n => n > 0)
     if (counts.length) {
       const repsPerTask = Math.min(...counts)
-      cal = calibrationForExperiment(x0PairedPercents, { nTasks: counts.length, repsPerTask, rng })
+      cal = calibrationForExperiment(x0PairedPercents, { nTasks: counts.length, repsPerTask, rng, ruleVersion: rv })
       scope = `X0 A/A recomputed for ${counts.length} tasks x ${repsPerTask} reps`
     }
   }
-  if (cal?.pass === true && typeof cal.perThreshold === "object") return { ...decision, calibration: { file, scope, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } }
-  return { status: "нужно больше данных", reasonCode: "rule-uncalibrated", reason: cal ? `X0: правила не откалиброваны (FP=${cal.aaFalsePositiveRateEconomy ?? "?"}; ${scope})` : `нет калибровки X0 (${file})`, uncalibratedDecision: decision, id: decision.id, methodology: decision.methodology, quality: decision.quality, calibrationTried: cal ? { scope, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } : null }
+  if (cal?.pass === true && typeof cal.perThreshold === "object") return { ...decision, calibration: { file, scope, ruleVersion: rv, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } }
+  return { status: "нужно больше данных", reasonCode: "rule-uncalibrated", ruleVersion: rv, reason: cal ? `X0: правила не откалиброваны (FP=${cal.aaFalsePositiveRateEconomy ?? "?"}; rule v${rv}; ${scope})` : `нет калибровки X0 правилом v${rv} (${file}${storedRaw ? `; ${scope}` : ""})`, uncalibratedDecision: decision, id: decision.id, methodology: decision.methodology, quality: decision.quality, calibrationTried: cal ? { scope, ruleVersion: rv, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } : null }
 }
 
 /**
