@@ -32,7 +32,7 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,ttl-continuation",
         "MCP_BENCH_CACHE_PROVIDERS": "sandbase"
       },
       "model": "sandbase/deepseek/deepseek-v4.1-flash:free"
@@ -45,7 +45,7 @@
       "env": {
         "MCP_BENCH_MODE": "economy",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,ttl-continuation",
         "MCP_BENCH_CACHE_PROVIDERS": "sandbase"
       },
       "model": "sandbase/deepseek/deepseek-v4.1-flash:free"

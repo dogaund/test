@@ -37,7 +37,6 @@
             "delta-read",
             "mask-batches",
             "lazy-threshold",
-            "patch-syntax-check",
             "ttl-continuation"
           ],
           "hooks": [],

@@ -310,7 +310,7 @@ try {
   reduced = reduceAgentEvents(allEvents, { observeTool, hookVerifyTokens, now: () => Date.now() })
   const { counters: c, executions } = reduced
   const { firstToken, tools, compressions, emergencyCompressions, failure, toolNameCounts, requestUsage } = c
-  const { explorationCallsBeforeFirstEdit, failedEdits, guardViolations, verifyOutputTokens, effectiveConfig, unknownToolCalls, preWriteRefusals, syntaxBrokenWrites, methodActivations } = c
+  const { explorationCallsBeforeFirstEdit, failedEdits, guardViolations, verifyOutputTokens, effectiveConfig, unknownToolCalls, methodActivations } = c
   const { chat: completed } = await api(`/api/agent/chats/${chat.id}`)
   const usage = completed.tokenUsage ?? {}
   // S21, Д21 (причина 3): endReason — из ФИНАЛЬНОГО события done потока
@@ -359,11 +359,8 @@ try {
     guardViolations,
     continuationCacheHitRate,
     verifyOutputTokens,
-    // 2026-12-05: манипуляционная проверка срабатывания методики (activationSummary в arch7-ab-lib.mjs)
-    // и X6 без смещения: отказ проверки до записи — не неудачная правка (preWriteRefusals отдельно).
+    // 2026-12-05: манипуляционная проверка срабатывания методики (activationSummary в arch7-ab-lib.mjs).
     methodActivations,
-    preWriteRefusals,
-    syntaxBrokenWrites,
     // S21, Д8: кто ФАКТИЧЕСКИ обслужил запросы (ротация могла увести ходы с
     // заявленного в конфиге провайдера — у s20 все result.json молча несли
     // коэффициенты google при фактически обслуживавшем nvidia).

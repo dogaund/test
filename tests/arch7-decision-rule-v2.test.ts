@@ -123,11 +123,10 @@ describe("правило решения v2 (95 % двусторонний)", () 
   })
 })
 
-describe("X6 возвращён в замер, X5/X15/X16 удалены, X11 в очереди dahl", () => {
-  it("X6 не снят; X5/X15/X16 — removed с причиной; прочие не сняты", () => {
-    expect(droppedExperimentReason("X6")).toBeNull()
-    for (const id of ["X5", "X15", "X16"]) expect(droppedExperimentReason(id)).toMatch(/удал/i)
-    for (const e of EXPERIMENTS.filter(x => !["X5", "X15", "X16"].includes(x.id))) expect(droppedExperimentReason(e.id)).toBeNull()
+describe("X5/X6/X15/X16 удалены, X11 в очереди dahl", () => {
+  it("X5/X6/X15/X16 — removed с причиной; прочие не сняты", () => {
+    for (const id of ["X5", "X6", "X15", "X16"]) expect(droppedExperimentReason(id)).toMatch(/удал/i)
+    for (const e of EXPERIMENTS.filter(x => !["X5", "X6", "X15", "X16"].includes(x.id))) expect(droppedExperimentReason(e.id)).toBeNull()
     const src = readFileSync(path.join(root, "scripts/arch7-live-ab.mjs"), "utf8")
     expect(src).toMatch(/droppedExperimentReason\(experimentId\)[\s\S]*--allow-dropped/)
     const w = readFileSync(path.join(root, ".github/workflows/ab-klio-matrix.yml"), "utf8")

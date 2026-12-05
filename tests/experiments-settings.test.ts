@@ -94,11 +94,11 @@ describe("методики ТЗ(13) из настроек интерфейса",
   })
 
   it("список имён методик стабилен (ARCH7 7.1–7.2: удалены anchors/sparse-lines/stable-prefix/code-bundle/ast-skeleton/post-patch-status/economy-telemetry/ingest-normalization; 2026-12-05: удалены read-window-200/merge-repeat-reads/truncate-expand, добавлен lazy-code-index)", () => {
-    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "patch-syntax-check", "ttl-continuation", "script-tools", "phase-effort", "structural-grep", "lazy-code-index", "relevance-retrieval", "cheap-summary"])
+    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "ttl-continuation", "script-tools", "phase-effort", "structural-grep", "lazy-code-index", "relevance-retrieval", "cheap-summary"])
   })
 
   it("дефолт методик — измеренные H2/H4/H3 + Ingest t=0 + компакт-схемы + Delta-Read; замороженные выключены (ARCH7 7.1)", () => {
-    expect(DEFAULT_EXPERIMENTS).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "delta-read", "mask-batches", "lazy-threshold", "patch-syntax-check", "ttl-continuation"])
+    expect(DEFAULT_EXPERIMENTS).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "delta-read", "mask-batches", "lazy-threshold", "ttl-continuation"])
     for (const frozen of ["explore-scout", "phase-checkpoint"]) expect(DEFAULT_EXPERIMENTS).not.toContain(frozen)
   })
 })

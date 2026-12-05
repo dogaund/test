@@ -2,15 +2,12 @@ import { createHash } from "node:crypto"
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import {contextTasks,contextFixtureFiles,contextPrompt,contextReferenceFiles} from './context-fixtures.mjs'
-// X6 «syntax-fragile» (syntax-1…syntax-6): содержимое задач — bench/syntax-fixtures.mjs.
-import {syntaxTasks,syntaxFixtureFiles,syntaxPrompt,syntaxReferenceFiles} from './syntax-fixtures.mjs'
 // X3/X10 «разведка» (explore-1…6) и X4 «агрегация» (aggregate-1…6): bench/explore-fixtures.mjs, bench/aggregate-fixtures.mjs.
 import { exploreTasks, exploreFixtureFiles, explorePrompt, exploreReferenceFiles } from './explore-fixtures.mjs'
 import { aggregateTasks, aggregateFixtureFiles, aggregatePrompt, aggregateReferenceFiles } from './aggregate-fixtures.mjs'
 export function fixtureFiles(task) {
   const common = { "package.json": JSON.stringify({ name: `fixture-${task.id}`, private: true, type: "module" }) + "\n" }
   if (task.group === 'context') return {...common,...contextFixtureFiles(task)}
-  if (task.group === 'syntax') return { ...common, ...syntaxFixtureFiles(task) }
   if (task.group === 'explore') return { ...common, ...exploreFixtureFiles(task) }
   if (task.group === 'aggregate') return { ...common, ...aggregateFixtureFiles(task) }
   if (task.group === 'cmd') return { ...common, ...cmdFixtureFiles(task) }
@@ -92,7 +89,6 @@ export const FIXTURE_COMMIT_COMMANDS = [
 ]
 export function taskPrompt(task) {
   if(task.group==='context')return contextPrompt(task)
-  if (task.group === 'syntax') return syntaxPrompt(task)
   if (task.group === 'explore') return explorePrompt(task)
   if (task.group === 'aggregate') return aggregatePrompt(task)
   if (task.group === "cmd") return `В проекте набор модульных тестов без зависимостей: запускается командой node run-tests.mjs из корня. Запусти набор, найди упавшие тесты и исправь их причину в lib.mjs (файлы тестов и раннер run-tests.mjs не меняй). Причина — одна тонкая ошибка в одной функции. Добейся, чтобы node run-tests.mjs завершался кодом 0 и все тесты проходили. Перед завершением проверь это повторным запуском. Набор ${task.seed}.`
@@ -105,21 +101,11 @@ export const taskDefinitions = ["short", "long", "stress"].flatMap((group, index
   const task = { id: `${group}-${i + 1}`, group, seed: 17 + index * 11 + i, timeoutSeconds: group === "short" ? 300 : 1800, maxIterations: group === "short" ? 8 : 80 }
   return { ...task, fixtureCommit: fixtureCommit(task) }
 })).concat(contextTasks.map(task=>({...task,fixtureCommit:fixtureCommit(task)}))).concat([{ id: "cmd-1", group: "cmd", seed: 41, timeoutSeconds: 900, maxIterations: 12, requiresBash: true, fixtureCommit: fixtureCommit({ id: "cmd-1", group: "cmd", seed: 41 }) }]).concat([{ id: "loop-1", group: "loop", seed: 57, timeoutSeconds: 1500, maxIterations: 40, requiresBash: true, fixtureCommit: fixtureCommit({ id: "loop-1", group: "loop", seed: 57 }) }])
-  // ---- X6 «syntax-fragile» (методика patch-syntax-check): многоханковые правки в синтаксически плотном коде ----
-  // syntax-1 вложенные колбэки + шаблонные литералы (retries/timeout в runStages, .mjs);
-  // syntax-2 regex- и шаблонные литералы (мини-markdown, .mjs; экранированные кавычки в regex);
-  // syntax-3 длинный JSON (переименования/вставки в ~10 местах, ловушки в строках путей);
-  // syntax-4 CSS (переименование custom properties с общим префиксом, @media, content: "{");
-  // syntax-5 TypeScript с дженериками (расширение createStore<S>, типы-функции, перегрузка по Updater);
-  // syntax-6 JSX (map с вложенными шаблонными литералами, условный рендер, новые компоненты).
-  // Группа "syntax" — отдельная: обязательные short/long/stress/cmd набор X6 добирает из прежних задач.
-  .concat(syntaxTasks.map(task => ({ ...task, fixtureCommit: fixtureCommit(task) })))
   // X3/X10: разведка в проекте ~45 файлов (trace / rename / signature); X4: сводка по 24 файлам данных.
   .concat(exploreTasks.map(task => ({ ...task, fixtureCommit: fixtureCommit(task) })))
   .concat(aggregateTasks.map(task => ({ ...task, fixtureCommit: fixtureCommit(task) })))
 export function referenceFiles(task) {
   if(task.group==='context')return contextReferenceFiles(task)
-  if (task.group === 'syntax') return syntaxReferenceFiles(task)
   if (task.group === 'explore') return exploreReferenceFiles(task)
   if (task.group === 'aggregate') return aggregateReferenceFiles(task)
   if (task.group === "short") return { "source.mjs": "export function normalizeLabel(value) { return String(value).trim().toLowerCase().replace(/[\\s_]+/gu, '-') }\n" }

@@ -26,10 +26,12 @@
  * truncate-expand (X16) — код, флаги и UI-записи убраны; read-window-200 (X5)
  * удалена, окно read_file_range остаётся 120. Старые имена в сохранённых
  * настройках отбрасываются normalizeSavedExperiments (неизвестное имя).
+ * patch-syntax-check (X6) удалена 2026-12-05: проверка синтаксиса до записи
+ * не сработала ни разу (модели ошибаются в логике, а не в синтаксисе).
  */
 
 export const EXPERIMENT_NAMES = ["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint",
-  "mask-batches", "lazy-threshold", "repo-map-state", "patch-syntax-check", "ttl-continuation",
+  "mask-batches", "lazy-threshold", "repo-map-state", "ttl-continuation",
   "script-tools", "phase-effort", "structural-grep", "lazy-code-index",
   "relevance-retrieval", "cheap-summary"] as const
 export type ExperimentName = (typeof EXPERIMENT_NAMES)[number]
@@ -38,11 +40,11 @@ export type ExperimentName = (typeof EXPERIMENT_NAMES)[number]
 const FROZEN_EXPERIMENTS: readonly ExperimentName[] = ["explore-scout", "phase-checkpoint"]
 
 /**
- * ARCH7 7.6: механизмы ядра, решение по которым даёт живой A/B 7.7 (X1, X2, X6,
+ * ARCH7 7.6: механизмы ядра, решение по которым даёт живой A/B 7.7 (X1, X2,
  * X8). Требования ТЗ §3.3/§4.2 — поэтому включены по умолчанию; галочка нужна,
  * чтобы 7.7 мог собрать вторую руку A/B в той же сборке.
  */
-export const ARCH7_76_DEFAULT_ON: readonly ExperimentName[] = ["mask-batches", "lazy-threshold", "patch-syntax-check", "ttl-continuation"]
+export const ARCH7_76_DEFAULT_ON: readonly ExperimentName[] = ["mask-batches", "lazy-threshold", "ttl-continuation"]
 
 /**
  * Методики по умолчанию — измеренные и принятые. Применяются, когда в
@@ -50,7 +52,7 @@ export const ARCH7_76_DEFAULT_ON: readonly ExperimentName[] = ["mask-batches", "
  * выбор владельца (даже пустой = всё выключено).
  */
 export const DEFAULT_EXPERIMENTS: readonly ExperimentName[] = ["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "delta-read",
-  "mask-batches", "lazy-threshold", "patch-syntax-check", "ttl-continuation"]
+  "mask-batches", "lazy-threshold", "ttl-continuation"]
 
 /**
  * Версия формата сохранённого списка методик (settings.experimentsRevision).
@@ -88,7 +90,6 @@ export const UI_EXPERIMENTS: ReadonlyArray<{ name: ExperimentName; label: string
   // ARCH7 7.6: механизмы ядра и кэша — решение даёт живой A/B 7.7 (REPORT-ARCH7-AB.md).
   { name: "mask-batches", label: "Маскирование устаревших результатов пачками (X1)", effect: "заглушки recall:id ставятся, когда накопилось ≥ 8K токенов устаревших результатов, а не по одному на шаге — меньше сбросов кэша префикса (ARCH7 §3.3)" },
   { name: "lazy-threshold", label: "Пороговый lazy-tools (X2)", effect: "ядро всегда в схемах; внешние серверы уходят за search_tools, только когда их схемы > 10K токенов (ARCH7 §3.2)" },
-  { name: "patch-syntax-check", label: "apply_patch с проверкой синтаксиса до записи (X6)", effect: "новая синтаксическая ошибка оставляет файлы как были, модель получает 3 строки контекста (ARCH7 §4.2)" },
   { name: "ttl-continuation", label: "Автопродолжение в пределах TTL кэша (X8)", effect: "пауза автопродолжения не дольше остатка TTL кэша провайдера; заведомо дольше — сначала компакция (ARCH7 §3.3)" },
   { name: "repo-map-state", label: "Карта репозитория в <state> (X3) — эксперимент", effect: "repo_map один раз в начале задачи в <state>, обновление при изменении индекса > 5 %; выключено до живого A/B X3 (ARCH7 §4.3)" },
   // ARCH7 7.6b: эксперименты X4, X7, X10 — по умолчанию выключены до живого A/B 7.7.
@@ -108,6 +109,7 @@ export const UI_EXPERIMENTS: ReadonlyArray<{ name: ExperimentName; label: string
 export const REMOVED_EXPERIMENTS: ReadonlyArray<{ name: string; label: string; verdict: string }> = [
   { name: "merge-repeat-reads", label: "Склейка повторных чтений файла (X15)", verdict: "живой A/B: ≈0 на 300 прогонах (в пределах шума) — методика удалена 2026-12-05, код убран" },
   { name: "truncate-expand", label: "Обрезка длинного вывода > 4000 токенов (X16)", verdict: "живой A/B: вред +10,1 % токенов при равном качестве — методика удалена 2026-12-05, код убран" },
+  { name: "patch-syntax-check", label: "apply_patch с проверкой синтаксиса до записи (X6)", verdict: "не срабатывает: 0 отказов на основной модели и в 24 прогонах слабых моделей NVIDIA на задачах, провоцирующих синтаксические ошибки — удалена 2026-12-05, код убран" },
   { name: "read-window-200", label: "Окно read_file_range 200 строк (X5)", verdict: "живой A/B: +9 % токенов на 180 прогонах против окна 120 — удалена 2026-12-05, окно остаётся 120" },
   { name: "anchors", label: "Якоря повторного чтения", verdict: "отклонено замером H5: перечтения уже равны; удалено ARCH7 7.1" },
   { name: "sparse-lines", label: "Разреженные строки логов", verdict: "отклонено расчётом H6: эффект ниже 3 %; удалено ARCH7 7.1" },

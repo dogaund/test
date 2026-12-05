@@ -17,7 +17,7 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,agent-compact-tools,delta-read,mask-batches,patch-syntax-check,ttl-continuation",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,agent-compact-tools,delta-read,mask-batches,ttl-continuation",
         "MCP_BENCH_BIG_SCHEMA": "1"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
@@ -30,7 +30,7 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,ttl-continuation",
         "MCP_BENCH_BIG_SCHEMA": "1"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"

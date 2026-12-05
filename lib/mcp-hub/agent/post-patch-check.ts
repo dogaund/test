@@ -103,36 +103,6 @@ function tsSyntaxDiagnostic(text: string, name: string, jsx: boolean): { line: n
   }
 }
 
-/**
- * ARCH7 §4.2 (этап 7.6, X6): синтаксис текста В ПАМЯТИ — для проверки apply_patch
- * ДО записи. JS/TS/JSX/TSX — парсер TypeScript (allowJs), JSON — JSON.parse,
- * CSS — postcss. `null` — ошибок нет; `undefined` — формат не проверяется
- * (или нет компилятора): решение «пропустить», а не «ошибка».
- */
-export function inMemorySyntaxProblem(text: string, filePath: string): { line: number; message: string } | null | undefined {
-  const name = path.basename(filePath)
-  if (JSON_RE.test(name)) {
-    try { JSON.parse(text); return null } catch (error) {
-      const message = error instanceof Error ? error.message.split("\n")[0] : "битый документ"
-      const at = /position (\d+)/.exec(message)
-      const line = at ? text.slice(0, Number(at[1])).split("\n").length : 1
-      return { line, message: `JSON — ${message}` }
-    }
-  }
-  if (NODE_CHECK_RE.test(name) || TS_SCAN_RE.test(name)) {
-    if (!loadTypescript()) return undefined
-    const jsx = /\.(?:tsx|jsx)$/i.test(name) || (NODE_CHECK_RE.test(name) && looksLikeJsx(text))
-    return tsSyntaxDiagnostic(text, NODE_CHECK_RE.test(name) && !jsx ? name.replace(/\.(?:m|c)?js$/i, ".js") : name, jsx) ?? null
-  }
-  if (CSS_CHECK_RE.test(name)) {
-    const problem = cssSyntaxProblem(text, name)
-    if (!problem) return null
-    const at = /^[^:]*:(\d+): (.*)$/.exec(problem)
-    return { line: at ? Number(at[1]) : 1, message: at ? at[2] : problem }
-  }
-  return undefined
-}
-
 /** Признак JSX-разметки: парные закрывающие теги, компоненты с заглавной, фрагменты. Экспорт — для тестов. */
 export function looksLikeJsx(text: string): boolean {
   return /<\/[A-Za-z][^>]*>/.test(text) || /<[A-Z][A-Za-z0-9]*(?:\s|\/>|>)/.test(text) || /<>{1,2}/.test(text)

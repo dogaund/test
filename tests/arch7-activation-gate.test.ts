@@ -13,7 +13,7 @@ const exp = { id: "XT", methodology: "m", activation: { names: ["a", "b"], minSh
 
 describe("activation: реестр", () => {
   it("каждая переделанная методика объявляет срабатывание", () => {
-    const expected: Record<string, string> = { X2: "lazy-threshold", X3: "repo-map-state", X4: "script-tools", X6: "patch-syntax-check", X10: "structural-grep", X11: "hook-verify", X14: "cheap-summary", X18: "lazy-code-index" }
+    const expected: Record<string, string> = { X2: "lazy-threshold", X3: "repo-map-state", X4: "script-tools", X10: "structural-grep", X11: "hook-verify", X14: "cheap-summary", X18: "lazy-code-index" }
     for (const [id, name] of Object.entries(expected)) {
       const e = EXPERIMENTS.find(x => x.id === id)!
       expect(e.activation?.names, id).toEqual([name])
