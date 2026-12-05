@@ -1,0 +1,8 @@
+{
+  "id": "syntax-3",
+  "group": "syntax",
+  "seed": 73,
+  "timeoutSeconds": 900,
+  "maxIterations": 30,
+  "fixtureCommit": "79eaf83ca297cd68670632a708b5fce0397d4742"
+}

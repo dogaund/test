@@ -1,5 +1,5 @@
 /**
- * ARCH7 X13–X16: автоматические (без участия модели в выборе) методики сборки
+ * ARCH7 X13–X14: автоматические (без участия модели в выборе) методики сборки
  * контекста. Каждая — отдельная методика (флаг ExperimentFlags →
  * ContextSpec), по умолчанию выключена; рука A живого A/B (X0-базис) её не
  * получает, рука B — получает через settings.experiments проекта.
@@ -13,19 +13,15 @@
  *  X14 cheap-summary — при пороге сжатия старый хвост хода суммируется
  *      моделью пула summary (иначе — пула воркеров) через generateHistorySummary
  *      вместо маскирования/вытеснения; сбой — прежнее поведение.
- *  X15 merge-repeat-reads — повторные чтения одного файла/диапазона: в виде
- *      запроса остаётся последнее полное чтение, ранние — маркер «см. более
- *      позднее чтение» (запись между чтениями отмечается как «до правки»).
- *  X16 truncate-expand — результат инструмента длиннее 4000 токенов при
- *      поступлении режется до головы+хвоста (resultWindow) с [recall:art_…];
- *      без методики действуют капы режима (до 25K для файлов в quality).
+ *
+ * X15 (merge-repeat-reads) и X16 (truncate-expand) удалены 2026-12-05 после
+ * живого A/B: X15 — ≈0, X16 — вред +10,1 % токенов.
  */
 import path from 'node:path'
 import type { ChatMessage, ToolCall } from '../protocol'
 import { classifyWriteCall } from '../delegate/file-edits'
 import { effectiveCalls, toolParts } from '../effective-calls'
-import { SHELL_TOOL_RE } from './classify'
-import { FILE_READ_RE, normalizeReadRange, readPaths } from './file-observations'
+import { readPaths } from './file-observations'
 import { sourceId } from './summary-selection'
 import { contextMarker } from './context-result'
 import { estimateTextTokens } from './token-estimate'
@@ -35,13 +31,6 @@ import type { EndpointLease } from './session-types'
 import type { CompleteOptions } from '../delegate/llm-client'
 import type { WorkerCompletion } from '../protocol'
 
-
-/** X16: порог обрезки длинного вывода (токены). */
-const TRUNCATE_EXPAND_TOKENS = 4000
-/** X16: кап поступления под методикой (не выше капа режима). */
-export function truncateExpandCap(cap: number, enabled: boolean | undefined): number {
-  return enabled ? Math.min(cap, TRUNCATE_EXPAND_TOKENS) : cap
-}
 
 type Located = { index: number; call: ToolCall | undefined }
 const RECALL_RE = /^(?:recall|context__recall|recall_context|read_result)$/
@@ -61,58 +50,6 @@ function marked(message: ChatMessage, content: string): ChatMessage {
 
 const normPath = (value: string) => path.posix.normalize(value.replace(/\\/g, '/')).replace(/^\.\//, '')
 const samePath = (a: string, b: string) => { const x = normPath(a), y = normPath(b); return x === y || x.endsWith('/' + y) || y.endsWith('/' + x) }
-
-/* ------------------------------ X15 ------------------------------------ */
-
-/**
- * Склейка повторных чтений: ранние чтения файла, перекрытые более поздним
- * ПОЛНЫМ чтением того же диапазона (или чтением файла целиком), заменяются
- * коротким маркером. Позднее чтение-указатель (дедуп ingest) или Delta-Read
- * опирается на раннее — такое раннее не сворачивается.
- */
-function mergeRepeatReads(messages: ChatMessage[]): { messages: ChatMessage[]; merged: number } {
-  type Read = { index: number; ordinal: number; path: string; range: string; full: boolean; complete: boolean; writes: number }
-  const reads: Read[] = []
-  const writes: Array<{ ordinal: number; paths: string[] | null }> = []
-  let ordinal = 0
-  for (const { index, call } of toolResults(messages)) {
-    ordinal++
-    if (!call) continue
-    const inner = effectiveCalls(call)
-    for (const candidate of inner) {
-      const written = classifyWriteCall(candidate.name, candidate.arguments)
-      if (written) writes.push({ ordinal, paths: written.paths })
-      else if (SHELL_TOOL_RE.test(toolParts(candidate.name).tool)) writes.push({ ordinal, paths: null })
-    }
-    const message = messages[index]
-    if (inner.length !== 1 || !FILE_READ_RE.test(toolParts(inner[0].name).tool) || !isLiveTool(message)) continue
-    const paths = readPaths(inner[0])
-    if (paths.length !== 1) continue
-    const range = normalizeReadRange(inner[0].arguments)
-    reads.push({ index, ordinal, path: paths[0], range: JSON.stringify(range), full: range.start === undefined && range.end === undefined,
-      complete: !isPointer(message.content) && !message.economyArtifactId, writes: 0 })
-  }
-  const writtenBetween = (p: string, from: number, to: number) => writes.some(w => w.ordinal > from && w.ordinal < to && (w.paths === null || w.paths.some(x => samePath(x, p))))
-  const out = messages.slice()
-  let merged = 0
-  for (let i = 0; i < reads.length; i++) {
-    const early = reads[i]
-    if (!early.complete) continue
-    const later = reads.slice(i + 1).reverse().find(r => r.complete && samePath(r.path, early.path) && (r.full || r.range === early.range))
-    if (!later) continue
-    // поздние указатели/дельты на это раннее чтение — его текст ещё нужен
-    const id = sourceId(messages[early.index])
-    if (reads.some(r => r.index > early.index && messages[r.index].content.includes(`recall:${id}`))) continue
-    const changed = writtenBetween(early.path, early.ordinal, later.ordinal)
-    const note = changed
-      ? `[recall:${id} устаревшее чтение ${early.path} (до правки); актуальная версия — более позднее чтение (вызов #${later.ordinal})]`
-      : `[recall:${id} повтор чтения ${early.path}: см. более позднее чтение (вызов #${later.ordinal})]`
-    if (note.length >= messages[early.index].content.length) continue
-    out[early.index] = marked(messages[early.index], note)
-    merged++
-  }
-  return { messages: merged ? out : messages, merged }
-}
 
 /* ------------------------------ X13 ------------------------------------ */
 
@@ -174,11 +111,10 @@ function relevanceRetrieval(messages: ChatMessage[], options: RelevanceOptions =
   return { messages: masked ? out : messages, masked }
 }
 
-/** X13 + X15: вид запроса (транскрипт не меняется). */
+/** X13: вид запроса (транскрипт не меняется). */
 export function applyContextMethods(outgoing: ChatMessage[], flags: ContextMethodFlags): { messages: ChatMessage[]; stages: string[] } {
   let messages = outgoing
   const stages: string[] = []
-  if (flags.mergeRepeatReads) { const r = mergeRepeatReads(messages); if (r.merged) { messages = r.messages; stages.push('merge-repeat-reads') } }
   if (flags.relevanceRetrieval) { const r = relevanceRetrieval(messages); if (r.masked) { messages = r.messages; stages.push('relevance-retrieval') } }
   return { messages, stages }
 }

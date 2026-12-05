@@ -1,0 +1,9 @@
+{
+  "id": "explore-5",
+  "group": "explore",
+  "seed": 95,
+  "variant": "rename",
+  "timeoutSeconds": 1200,
+  "maxIterations": 40,
+  "fixtureCommit": "b71b43d0eb475e792e22809b0c902476538583ae"
+}

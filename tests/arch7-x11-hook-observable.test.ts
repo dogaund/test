@@ -17,7 +17,8 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { spawnSync } from "node:child_process"
-import { runHooks, runPostToolBatchHooks } from "../lib/mcp-hub/pipeline/hooks"
+import { runHooks, runPostToolBatchHooks, matchingHooks } from "../lib/mcp-hub/pipeline/hooks"
+import { appendText } from "../lib/mcp-hub/pipeline/stages/hooks"
 import { reduceAgentEvents } from "../bench/hub-agent-metrics.mjs"
 import { postHookCommands, probeHookCommand, verifyHookCommandsObservable } from "../scripts/arch7-ab-lib.mjs"
 
@@ -92,5 +93,33 @@ describe("S22: X11 — вывод команды проверки доходит
     const problems = await verifyHookCommandsObservable({ arms: { A: { env: { MCP_BENCH_HOOKS: hooks("PostToolUse") } }, B: { env: { MCP_BENCH_HOOKS: hooks("PostToolBatch") } } } })
     expect(problems).toHaveLength(2)
     expect(problems[0]).toMatch(/молчит при успешной правке/)
+  })
+
+  it("2026-12-05: вывод PostToolUse дописывается и к строковому результату встроенного инструмента", () => {
+    expect(appendText("Патч применён", "[хук PostToolUse: x] ok")).toBe("Патч применён\n[хук PostToolUse: x] ok")
+    expect(appendText("", "[хук PostToolUse: x] ok")).toBe("[хук PostToolUse: x] ok")
+    expect(appendText({ content: [{ type: "text", text: "a" }] }, "b")).toEqual({ content: [{ type: "text", text: "a" }, { type: "text", text: "b" }] })
+    expect(appendText(42, "b")).toBe(42)
+  })
+
+  for (const path of CONFIGS) {
+    it(`${path}: matcher руки A ловит все инструменты правки (вкл. fs__write_file), но не чтение`, () => {
+      const hooksA = JSON.parse(loadConfig(path).arms.A.env.MCP_BENCH_HOOKS)
+      for (const name of ["apply_patch", "edit_file", "write_file", "fs__write_file", "filesystem__edit_file", "replace_content", "replace_in_file"]) {
+        expect(matchingHooks(hooksA, "PostToolUse", name).length, name).toBe(1)
+      }
+      for (const name of ["read_file_range", "fs__read_file", "grep_files", "bash"]) expect(matchingHooks(hooksA, "PostToolUse", name).length, name).toBe(0)
+    })
+  }
+
+  it("новый (неотслеживаемый) файл тоже проверяется", async () => {
+    const dir = gitRepo()
+    try {
+      writeFileSync(join(dir, "new.mjs"), "export const b = 1\n")
+      const hooks = JSON.parse(loadConfig(CONFIGS[2]).arms.B.env.MCP_BENCH_HOOKS)
+      const text = await runPostToolBatchHooks(hooks, [{ name: "write_file", arguments: {} }], dir)
+      expect(text).toContain("node --check ok: new.mjs")
+      expect(text).toContain("node --check ok: a.mjs")
+    } finally { rmSync(dir, { recursive: true, force: true }) }
   })
 })

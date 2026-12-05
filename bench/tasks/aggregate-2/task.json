@@ -1,0 +1,9 @@
+{
+  "id": "aggregate-2",
+  "group": "aggregate",
+  "seed": 132,
+  "variant": "services",
+  "timeoutSeconds": 900,
+  "maxIterations": 30,
+  "fixtureCommit": "d92d61d70899ab59e2c8b1d71770ad371e4e4416"
+}

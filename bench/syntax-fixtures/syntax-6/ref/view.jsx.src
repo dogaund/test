@@ -1,0 +1,31 @@
+export function h(tag, props, ...children) {
+  return { tag, props: props ?? {}, children: children.flat() }
+}
+
+export function TodoList({ items, selectedId }) {
+  if (items.length === 0) return <p className="empty">Нет задач</p>
+  return (
+    <ul className="todos">
+      {items.map((item) => (
+        <li key={item.id} data-id={item.id} className={`${item.done ? "done" : "open"}${item.id === selectedId ? " selected" : ""}`}>
+          <span>{item.title}</span>
+          {item.tags.length > 0 && <small className="tags">{item.tags.map((tag) => `#${tag}`).join(" ")}</small>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function TodoSummary({ items }) {
+  const open = items.filter((item) => !item.done).length
+  return <footer className="summary">Открыто: {open} из {items.length}</footer>
+}
+
+export function TodoApp({ items, selectedId }) {
+  return (
+    <section className="todo-app">
+      <TodoList items={items} selectedId={selectedId} />
+      <TodoSummary items={items} />
+    </section>
+  )
+}

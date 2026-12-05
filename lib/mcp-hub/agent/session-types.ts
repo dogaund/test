@@ -52,6 +52,8 @@ export interface AgentDeps {
    *  без lazy-выдачи схем) — для доступности браузера в решении по цели.
    *  Опционально: без него используется listTools(false, servers). */
   executionTools?: (servers?: string[]) => ToolDef[]
+  /** Манипуляционная проверка X2/X18 (method-activation): отсрочка схем в наборе хода. Опционально для двойников. */
+  toolDeferrals?: (servers?: string[]) => { thresholdDeferred: boolean; thirdPartyTokens: number; codeIndexDeferred: number }
   /**
    * Правка 1 ревью tz13-c3 (lazy-tools): компактный каталог инструментов
    * «сервер → имена» для системного промпта, когда у агента включена ленивая
@@ -169,6 +171,13 @@ export type AgentEvent = (
   | { type: "confirm-request"; callId: string; toolName: string; args: string; diffPreview?: string }
   | { type: "question-request"; callId: string; question: string; options: string[] }
   | { type: "note"; text: string }
+  /**
+   * ARCH7 (2026-12-05): методика РЕАЛЬНО сработала (не «флаг доставлен»).
+   * Испускается в момент срабатывания; стенд копит в metrics.methodActivations
+   * и помечает прогон руки B с нулём активаций недействительным
+   * (agent/core/method-activations.ts, scripts/arch7-live-ab.mjs).
+   */
+  | { type: "method-activation"; method: string; detail?: string }
   | { type: "endpoint"; providerId: string; model: string }
   /**
    * S21, Д3 (ТЗ §2.3): usage одного запроса к провайдеру. Испускается ОДНОЙ

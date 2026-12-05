@@ -1,0 +1,9 @@
+{
+  "id": "aggregate-6",
+  "group": "aggregate",
+  "seed": 136,
+  "variant": "logs",
+  "timeoutSeconds": 900,
+  "maxIterations": 30,
+  "fixtureCommit": "66e7b5029c1c5a10c52a785ef3d6fdb68246dfbb"
+}

@@ -47,7 +47,7 @@
 | X2 | `lazy-threshold` | `MCP_HUB_EXPERIMENT` (имя `lazy-threshold`) | `lib/mcp-hub/agent/experiments.ts:22,26,50-54`; имя в списке `lib/mcp-hub/defaults/experiments.ts:23-25` | `bench/arch7-ab.config.X2.json` |
 | X3 | `repo-map-state` | `MCP_HUB_EXPERIMENT` (имя `repo-map-state`) | потребитель — `lib/mcp-hub/agent/core/turn-engine.ts:268` (`cfg.runtime.experiments.repoMapState`) | `bench/arch7-ab.config.X3.json` |
 | X4 | `script-tools` | `MCP_HUB_EXPERIMENT` (имя `script-tools`) | потребитель — `lib/mcp-hub/hub-builtin-tools.ts:42,46,64` (`ExperimentTools.handles/runScript`) | `bench/arch7-ab.config.X4.json` |
-| X5 | `read-window-200` | `MCP_HUB_EXPERIMENT` (имя `read-window-200`) | имя в списке `lib/mcp-hub/defaults/experiments.ts:24` | `bench/arch7-ab.config.X5.json` |
+| X5 | `read-window-200` — **удалена 2026-12-05** | — (имя убрано из списка методик; старые сохранённые настройки читаются, окно `read_file_range` осталось 120) | — | — (конфиги удалены) |
 | X6 | `patch-syntax-check` | `MCP_HUB_EXPERIMENT` (имя `patch-syntax-check`) | в `ARCH7_76_DEFAULT_ON`, `lib/mcp-hub/defaults/experiments.ts:36` | `bench/arch7-ab.config.X6.json` |
 | X7 | `phase-effort` | `MCP_HUB_EXPERIMENT` (имя `phase-effort`) | потребитель — `lib/mcp-hub/agent/core/turn-engine.ts:378,436` (`s.config.runtime.experiments.phaseEffort`) | `bench/arch7-ab.config.X7.json` |
 | X8 | `ttl-continuation` | `MCP_HUB_EXPERIMENT` (имя `ttl-continuation`) | потребитель — `lib/mcp-hub/agent/core/turn-commit.ts:172` (`run.config?.runtime.experiments.ttlContinuation`) | `bench/arch7-ab.config.X8.json` |
@@ -57,7 +57,23 @@
 | X11 | `null` (не методика experiments.ts) | **Не существовал до этого раунда.** Реальный механизм — `project.settings.hooks` (`lib/mcp-hub/pipeline/hooks-format.ts`, `validateProjectHooks`; API уже принимал его: `lib/mcp-hub/agent/store.ts:159`). Клиентского проброса не было — добавлен `MCP_BENCH_HOOKS` в `bench/hub-agent.mjs:28-29` (см. ниже) | `lib/mcp-hub/agent/store.ts:159`; `bench/hub-agent.mjs:28-29` (новое, бенч-тулинг, НЕ `lib/mcp-hub/**`) | `bench/arch7-ab.config.X11.json` |
 | X12 | `null` (не методика experiments.ts, базовый режим чата) | `MCP_BENCH_MODE` (уже существующий переключатель — `quality` = Q, любое другое значение = E) | `bench/hub-agent.mjs:32` (`tokenEconomy: process.env.MCP_BENCH_MODE!=='quality'`) | `bench/arch7-ab.config.X12.json` |
 | X17 | `drex-context-controller` (не методика experiments.ts, бенч-клиент) | `MCP_BENCH_DREX=1` у руки B (контроллер `bench/drex-context.mjs` до первого хода, пакет — в первом сообщении); `MCP_BENCH_INDEX_WARM=1` у обеих рук (одинаковый прогрев индекса); ключ Drex — env `HUB_KEY_NACE_1` | `bench/hub-agent.mjs` (X17), `app/api/agent/projects/[id]/context-catalog/route.ts`, `lib/mcp-hub/code-index/context-catalog-op.ts`; сверка — `metrics.drex` (`verifyDrexArmDelivery`) | `bench/arch7-ab.config.X17.klio.json` (только klio) |
-| X18 | `code-index-off` (не методика experiments.ts) | рука A: `MCP_BENCH_PERMISSIONS` = deny code_outline/code_refs/code_search/code_symbol/repo_map (→ `settings.permissions` проекта: запрет голым именем убирает инструмент из схем и исполнения, `ToolCatalog`) и `MCP_BENCH_PROMPT_NO_CODE_INDEX=1` (→ `settings.systemPromptOverride` без строки «Разведка: code_outline …»); рука B — база | `bench/hub-agent.mjs` (X18); сверка — `effective-config.codeIndexTools` (`lib/mcp-hub/agent/core/turn-init.ts`, `verifyCodeIndexArmDelivery`) | `bench/arch7-ab.config.X18.klio.json` (только klio) |
+| X18 | `lazy-code-index` | `MCP_HUB_EXPERIMENT` (имя `lazy-code-index`): схемы code_outline/code_refs/code_search/code_symbol/repo_map не публикуются в каждом запросе, а находятся через `search_tools` | `lib/mcp-hub/tool-core-set.ts` (buildAgentCoreSet), активация `lazy-code-index` — `lib/mcp-hub/agent/core/turn-init.ts` | `bench/arch7-ab.config.X18.klio.json` |
+
+## Ревизия 2026-12-05: удалённые методики и задачи, на которых методика срабатывает
+
+- Удалены X5 (`read-window-200`), X15 (`merge-repeat-reads`), X16 (`truncate-expand`): код, флаги и конфиги. В `EXPERIMENTS` (scripts/arch7-ab-lib.mjs) они остались со `status: "removed"` для истории.
+- Гейт срабатывания: у X2, X3, X4, X6, X10, X11, X14, X18 в `EXPERIMENTS` есть `activation: { names, minShare }`. Хаб пишет срабатывания методик (`lib/mcp-hub/agent/core/method-activations.ts`) в метрики прогона (`methodActivations`). Если в руке B метод сработал в доле прогонов меньше `minShare`, `scripts/arch7-live-ab.mjs` останавливает замер с причиной `activation-missing`, а не выдаёт ложный вердикт «эффекта нет».
+
+| X | Что мешало срабатыванию | Что изменено |
+|---|---|---|
+| X2 | схемы сторонних инструментов в бенче < 10K токенов — порог lazy-threshold не достигался | обе руки `MCP_BENCH_BIG_SCHEMA=1`: бенч подключает MCP-сервер `bench/fixtures/big-schema-mcp.mjs` (18 инструментов, ≈ 15,8K токенов схем) и удаляет его после прогона; рука A — без lazy-tools/lazy-threshold |
+| X3 | фикстуры 1–4 файла; индекс не успевал построиться — repo_map не попадал в `<state>` | задачи `explore-1…6` (`bench/explore-fixtures.mjs`, проект ~45 файлов: trace/rename/signature); обе руки `MCP_BENCH_INDEX_WARM=1` |
+| X4 | агрегировать было нечего; результат чтения нумерован — JSON.parse в скрипте падал | задачи `aggregate-1…6` (`bench/aggregate-fixtures.mjs`, 24 файла данных); в песочнице `tools.read(path)` — сырой текст; описание run_script называет случай «нужен только итог» |
+| X6 | сильная модель не писала синтаксически сломанные файлы | задачи `syntax-1…6` (`bench/syntax-fixtures.mjs`); замер на слабой модели NVIDIA локально |
+| X10 | grep_files почти не звался | те же `explore-1…6` (переименование с псевдонимами/реэкспортами — случай ast-поиска); `MCP_BENCH_INDEX_WARM=1` |
+| X11 | вывод хука терялся у строковых результатов встроенных инструментов (apply_patch); matcher не ловил `fs__write_file`; новые (неотслеживаемые) файлы не проверялись | `appendText` (`lib/mcp-hub/pipeline/stages/hooks.ts`) дописывает вывод и к строке; matcher `(.*__)?(apply_patch\|edit_file\|write_file\|replace_content\|replace_in_file)`; команда хука берёт и `git ls-files --others` |
+| X14 | quality-режим: компакция не срабатывала никогда (compressions = 0) | обе руки `MCP_BENCH_MODE=economy` + `MCP_BENCH_ECONOMY_PATCH` (ручной порог компакции ≈ 50K, профиль восстанавливается после прогона); задачи stress/long/context |
+| X18 | замер «индекс выключен» мерил не то | методика `lazy-code-index`: схемы инструментов кодового индекса — лениво через `search_tools` |
 
 Для X1–X10 и обеих веток X9 переключатель — **существующий, непеределанный**
 код: `process.env.MCP_HUB_EXPERIMENT` читается в `lib/mcp-hub/agent/experiments.ts`

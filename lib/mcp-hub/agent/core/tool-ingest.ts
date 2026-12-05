@@ -18,7 +18,6 @@ import { browserPanelContext } from "../browser-panel-context"
 import { budgetForProvider } from "../context-budget"
 import { renderLineDiff, withDelegationField } from "../session-utils"
 import { arrivalCapForInsertion } from "./context-engine"
-import { truncateExpandCap } from "../context-methods"
 import { ingestToolResult } from "./tool-result-ingestor"
 import { toolOutcome } from "./batch-contract"
 import { receiptsAfter, delegateReceipts, type snapshotBefore, type EffectReceipt } from "./effect-receipts"
@@ -112,8 +111,8 @@ export async function ingestHubResult(call: ToolCall, ctx: ToolBatchContext, fac
   }
   const insertionBudget = ctx.contextBudgets.get(ctx.leaseModel()) ?? budgetForProvider(ctx.turn.lease.client.provider, ctx.turn.lease.contextTokens, ctx.turn.lease.maxOutputTokens)
   const maxBytes = Math.min((insertionBudget.capabilities.maxRequestBytes ?? 16 * 1024 ** 2) / 8, 2 * 1024 ** 2)
-  // X16 (truncate-expand): порог обрезки длинного вывода 4000 токенов (полный текст — recall art_).
-  const arrivalTokens = truncateExpandCap(arrivalCapForInsertion({ budget: insertionBudget, messages: ctx.messages, tools: ctx.tools, context: ctx.config.policy.context, settings: ctx.config.runtime.economyProfile, kind: toArrivalKind(resultKindOf(primary.name, resultText), primary.name), toolName: primary.name, resultText }), ctx.config.policy.context.truncateExpand)
+  // Кап поступления — по режиму/виду результата (методика truncate-expand удалена 2026-12-05).
+  const arrivalTokens = arrivalCapForInsertion({ budget: insertionBudget, messages: ctx.messages, tools: ctx.tools, context: ctx.config.policy.context, settings: ctx.config.runtime.economyProfile, kind: toArrivalKind(resultKindOf(primary.name, resultText), primary.name), toolName: primary.name, resultText })
   const recallOf = isRecallToolName(call.name) && typeof call.arguments.id === "string" ? call.arguments.id : undefined
   const bornImages = visionPath === "self" ? recordImages : undefined
   let bornIngest: ReturnType<typeof ingestToolResult> | undefined

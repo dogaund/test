@@ -14,7 +14,7 @@
  */
 import { PreExecutionError } from "../../pre-execution-error"
 import { BASH_TOOL_NAME } from "../../bash-tool"
-import { NATIVE_TOOL_NAMES } from "../../native-tools"
+import { CODE_INDEX_TOOL_NAMES, NATIVE_TOOL_NAMES } from "../../native-tools"
 import { DELEGATE_TOOL_NAMES } from "../../delegate/meta"
 import { isSystemTool, SYSTEM_SERVER_NAME } from "../../system-tools"
 import { aliasArguments, canonicalToolAlias, readerAliasArguments } from "../aliases"
@@ -29,7 +29,8 @@ function builtinTarget(name: string, viaCallTool: boolean): CallTarget | null {
   // SYSTEM (и консоль): прочие голые имена разрешаются среди серверов.
   if (viaCallTool) {
     if (name === "call_tool") return { kind: "nested-call-tool" }
-    return isSystemTool(name) ? { kind: "native", name, viaCallTool } : null
+    // X18 lazy-code-index: схемы индекса отложены в группу code-index, вызов — call_tool голым именем.
+    return isSystemTool(name) || CODE_INDEX_TOOL_NAMES.has(name) ? { kind: "native", name, viaCallTool } : null
   }
   if (NATIVE_TOOL_NAMES.has(name)) return { kind: "native", name, viaCallTool }
   if (name === "batch_call") return { kind: "batch" }

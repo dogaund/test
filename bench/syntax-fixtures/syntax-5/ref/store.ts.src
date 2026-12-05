@@ -1,0 +1,70 @@
+export type Listener<T> = (value: T, previous: T) => void
+export type Unsubscribe = () => void
+export type Updater<S> = (state: Readonly<S>) => Partial<S>
+
+export interface Store<S extends Record<string, unknown>> {
+  get(): Readonly<S>
+  set(patch: Partial<S> | Updater<S>): void
+  reset(): void
+  batch(run: () => void): void
+  select<R>(selector: (state: Readonly<S>) => R, listener: Listener<R>, equals?: (a: R, b: R) => boolean): Unsubscribe
+  subscribe(listener: Listener<Readonly<S>>): Unsubscribe
+}
+
+export function createStore<S extends Record<string, unknown>>(initial: S): Store<S> {
+  const base: Readonly<S> = Object.freeze({ ...initial })
+  let state: Readonly<S> = base
+  let depth = 0
+  let batchStart: Readonly<S> | null = null
+  const listeners = new Set<Listener<Readonly<S>>>()
+  const notify = (previous: Readonly<S>) => {
+    if (state === previous) return
+    listeners.forEach((listener) => {
+      listener(state, previous)
+    })
+  }
+  const store: Store<S> = {
+    get: () => state,
+    set(patch) {
+      const resolved = typeof patch === "function" ? patch(state) : patch
+      const keys = Object.keys(resolved) as Array<keyof S>
+      if (keys.every((key) => Object.is(state[key], resolved[key]))) return
+      const previous = state
+      state = Object.freeze({ ...state, ...resolved })
+      if (depth === 0) notify(previous)
+    },
+    reset() {
+      const previous = state
+      state = base
+      if (depth === 0) notify(previous)
+    },
+    batch(run) {
+      if (depth === 0) batchStart = state
+      depth++
+      try {
+        run()
+      } finally {
+        depth--
+        if (depth === 0 && batchStart) {
+          const start = batchStart
+          batchStart = null
+          notify(start)
+        }
+      }
+    },
+    select(selector, listener, equals = Object.is) {
+      return store.subscribe((next, previous) => {
+        const a = selector(next)
+        const b = selector(previous)
+        if (!equals(a, b)) listener(a, b)
+      })
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+  }
+  return store
+}

@@ -1,5 +1,5 @@
 {
-  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта, 10 задач × 3 повтора — минимальная форма, при которой A/A-калибровка klio v2 проходит, ≈8 %): X18 code-index-off (2026-12-05): A = инструменты кодового индекса ВЫКЛ — правила доступа проекта deny code_outline/code_refs/code_search/code_symbol/repo_map (MCP_BENCH_PERMISSIONS → settings.permissions; запрет голым именем убирает инструмент из схем и исполнения), агенту остаются read/grep/list, из системного промпта убрана строка «Разведка: code_outline …» (MCP_BENCH_PROMPT_NO_CODE_INDEX=1, заменена на grep_files → read_file_range); B = индекс ВКЛ (текущая база, X0-базис DEFAULT_EXPERIMENTS 7.6). Доставка — effective-config.codeIndexTools (A: [], B: 5 инструментов). Внутренние потребители индекса хаба (скелеты компакции, режим read_file) одинаковы в руках — варьируются только инструменты агента.",
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта, 10 задач × 3 повтора): X18 lazy-code-index (редизайн 2026-12-05). A = X0-базис (DEFAULT_EXPERIMENTS 7.6): схемы code_outline/code_search/code_refs/code_symbol в каждом запросе; B = базис + lazy-code-index: схемы индекса — за search_tools (группа code-index, вызов call_tool голым именем). Доставка — effective-config.experimentsAll; срабатывание — событие method-activation lazy-code-index (схемы индекса отложены в ходе B). Прежний дизайн «индекс выкл/вкл» (MCP_BENCH_PERMISSIONS) удалён.",
   "providers": [
     {
       "id": "klio",
@@ -17,9 +17,7 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
-        "MCP_BENCH_PERMISSIONS": "{\"deny\": [\"code_outline\", \"code_refs\", \"code_search\", \"code_symbol\", \"repo_map\"]}",
-        "MCP_BENCH_PROMPT_NO_CODE_INDEX": "1"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
     },
@@ -31,7 +29,7 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,lazy-code-index"
       },
       "model": "klio/deepseek/deepseek-v4.1-flash-1017"
     }

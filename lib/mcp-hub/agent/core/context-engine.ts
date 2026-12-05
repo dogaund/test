@@ -273,7 +273,7 @@ export async function prepareIterationContext(params: PrepareIterationParams): P
       stages,
     }).catch(error => params.logger.warn(`[context] event=journal-unavailable error=${String(error)}`))
   }
-  // X13/X15: вид запроса (транскрипт не меняется, recall находит оригиналы).
+  // X13: вид запроса (транскрипт не меняется, recall находит оригиналы).
   const methods = applyContextMethods(outgoing, params.context)
   if (methods.stages.length) {
     params.logger.info(`[context] event=context-methods ${JSON.stringify({ stages: methods.stages, before: countInput(outgoing), after: countInput(methods.messages) })}`)

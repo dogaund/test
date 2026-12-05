@@ -31,35 +31,37 @@ export const EXPERIMENTS = [
   // калибровочные числа (см. aaCalibration в scripts/arch7-ab-lib.mjs).
   { id: "X0", methodology: null, hypothesis: "A/A-калибровка стенда (обе руки одинаковы): ложноположительности правил и дисперсия для plannedPower", metric: "aaFalsePositiveRate ≤ 10 %, sdLog", threshold: "правила с A/A-FP > 10 % не используются в раунде (rule-uncalibrated)", rule: { kind: "aaCalibration" } },
   { id: "X1", methodology: "mask-batches", hypothesis: "Маскирование пачками (clearAtLeast 8K) против по-шаговой замены; вариант «по возрасту» (последние 10 результатов целиком)", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", requires: { promptCache: true }, rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
-  { id: "X2", methodology: "lazy-threshold", hypothesis: "Пороговый lazy-tools (ядро всегда, отложено > 10K) против текущего", metric: "токены на long-1 и short", threshold: "long-1 не хуже Q; short −30%", rule: { kind: "splitTaskGroups", groups: [{ match: (taskId) => taskId === "long-1", percent: 0, label: "long-1", minTasks: 1 }, { match: (taskId, group) => group === "short", percent: -30, label: "short" }] } },
-  { id: "X3", methodology: "repo-map-state", hypothesis: "repo_map (PageRank, 1K) в <state> в начале задачи", metric: "разведочные вызовы до первой правки, токены", threshold: "−15% разведочных вызовов", rule: { kind: "pairedPercent", percent: -15, metricKey: "explorationCallsBeforeFirstEdit", secondary: "effectiveInputTokens", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
-  { id: "X4", methodology: "script-tools", hypothesis: "Скрипт вызывает инструменты (песочница), когда результат чтений нужен отфильтрованным/агрегированным (ревизия 2026-12-04: не по счётчику ≥ 3 чтений)", metric: "токены на задачах разведки", threshold: "−25%, 0 нарушений guards", rule: { kind: "pairedPercent", percent: -25, requireZero: "guardViolations" } },
-  { id: "X5", methodology: "read-window-200", hypothesis: "Окно read_file_range 120 против 200 строк (низкий приоритет: опубликованный оптимум SWE-agent ≈ 100 строк; кандидат на замену — окно по границам символа)", metric: "доля решённых, повторные чтения", threshold: "не-ухудшение, токены −5%", rule: { kind: "nonInferiorityPlusPercent", percent: -5, secondaryMetricKey: "rereads" } },
-  // 2026-12-05 (решение пользователя): X6 снят как неизмеримый на этой модели
-  // (DeepSeek V4.1 Flash, klio). Данные X6 (ab-results-klio-X6, *-invalid) не удаляются.
-  { id: "X6", status: "dropped", dropped: { date: "2026-12-05", reason: "неизмерим на этой модели: базовая доля неудачных правок 0 в 7 из 10 задач, синтаксических ошибок 1 на 30 прогонов руки A, runtime.postPatchCheck включён в обеих руках — метрике failedEditRate нечего сокращать (вдобавок отказ pre-write проверки в B считается неудачной правкой — смещение против B)" }, methodology: "patch-syntax-check", hypothesis: "apply_patch с проверкой синтаксиса", metric: "доля неудачных правок, итерации", threshold: "−20% неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "failedEditRate", secondary: "iterations", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
+  { id: "X2", methodology: "lazy-threshold", activation: { names: ["lazy-threshold"], minShare: 0.9 }, hypothesis: "Пороговый lazy-tools выше порога: сторонние схемы > 10K токенов (фикстура bench/fixtures/big-schema-mcp.mjs, обе руки) уходят за search_tools (B) против всех схем в запросе (A, без lazy-tools) — ревизия 2026-12-05: прежний X2 шёл A/A, схемы 2,7K не достигали порога", metric: "токены на long-1 и short", threshold: "long-1 не хуже Q; short −30%", rule: { kind: "splitTaskGroups", groups: [{ match: (taskId) => taskId === "long-1", percent: 0, label: "long-1", minTasks: 1 }, { match: (taskId, group) => group === "short", percent: -30, label: "short" }] } },
+  { id: "X3", methodology: "repo-map-state", activation: { names: ["repo-map-state"], minShare: 0.9 }, hypothesis: "repo_map (PageRank, 1K) в <state> в начале задачи — на задачах разведки в крупном репозитории (ревизия 2026-12-05: медиана разведочных вызовов 1–2 давала эффект пола)", metric: "эффективные оплачиваемые токены (основная), разведочные вызовы до первой правки (вторичная)", threshold: "−10% токенов при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all", secondary: "explorationCallsBeforeFirstEdit" } },
+  { id: "X4", methodology: "script-tools", activation: { names: ["script-tools"], minShare: 0.3 }, hypothesis: "Скрипт вызывает инструменты (песочница), когда результат чтений нужен отфильтрованным/агрегированным (ревизия 2026-12-04: не по счётчику ≥ 3 чтений)", metric: "токены на задачах разведки", threshold: "−25%, 0 нарушений guards", rule: { kind: "pairedPercent", percent: -25, requireZero: "guardViolations" } },
+  { id: "X5", status: "removed", removed: { date: "2026-12-05", reason: "методика удалена: живой A/B — окно 200 дало +9 % токенов на 180 прогонах против окна 120; окно read_file_range остаётся 120, флаг и конфиги убраны" }, methodology: "read-window-200", hypothesis: "Окно read_file_range 120 против 200 строк (низкий приоритет: опубликованный оптимум SWE-agent ≈ 100 строк; кандидат на замену — окно по границам символа)", metric: "доля решённых, повторные чтения", threshold: "не-ухудшение, токены −5%", rule: { kind: "nonInferiorityPlusPercent", percent: -5, secondaryMetricKey: "rereads" } },
+  // 2026-12-05: X6 переделан (был снят как неизмеримый на DeepSeek V4.1 Flash, данные ab-results-klio-X6 не удаляются):
+  // слабая быстрая модель NVIDIA build + синтаксически хрупкие задачи; отказ проверки до записи — не неудачная
+  // правка (metrics.preWriteRefusals отдельно, смещение против B убрано); срабатывание — preWriteRefusals руки B.
+  { id: "X6", activation: { names: ["patch-syntax-check"], minShare: 0.2 }, methodology: "patch-syntax-check", hypothesis: "apply_patch с проверкой синтаксиса до записи (файл остаётся целым) против записи и микро-проверки после", metric: "доля неудачных правок (без отказов проверки до записи), итерации", threshold: "−20% неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "failedEditRate", secondary: "iterations", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X7", methodology: "phase-effort", hypothesis: "Усилие по фазам (low на разведке)", metric: "выходные и reasoning-токены", threshold: "−15% при не-ухудшении", requires: { reasoningEffort: true }, rule: { kind: "pairedPercent", percent: -15, metricKey: "outputPlusReasoningTokens" } },
   { id: "X8", methodology: "ttl-continuation", hypothesis: "Автопродолжение в пределах TTL", metric: "доля попаданий в кэш у продолжений", threshold: "≥ 90% попаданий и прирост к A, токены не выше A +5%", requires: { promptCache: true }, rule: { kind: "rateThreshold", metricKey: "continuationCacheHitRate", minRate: 0.9, minContinuations: 20, minTasks: 4, guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
   { id: "X9", methodology: ["explore-scout", "phase-checkpoint"], hypothesis: "explore-scout и phase-checkpoint вживую (каждый отдельно)", metric: "токены и доля решённых на long-задачах", threshold: "удалить при экономии < 10%", requires: { promptCache: true }, rule: { kind: "freezeOrRemove", percent: -10, scope: "long" } },
-  { id: "X10", methodology: "structural-grep", hypothesis: "Структурный поиск ast-grep как режим grep_files", metric: "разведочные вызовы, токены на рефакторинге", threshold: "−15% разведочных вызовов", rule: { kind: "pairedPercent", percent: -15, metricKey: "explorationCallsBeforeFirstEdit", secondary: "effectiveInputTokens", guardMetricKey: "effectiveInputTokens", guardTolerancePercent: 5 } },
-  { id: "X11", methodology: null, hypothesis: "Гибрид: синтаксис-проверка каждой правки (patch-syntax-check, обе руки) + линтер хуком PostToolBatch вместо проверки после каждой правки", metric: "итерации «правка → проверка», токены вывода", threshold: "−20% вывода проверок без роста неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "verifyOutputTokens", guardMetricKey: "failedEditRate" } },
+  { id: "X10", methodology: "structural-grep", activation: { names: ["structural-grep"], minShare: 0.3 }, hypothesis: "Структурный поиск ast-grep как режим grep_files (mode: \"ast\") — на задачах структурного рефакторинга в крупном репозитории (ревизия 2026-12-05: grep_files звался 7 раз на 30 прогонов)", metric: "эффективные оплачиваемые токены (основная), разведочные вызовы (вторичная)", threshold: "−10% токенов при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all", secondary: "explorationCallsBeforeFirstEdit" } },
+  { id: "X11", methodology: null, activation: { names: ["hook-verify"], minShare: 0.5 }, hypothesis: "Гибрид: синтаксис-проверка каждой правки (patch-syntax-check, обе руки) + линтер хуком PostToolBatch вместо проверки после каждой правки", metric: "итерации «правка → проверка», токены вывода", threshold: "−20% вывода проверок без роста неудачных правок", rule: { kind: "pairedPercent", percent: -20, metricKey: "verifyOutputTokens", guardMetricKey: "failedEditRate" } },
   { id: "X12", methodology: null, hypothesis: "Режим E против Q после 7.6", metric: "эффективные оплачиваемые токены", threshold: "справочно: точка кривой «стоимость/качество» E против Q, не кандидат на удаление (ревизия 2026-12-04)", rule: { kind: "pairedPercent", percent: -15, frameOnly: true } },
   // X13–X16 (2026-12-05): автоматические методики сборки контекста (lib/mcp-hub/agent/context-methods.ts), рука A = X0-базис, B = базис + методика.
+  // X15/X16 удалены тем же днём по итогам живого A/B (status: "removed": живой прогон отказывает, строки — для истории и пересчёта).
   { id: "X13", methodology: "relevance-retrieval", hypothesis: "Подбор контекста по релевантности (BM25 + пути) вместо «всё, что было»: нерелевантные старые результаты — за recall:id", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
-  { id: "X14", methodology: "cheap-summary", hypothesis: "Сжатие хвоста хода дешёвой моделью вместо маскирования/вытеснения при пороге контекста (fallback — прежнее)", metric: "эффективные оплачиваемые токены (вкл. токены сводки)", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
-  { id: "X15", methodology: "merge-repeat-reads", hypothesis: "Склейка повторных чтений одного файла: в запросе — последнее полное чтение, ранние — маркер", metric: "эффективные оплачиваемые токены", threshold: "−5% при не-ухудшении", rule: { kind: "pairedPercent", percent: -5, scope: "all" } },
-  { id: "X16", methodology: "truncate-expand", hypothesis: "Обрезка вывода > 4000 токенов до головы+хвоста с recall (вместо капов режима до 25K)", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
+  { id: "X14", methodology: "cheap-summary", activation: { names: ["cheap-summary"], minShare: 0.5 }, hypothesis: "Сжатие хвоста хода дешёвой моделью вместо маскирования/вытеснения при пороге контекста (fallback — прежнее); ревизия 2026-12-05: обе руки — режим экономии с ручным порогом компакции ≈ 50K (MCP_BENCH_ECONOMY_PATCH), чтобы компакция случалась (прежде quality-режим, compressions = 0 во всех прогонах)", metric: "эффективные оплачиваемые токены (вкл. токены сводки)", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
+  { id: "X15", status: "removed", removed: { date: "2026-12-05", reason: "методика удалена: живой A/B — эффект ≈0 на 300 прогонах (в пределах шума); код, флаг и конфиги убраны" }, methodology: "merge-repeat-reads", hypothesis: "Склейка повторных чтений одного файла: в запросе — последнее полное чтение, ранние — маркер", metric: "эффективные оплачиваемые токены", threshold: "−5% при не-ухудшении", rule: { kind: "pairedPercent", percent: -5, scope: "all" } },
+  { id: "X16", status: "removed", removed: { date: "2026-12-05", reason: "методика удалена: живой A/B — вред +10,1 % токенов при равном качестве; код, флаг и конфиги убраны" }, methodology: "truncate-expand", hypothesis: "Обрезка вывода > 4000 токенов до головы+хвоста с recall (вместо капов режима до 25K)", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
   // X17 (2026-12-05): внешний контроллер контекста на Drex (Nace systemone) — НЕ флаг experiments.ts,
   // а клиент бенча (bench/drex-context.mjs; каталог — кодовый индекс хаба). A = X0-базис, B = базис +
   // пакет/подсказка Drex в первом сообщении. Доставка — metrics.drex (verifyDrexArmDelivery); прогоны B
   // с drexFallback — infra (переснимаются, в метрику не идут). Стоимость Drex — отдельно (drexArmSummary).
   { id: "X17", methodology: "drex-context-controller", armDelivery: "drex", hypothesis: "Контекст до старта агента собирает Drex-контроллер (outline кодового индекса → noul-вопросы «нужен ли файл?», добор по рёбрам импорта, sufficiency), пакет срезов ≤2K токенов / подсказка путей в первом сообщении", metric: "эффективные оплачиваемые токены LLM (Drex — отдельно, drexCostUsd)", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
-  // X18 (2026-12-05): инструменты кодового индекса выкл (A) против вкл (B, текущая база). Не флаг experiments.ts:
-  // рука A — правила доступа проекта deny code_outline/code_search/code_refs/code_symbol/repo_map
-  // (MCP_BENCH_PERMISSIONS → settings.permissions, инструмент не публикуется и не исполняется); доставка —
-  // effective-config.codeIndexTools (verifyCodeIndexArmDelivery). Внутренние потребители индекса хаба
-  // (скелеты компакции, режим read_file) одинаковы в руках — варьируются только инструменты агента.
-  { id: "X18", methodology: "code-index-off", armDelivery: "code-index", hypothesis: "Инструменты кодового индекса (outline/search/refs/symbol/repo_map) против их отсутствия (только read/grep/list): B = индекс вкл (база), A = выкл", metric: "эффективные оплачиваемые токены LLM, доля решённых, totalTokensPerSolvedTask", threshold: "индекс оставить при −10% токенов в B при не-ухудшении; иначе — кандидат на выключение", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
+  // X18 (2026-12-05, редизайн): ленивые схемы кодового индекса. A = X0-базис (схемы code_outline/code_search/
+  // code_refs/code_symbol в каждом запросе), B = базис + lazy-code-index (схемы — за search_tools, группа code-index,
+  // вызов call_tool голым именем). Прежний дизайн «индекс выкл/вкл» показал +16,6 % токенов от индекса при
+  // качестве 10/10 в обеих руках и ≈520 ток. схем на запрос — проверяем, снимает ли ленивая загрузка эту цену.
+  // Доставка — флаг в effective-config.experimentsAll; срабатывание — событие method-activation lazy-code-index.
+  { id: "X18", methodology: "lazy-code-index", activation: { names: ["lazy-code-index"], minShare: 0.9 }, hypothesis: "Схемы инструментов кодового индекса грузятся лениво (search_tools) против схем в каждом запросе", metric: "эффективные оплачиваемые токены LLM, доля решённых", threshold: "−5% токенов при не-ухудшении", rule: { kind: "pairedPercent", percent: -5, scope: "all" } },
 ]
 
 /* ------------------------------------------------------------------------ *
@@ -136,10 +138,15 @@ export const DECISION_RULES = Object.freeze({
 /** Текущая версия правила для всех будущих решений стенда. */
 export const DECISION_RULE_VERSION = 2
 
-/** 2026-12-05: эксперимент снят с замера (status: "dropped") — живой прогон отказывает, пересчёт/--dry работают. */
+/**
+ * 2026-12-05: эксперимент снят с замера (status: "dropped") или методика удалена из кода
+ * (status: "removed") — живой прогон отказывает, пересчёт старых данных/--dry работают.
+ */
 export function droppedExperimentReason(experimentId) {
   const e = EXPERIMENTS.find(x => x.id === experimentId)
-  return e?.status === "dropped" ? (e.dropped?.reason ?? "снят с замера") : null
+  if (e?.status === "dropped") return e.dropped?.reason ?? "снят с замера"
+  if (e?.status === "removed") return e.removed?.reason ?? "методика удалена"
+  return null
 }
 
 export function decisionRule(version = DECISION_RULE_VERSION) {
@@ -1059,36 +1066,74 @@ export function drexArmSummary(runs) {
 }
 
 /* ------------------------------------------------------------------------ *
- * X18 code-index-off (2026-12-05): доставка руки по effective-config.        *
+ * 2026-12-05: манипуляционная проверка СРАБАТЫВАНИЯ методики (activation).  *
+ * Доставка флага (effective-config) не гарантирует, что методика сработала: *
+ * аудит klio показал A/A-прогоны с доставленным флагом (X2 — схемы ни разу  *
+ * не превысили порог 10K, X14 — 0 компакций, X11 — verifyOutputTokens = 0). *
+ * Хаб испускает событие method-activation (lib/mcp-hub/agent/core/          *
+ * method-activations.ts), bench/hub-agent-metrics.mjs копит их и выводит    *
+ * script-tools/structural-grep/patch-syntax-check/hook-verify из tool-end   *
+ * в metrics.methodActivations. Эксперимент с полем activation получает      *
+ * вердикт только если рука B срабатывала в доле ≥ minShare измеренных       *
+ * прогонов; 0 активаций — эксперимент недействителен (activation-missing).  *
  * ------------------------------------------------------------------------ */
-export const CODE_INDEX_TOOLS = Object.freeze(["code_outline", "code_refs", "code_search", "code_symbol", "repo_map"])
-/** Имена инструментов индекса, запрещённые рукой голым именем (MCP_BENCH_PERMISSIONS). */
-export function armDeniedCodeIndexTools(armEnv) {
-  let deny = []
-  try { deny = JSON.parse(armEnv?.MCP_BENCH_PERMISSIONS ?? "{}")?.deny ?? [] } catch { return null }
-  return CODE_INDEX_TOOLS.filter(t => deny.includes(t))
+
+/** Ранняя остановка: столько первых измеренных прогонов руки B без единой активации → activation-missing. */
+export const ACTIVATION_PROBE_RUNS = 10
+
+/** Сумма активаций методики (по любому из имён) в метриках одного прогона. */
+export function runActivationCount(metrics, names) {
+  const acts = metrics?.methodActivations
+  if (!acts || typeof acts !== "object") return 0
+  return names.reduce((sum, name) => sum + (Number.isFinite(acts[name]) ? acts[name] : 0), 0)
 }
-/** Статическая проверка конфига X18: A запрещает все инструменты индекса, B — ни одного. null — ок. */
-export function codeIndexConfigProblem(config) {
-  const a = armDeniedCodeIndexTools(config?.arms?.A?.env), b = armDeniedCodeIndexTools(config?.arms?.B?.env)
-  if (a === null || b === null) return "MCP_BENCH_PERMISSIONS руки — не JSON"
-  if (a.length !== CODE_INDEX_TOOLS.length) return `рука A должна запрещать все инструменты индекса (${CODE_INDEX_TOOLS.join(", ")}), запрещает: ${a.join(", ") || "—"}`
-  if (b.length) return `рука B (индекс вкл) не должна запрещать инструменты индекса: ${b.join(", ")}`
-  if (config.arms.A.env?.MCP_BENCH_PROMPT_NO_CODE_INDEX !== "1") return "рука A должна убирать из промпта совет звать инструменты индекса (MCP_BENCH_PROMPT_NO_CODE_INDEX=1)"
-  if (config.arms.B.env?.MCP_BENCH_PROMPT_NO_CODE_INDEX === "1") return "рука B (индекс вкл) должна работать с обычным промптом"
-  return null
+
+/**
+ * Сводка срабатываний руки B по прогонам эксперимента. null — у эксперимента
+ * нет поля activation (проверка не требуется). Учитываются прогоны с метриками
+ * (inputTokens != null): infra/config-провалы метрик не несут.
+ */
+export function activationSummary(experiment, runs) {
+  const spec = experiment?.activation
+  if (!spec) return null
+  const measured = (runs ?? []).filter(r => r.arm === "B" && r.metrics && r.metrics.inputTokens != null)
+  const activatedRuns = measured.filter(r => runActivationCount(r.metrics, spec.names) > 0)
+  const total = measured.reduce((sum, r) => sum + runActivationCount(r.metrics, spec.names), 0)
+  const share = measured.length ? activatedRuns.length / measured.length : null
+  const byTask = {}
+  for (const r of measured) {
+    const t = byTask[r.task] ?? (byTask[r.task] = { runs: 0, activated: 0 })
+    t.runs++
+    if (runActivationCount(r.metrics, spec.names) > 0) t.activated++
+  }
+  // Контроль: рука A не должна срабатывать (иначе руки не различаются по методике).
+  const armA = (runs ?? []).filter(r => r.arm === "A" && r.metrics && r.metrics.inputTokens != null)
+  const armAActivatedRuns = armA.filter(r => runActivationCount(r.metrics, spec.names) > 0).length
+  const minShare = spec.minShare ?? 0
+  const ok = measured.length > 0 && total > 0 && share >= minShare
+  const reason = ok ? null
+    : !measured.length ? "нет измеренных прогонов руки B"
+    : total === 0 ? `методика ни разу не сработала в руке B (0 активаций ${spec.names.join("/")} на ${measured.length} прогонах) — A/A по факту, вердикт не выносится`
+    : `методика сработала в ${activatedRuns.length} из ${measured.length} прогонов руки B (${(share * 100).toFixed(0)} % < порога ${(minShare * 100).toFixed(0)} %) — выборка не измеряет методику`
+  return { names: spec.names, minShare, bRuns: measured.length, activatedRuns: activatedRuns.length, total, share, byTask, armAActivatedRuns, ok, reason }
 }
-/** Сверка доставки руки X18 по effective-config.codeIndexTools; null — ок. */
-export function verifyCodeIndexArmDelivery(armEnv, metrics, arm) {
-  if (!metrics || metrics.inputTokens == null) return null
-  const eff = metrics.effectiveConfig
-  if (!eff) return null // отсутствие effective-config ловит общая проверка
-  if (!Array.isArray(eff.codeIndexTools)) return `рука ${arm} (X18): хаб не сообщает effective-config.codeIndexTools — доставку не проверить`
-  const denied = armDeniedCodeIndexTools(armEnv) ?? []
-  const leaked = eff.codeIndexTools.filter(t => denied.includes(t))
-  if (leaked.length) return `рука ${arm} (X18): инструменты индекса должны быть выключены, ход видел: ${leaked.join(", ")}`
-  if (!denied.length && eff.codeIndexTools.length === 0) return `рука ${arm} (X18): индекс должен быть включён, ход не видел ни одного инструмента индекса (индекс выключен в настройках хаба?)`
-  const called = Object.keys(metrics.toolNames ?? {}).filter(n => denied.some(t => n === t || n.endsWith(`__${t}`)))
-  if (called.length) return `рука ${arm} (X18): вызваны запрещённые инструменты индекса: ${called.join(", ")}`
-  return null
+
+/**
+ * Применяет проверку срабатывания к решению: при !ok вердикт снимается
+ * (status «нужно больше данных», reasonCode activation-missing, invalid: true);
+ * исходное решение — в uncheckedDecision. Сводка пишется в решение всегда.
+ */
+export function applyActivationGate(decision, summary) {
+  if (!summary) return decision
+  if (summary.ok) return { ...decision, activation: summary }
+  return { id: decision.id, methodology: decision.methodology, status: "нужно больше данных", reasonCode: "activation-missing", invalid: true, reason: summary.reason, activation: summary, uncheckedDecision: decision, quality: decision.quality }
+}
+
+/** Ранняя остановка: первые ACTIVATION_PROBE_RUNS измеренных прогонов руки B без единой активации. */
+export function activationProbeFailed(experiment, runs, probe = ACTIVATION_PROBE_RUNS) {
+  const spec = experiment?.activation
+  if (!spec) return false
+  const measured = (runs ?? []).filter(r => r.arm === "B" && r.metrics && r.metrics.inputTokens != null)
+  if (measured.length < probe) return false
+  return measured.every(r => runActivationCount(r.metrics, spec.names) === 0)
 }

@@ -23,9 +23,48 @@ async function api(endpoint, body, method = body === undefined ? "GET" : "POST")
   if (!res.ok) throw new Error(`Hub API ${endpoint}: HTTP ${res.status}`)
   return res.json()
 }
-let projectId, chatId
+let projectId, chatId, bigSchemaServer = null
 const started = Date.now()
+// X2 (lazy-threshold, ревизия 2026-12-05): MCP_BENCH_BIG_SCHEMA=1 (ОБЕ руки) — фикстурный
+// сторонний MCP-сервер bench-erp со схемами > 10K токенов (bench/fixtures/big-schema-mcp.mjs).
+// Прежний X2 видел только ~2,7K токенов сторонних схем CI — порог 10K не достигался, флаг не
+// срабатывал. Сервер регистрируется глобально (POST /api/user-servers) на время прогона и
+// удаляется в finally, чтобы не попасть в соседние методики общего хаба.
+const BIG_SCHEMA_SERVER = "bench-erp"
+async function ensureBigSchemaServer() {
+  const { servers } = await api("/api/user-servers")
+  if (servers?.[BIG_SCHEMA_SERVER]) return null
+  const script = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures", "big-schema-mcp.mjs")
+  await api("/api/user-servers", { name: BIG_SCHEMA_SERVER, config: { command: process.execPath, args: [script] } })
+  return BIG_SCHEMA_SERVER
+}
+// X14 (cheap-summary, ревизия 2026-12-05): MCP_BENCH_ECONOMY_PATCH — JSON-правка ГЛОБАЛЬНОГО профиля
+// экономии (PATCH /api/agent/token-economy, например ручной порог компакции) в ОБЕИХ руках.
+// Прежний X14 шёл в quality-режиме: порог компакции — потолок качества окна (сотни тысяч
+// токенов), компакций 0 во всех прогонах, cheap-summary не срабатывал. Прежние значения
+// правленых ключей возвращаются в finally (профиль общий для всех методик хаба).
+let economyRestore = null
+async function applyEconomyPatch(raw) {
+  const patch = JSON.parse(raw)
+  const { profile } = await api("/api/agent/token-economy")
+  const previous = Object.fromEntries(Object.keys(patch).map(key => [key, profile[key]]))
+  // targetPercent < triggerPercent проверяется на слитом профиле: ручной порог пишем одним PATCH.
+  await api("/api/agent/token-economy", { revision: profile.revision, patch }, "PATCH")
+  return previous
+}
+async function restoreEconomy(previous) {
+  // finally: сигнал прогона мог истечь — свой таймаут
+  const call = async (method, body) => {
+    const res = await fetch(new URL("/api/agent/token-economy", base), { headers, method, signal: AbortSignal.timeout(10_000), ...(body ? { body: JSON.stringify(body) } : {}) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return res.json()
+  }
+  const { profile } = await call("GET")
+  await call("PATCH", { revision: profile.revision, patch: previous })
+}
 try {
+  if (process.env.MCP_BENCH_BIG_SCHEMA === "1") bigSchemaServer = await ensureBigSchemaServer()
+  if (process.env.MCP_BENCH_ECONOMY_PATCH) economyRestore = await applyEconomyPatch(process.env.MCP_BENCH_ECONOMY_PATCH)
   const { project } = await api("/api/agent/projects", { name: `bench-${process.env.MCP_BENCH_RUN_ID}`, dir: workspace }); projectId = project.id
   // ARCH7 live A/B X11 (bench/README.md, bench/ARCH7-LIVE-AB-SWITCHES.md): у PostToolBatch-хука
   // с линтером (methodology: null в scripts/arch7-ab-lib.mjs — это НЕ флаг lib/mcp-hub/defaults/
@@ -50,22 +89,7 @@ try {
     const list = String(experimentsRaw).split(",").map(s => s.trim()).filter(Boolean)
     experimentsPatch = { experiments: { list, exclusive: experimentsExclusive } }
   }
-  // X18 code-index-off: MCP_BENCH_PERMISSIONS (JSON PermissionRules) — правила доступа проекта;
-  // запрет голым именем (code_outline, …) убирает инструмент из схем хода. Канал — тот же PATCH проекта.
-  const permissionsRaw = process.env.MCP_BENCH_PERMISSIONS
-  // X18: MCP_BENCH_PROMPT_NO_CODE_INDEX=1 — промпт проекта = действующий промпт хаба без строки
-  // «Разведка: code_outline …» (иначе рука без инструментов индекса получает совет их звать).
-  // Строки нет — громкая ошибка (дрейф промпта), а не молчаливый A/A.
-  let promptOverride = null
-  if (process.env.MCP_BENCH_PROMPT_NO_CODE_INDEX === "1") {
-    const { prompt: current } = await api("/api/agent/system-prompt")
-    const lines = String(current ?? "").split("\n")
-    const at = lines.findIndex(line => line.startsWith("Разведка:") && line.includes("code_outline"))
-    if (at < 0) throw new Error("MCP_BENCH_PROMPT_NO_CODE_INDEX: в системном промпте хаба нет строки «Разведка: code_outline …» — обновите X18")
-    lines[at] = "Разведка: grep_files — поиск текста, затем read_file_range по диапазонам. Независимые чтения — параллельно в одном ответе; не перечитывай то, что уже в контексте."
-    promptOverride = lines.join("\n")
-  }
-  const projectPatch = { settings: { confirmMode: "auto", poolMode: "worker", maxIterations: Number(process.env.MCP_BENCH_MAX_ITERATIONS) || 80, ...(Number(process.env.MCP_BENCH_TURN_BUDGET) > 0 ? { turnInputBudget: Number(process.env.MCP_BENCH_TURN_BUDGET) } : {}), ...(hooksRaw ? { hooks: JSON.parse(hooksRaw) } : {}), ...(permissionsRaw ? { permissions: JSON.parse(permissionsRaw) } : {}), ...(promptOverride ? { systemPromptOverride: promptOverride } : {}), ...(experimentsPatch ?? {}) } }
+  const projectPatch = { settings: { confirmMode: "auto", poolMode: "worker", maxIterations: Number(process.env.MCP_BENCH_MAX_ITERATIONS) || 80, ...(Number(process.env.MCP_BENCH_TURN_BUDGET) > 0 ? { turnInputBudget: Number(process.env.MCP_BENCH_TURN_BUDGET) } : {}), ...(hooksRaw ? { hooks: JSON.parse(hooksRaw) } : {}), ...(experimentsPatch ?? {}) } }
   const patched = await api(`/api/agent/projects/${project.id}`, projectPatch, "PATCH")
   if (experimentsPatch) {
     const applied = patched?.project?.settings?.experiments
@@ -90,9 +114,6 @@ try {
     } else {
       drex = { enabled: false, indexWarm }
     }
-  }
-  if (permissionsRaw && JSON.stringify(patched?.project?.settings?.permissions?.deny ?? []) !== JSON.stringify(JSON.parse(permissionsRaw).deny ?? [])) {
-    throw new Error(`хаб не принял settings.permissions (передано ${permissionsRaw}); живой A/B не может продолжать с недоставленной рукой`)
   }
   const { chat } = await api("/api/agent/chats", { projectId: project.id }); chatId = chat.id
   const reasoningRaw = process.env.MCP_BENCH_REASONING
@@ -289,7 +310,7 @@ try {
   reduced = reduceAgentEvents(allEvents, { observeTool, hookVerifyTokens, now: () => Date.now() })
   const { counters: c, executions } = reduced
   const { firstToken, tools, compressions, emergencyCompressions, failure, toolNameCounts, requestUsage } = c
-  const { explorationCallsBeforeFirstEdit, failedEdits, guardViolations, verifyOutputTokens, effectiveConfig, unknownToolCalls } = c
+  const { explorationCallsBeforeFirstEdit, failedEdits, guardViolations, verifyOutputTokens, effectiveConfig, unknownToolCalls, preWriteRefusals, syntaxBrokenWrites, methodActivations } = c
   const { chat: completed } = await api(`/api/agent/chats/${chat.id}`)
   const usage = completed.tokenUsage ?? {}
   // S21, Д21 (причина 3): endReason — из ФИНАЛЬНОГО события done потока
@@ -338,6 +359,11 @@ try {
     guardViolations,
     continuationCacheHitRate,
     verifyOutputTokens,
+    // 2026-12-05: манипуляционная проверка срабатывания методики (activationSummary в arch7-ab-lib.mjs)
+    // и X6 без смещения: отказ проверки до записи — не неудачная правка (preWriteRefusals отдельно).
+    methodActivations,
+    preWriteRefusals,
+    syntaxBrokenWrites,
     // S21, Д8: кто ФАКТИЧЕСКИ обслужил запросы (ротация могла увести ходы с
     // заявленного в конфиге провайдера — у s20 все result.json молча несли
     // коэффициенты google при фактически обслуживавшем nvidia).
@@ -381,7 +407,7 @@ try {
     // assistant-preview — накопленный стрим ответа: финальный ответ хода
     // приходит только им (assistant-text его не дублирует); request-usage — usage
     // запроса (прежнее "usage" такого типа не имело).
-    const KEEP = new Set(["turn-start", "llm-wait", "assistant-text", "assistant-preview", "tool-start", "tool-end", "done", "effective-config", "request-usage", "model-call"])
+    const KEEP = new Set(["turn-start", "llm-wait", "assistant-text", "assistant-preview", "tool-start", "tool-end", "done", "effective-config", "request-usage", "model-call", "method-activation"])
     const flat = allEvents.flatMap(e => (e.type === "snapshot" && Array.isArray(e.events) ? e.events : [e]))
     const seen = new Set()
     const lines = []
@@ -412,4 +438,6 @@ try {
 } finally {
   if (chatId) await fetch(new URL(`/api/agent/chats/${chatId}/stop`, base), { headers, method: "POST", body: "{}", signal: AbortSignal.timeout(5000) }).catch(() => {})
   if (projectId) console.error(`Bench project: ${projectId}; workspace: ${workspace}`)
+  if (economyRestore) await restoreEconomy(economyRestore).catch(error => console.error(`token-economy не восстановлен: ${error?.message ?? error}`))
+  if (bigSchemaServer) await fetch(new URL(`/api/user-servers/${bigSchemaServer}`, base), { headers, method: "DELETE", signal: AbortSignal.timeout(10_000) }).catch(() => {})
 }

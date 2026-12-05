@@ -45,9 +45,12 @@ export function buildRunScriptTool(): ExposedTool {
   return {
     name: RUN_SCRIPT_TOOL_NAME,
     description:
-      "Run a short async JavaScript snippet that chains READ-ONLY tool calls in a sandbox and returns only what you print — " +
-      "use it when you need only a filtered or aggregated result of several reads (count matches, pick lines, compare files) — " +
-      "not when you need to read the file contents yourself. API: `await tools.call(name, args)` → text; `print(...)`. " +
+      "Run a short async JavaScript snippet that chains READ-ONLY tool calls in a sandbox and returns only what you print. " +
+      "Prefer it over reading files one by one whenever you need only a summary of several files or searches — totals, counts, " +
+      "per-key sums, conflicts, matching lines: read and parse the files inside the script and print just the result. " +
+      "Do not use it when you need to see the contents yourself or to edit files. " +
+      "API: `await tools.read(path)` → raw file text (no line numbers; parse with JSON.parse or split('\\n')); " +
+      "`await tools.call(name, args)` → tool result text (e.g. grep_files, code_outline); `print(...)`. " +
       "No require/process/eval; writes and shell are rejected; ≤ 30 calls, 30 s.",
     inputSchema: {
       type: "object",
@@ -81,6 +84,15 @@ export interface ScriptOutcome {
   isError: boolean
 }
 
+/** Страница read_file_range → текст без номеров строк и offset следующей страницы (null — конец файла). */
+function splitReadPage(text: string): { body: string; next: number | null } {
+  const footer = /\n\n\[(?:Показаны строки|Файл длиннее)[^\n]*\]$/.exec(text)
+  const head = footer ? text.slice(0, footer.index) : text
+  const next = footer ? /offset=(\d+)/.exec(footer[0]) : null
+  const body = head.split("\n").map(line => line.replace(/^ *\d+[: ] /, "")).join("\n")
+  return { body, next: next ? Number(next[1]) : null }
+}
+
 /** Выполнить скрипт модели. Ошибки скрипта — текст результата (isError), а не исключение хаба. */
 export async function runToolScript(code: string, host: ScriptToolHost, limits: ScriptLimits = DEFAULT_LIMITS): Promise<ScriptOutcome> {
   const output: string[] = []
@@ -105,8 +117,22 @@ export async function runToolScript(code: string, host: ScriptToolHost, limits: 
     if (result.isError) throw new Error(result.text || `${name}: ошибка инструмента`)
     return result.text
   }
+  // tools.read(path): файл целиком без нумерации строк и служебного хвоста read_file_range
+  // (ревизия X4 2026-12-05: иначе JSON.parse по результату чтения падал, и агрегация
+  // в скрипте требовала ручной чистки текста). Каждая страница — обычный вызов (лимиты те же).
+  const read = async (path: unknown): Promise<string> => {
+    if (typeof path !== "string" || !path) throw new Error("tools.read: первый аргумент — путь к файлу")
+    const parts: string[] = []
+    for (let offset = 1; ; ) {
+      const page = splitReadPage(await call("read_file_range", { path, offset, limit: 500 }))
+      parts.push(page.body)
+      if (page.next === null || page.next <= offset) break
+      offset = page.next
+    }
+    return parts.join("\n")
+  }
   const sandbox = Object.create(null) as Record<string, unknown>
-  sandbox.tools = Object.freeze({ call })
+  sandbox.tools = Object.freeze({ call, read })
   sandbox.print = print
   const context = vm.createContext(sandbox, { codeGeneration: { strings: false, wasm: false }, name: "run_script" })
   let running: Promise<unknown>

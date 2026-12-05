@@ -44,10 +44,8 @@ export interface ExperimentFlags {
   readonly relevanceRetrieval: boolean
   /** X14: сжатие хвоста хода дешёвой моделью вместо маскирования. */
   readonly cheapModelSummary: boolean
-  /** X15: склейка повторных чтений одного файла. */
-  readonly mergeRepeatReads: boolean
-  /** X16: обрезка вывода > 4000 токенов с recall. */
-  readonly truncateExpand: boolean
+  /** X18: схемы инструментов кодового индекса — лениво (за search_tools). */
+  readonly lazyCodeIndex: boolean
 }
 
 /** Настройки поступления результатов (ToolResultIngestor). */
@@ -131,8 +129,7 @@ export function experimentFlagsFromProject(projectExperiments: ProjectExperiment
     structuralGrep: enabled("structural-grep"),
     relevanceRetrieval: enabled("relevance-retrieval"),
     cheapModelSummary: enabled("cheap-summary"),
-    mergeRepeatReads: enabled("merge-repeat-reads"),
-    truncateExpand: enabled("truncate-expand"),
+    lazyCodeIndex: enabled("lazy-code-index"),
   })
 }
 

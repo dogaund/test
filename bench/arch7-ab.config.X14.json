@@ -1,5 +1,5 @@
 {
-  "_note": "X14 cheap-summary: N2 сжатие хвоста хода дешёвой моделью (пул summary, иначе воркеров) вместо маскирования; сбой — прежнее сжатие. На klio-стенде единственный провайдер — та же DeepSeek V4.1 Flash, т.е. проверяется «сводка против маскирования», а не разница цен моделей; срабатывает только при пороге компакции. A = X0-базис (DEFAULT_EXPERIMENTS 7.6), B = базис + cheap-summary. Переключатель: MCP_HUB_EXPERIMENT → settings.experiments проекта (exclusive), методика контекста хода (ContextSpec), сверяется effective-config.experimentsAll.",
+  "_note": "X14 cheap-summary: N2 сжатие хвоста хода дешёвой моделью (пул summary, иначе воркеров) вместо маскирования; сбой — прежнее сжатие. На klio-стенде единственный провайдер — та же DeepSeek V4.1 Flash, т.е. проверяется «сводка против маскирования», а не разница цен моделей; срабатывает только при пороге компакции. A = X0-базис (DEFAULT_EXPERIMENTS 7.6), B = базис + cheap-summary. Переключатель: MCP_HUB_EXPERIMENT → settings.experiments проекта (exclusive), методика контекста хода (ContextSpec), сверяется effective-config.experimentsAll. РЕВИЗИЯ 2026-12-05 (X14 шёл A/A): в quality-режиме порог компакции — потолок качества окна, compressions = 0 во всех прогонах, cheap-summary не срабатывал. Теперь ОБЕ руки — режим экономии (MCP_BENCH_MODE=economy → chat.tokenEconomy) с ручным порогом MCP_BENCH_ECONOMY_PATCH {thresholdMode: manual, triggerPercent: 1, targetPercent: 0}: порог T прижат к нижней границе Tmin ≈ 50K токенов, компакция случается на длинных задачах (набор EXPERIMENT_TASK_SETS.X14 — context/long/stress). Различие рук — только cheap-summary. Срабатывание B — событие method-activation cheap-summary (гейт активаций, minShare 0.5).",
   "providers": [
     {
       "id": "google",
@@ -28,9 +28,10 @@
         "{{root}}/bench/hub-agent.mjs"
       ],
       "env": {
-        "MCP_BENCH_MODE": "quality",
+        "MCP_BENCH_MODE": "economy",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_ECONOMY_PATCH": "{\"thresholdMode\": \"manual\", \"triggerPercent\": 1, \"targetPercent\": 0}"
       }
     },
     "B": {
@@ -39,9 +40,10 @@
         "{{root}}/bench/hub-agent.mjs"
       ],
       "env": {
-        "MCP_BENCH_MODE": "quality",
+        "MCP_BENCH_MODE": "economy",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,cheap-summary"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation,cheap-summary",
+        "MCP_BENCH_ECONOMY_PATCH": "{\"thresholdMode\": \"manual\", \"triggerPercent\": 1, \"targetPercent\": 0}"
       }
     }
   }

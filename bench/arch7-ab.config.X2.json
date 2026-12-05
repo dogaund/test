@@ -1,5 +1,5 @@
 {
-  "_note": "X2 lazy-threshold: A=без lazy-threshold (текущий жёсткий порог), B=DEFAULT с lazy-threshold (ядро всегда в схемах, остальное >10K токенов). Переключатель: MCP_HUB_EXPERIMENT (agent/experiments.ts).",
+  "_note": "X2 lazy-threshold: A=без lazy-threshold (текущий жёсткий порог), B=DEFAULT с lazy-threshold (ядро всегда в схемах, остальное >10K токенов). Переключатель: MCP_HUB_EXPERIMENT (agent/experiments.ts). РЕВИЗИЯ 2026-12-05 (X2 мерился A/A): на CI сторонние схемы ~2,7K токенов — порог 10K не достигался ни в одной руке, lazy-threshold не срабатывал. Теперь в ОБЕИХ руках подключается фикстурный сервер bench-erp (bench/fixtures/big-schema-mcp.mjs, 18 инструментов, ~15,8K токенов схем; MCP_BENCH_BIG_SCHEMA=1 в bench/hub-agent.mjs). Рука A — без lazy-tools и lazy-threshold: все схемы в каждом запросе. Рука B — DEFAULT (lazy-tools + lazy-threshold): сторонние схемы > 10K уходят за search_tools. Срабатывание B — событие method-activation lazy-threshold (гейт активаций, minShare 0.9).",
   "providers": [
     {
       "id": "google",
@@ -30,7 +30,8 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,patch-syntax-check,ttl-continuation"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,agent-compact-tools,delta-read,mask-batches,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_BIG_SCHEMA": "1"
       }
     },
     "B": {
@@ -41,7 +42,8 @@
       "env": {
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
-        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_BIG_SCHEMA": "1"
       }
     }
   }

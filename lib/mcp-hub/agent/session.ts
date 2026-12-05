@@ -455,7 +455,9 @@ export class AgentSessionService {
   /** История чата → сообщения LLM (request-builder.ts). */
   private buildMessages(chat: AgentChat, project: AgentProject, policy: TurnPolicy, canDelegate = false, textParts?: Map<number, RequestTextPart[]>, precomputedTools?: ToolDef[]): ChatMessage[] {
     const tools = precomputedTools ?? this.toolsForTurn(project, policy, chat.id)
-    return buildAgentMessages(chat, project, policy, canDelegate, textParts, tools, this.deps.toolCatalog?.(project.settings.toolServers) ?? undefined)
+    // Каталог отложенных групп — под методиками проекта, как и сам набор (lazy-threshold, X18 lazy-code-index).
+    const catalog = withProjectExperiments(project.settings.experiments, () => this.deps.toolCatalog?.(project.settings.toolServers) ?? undefined)
+    return buildAgentMessages(chat, project, policy, canDelegate, textParts, tools, catalog)
   }
 
   getLiveRequestMetrics(chatId: string): RequestMetrics | null {

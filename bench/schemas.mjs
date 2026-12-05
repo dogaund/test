@@ -22,6 +22,8 @@ export const METRICS_SCHEMA = {
   endReason: "string?", failure: "string?",
   explorationCallsBeforeFirstEdit: "int?", failedEdits: "int?",
   guardViolations: "int", continuationCacheHitRate: "rate?", verifyOutputTokens: "int",
+  // Ревизия 2026-12-05: необязательны — метрики старых прогонов (чекпойнты, --recompute) их не имеют.
+  methodActivations: "object?", preWriteRefusals: "int?", syntaxBrokenWrites: "int?",
   servedBy: "array", effectiveConfig: "object?",
   unknownToolCalls: "object", censored: "boolean?",
   iterationLimit: "int?", doneEvent: "object?",

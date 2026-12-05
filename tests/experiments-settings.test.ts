@@ -93,8 +93,8 @@ describe("методики ТЗ(13) из настроек интерфейса",
     expect(experimentEnabled("loop-guard")).toBe(true)
   })
 
-  it("список имён методик стабилен (ARCH7 7.1–7.2: удалены anchors/sparse-lines/stable-prefix/code-bundle/ast-skeleton/post-patch-status/economy-telemetry/ingest-normalization)", () => {
-    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "read-window-200", "patch-syntax-check", "ttl-continuation", "script-tools", "phase-effort", "structural-grep", "relevance-retrieval", "cheap-summary", "merge-repeat-reads", "truncate-expand"])
+  it("список имён методик стабилен (ARCH7 7.1–7.2: удалены anchors/sparse-lines/stable-prefix/code-bundle/ast-skeleton/post-patch-status/economy-telemetry/ingest-normalization; 2026-12-05: удалены read-window-200/merge-repeat-reads/truncate-expand, добавлен lazy-code-index)", () => {
+    expect(EXPERIMENT_NAMES).toEqual(["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint", "mask-batches", "lazy-threshold", "repo-map-state", "patch-syntax-check", "ttl-continuation", "script-tools", "phase-effort", "structural-grep", "lazy-code-index", "relevance-retrieval", "cheap-summary"])
   })
 
   it("дефолт методик — измеренные H2/H4/H3 + Ingest t=0 + компакт-схемы + Delta-Read; замороженные выключены (ARCH7 7.1)", () => {
@@ -151,6 +151,13 @@ describe("ARCH7 7.1: миграция сохранённого списка ме
     expect(normalizeSavedExperiments([], 3)).toEqual([])
     for (const name of ARCH7_76_DEFAULT_ON) expect(DEFAULT_EXPERIMENTS).toContain(name)
     expect(DEFAULT_EXPERIMENTS).not.toContain("repo-map-state")
-    expect(DEFAULT_EXPERIMENTS).not.toContain("read-window-200")
+    expect(DEFAULT_EXPERIMENTS).not.toContain("lazy-code-index")
+  })
+
+  it("2026-12-05: сохранённые настройки с удалёнными методиками X5/X15/X16 загружаются — имена отбрасываются", () => {
+    const saved = ["loop-guard", "read-window-200", "merge-repeat-reads", "truncate-expand", "cheap-summary"]
+    expect(normalizeSavedExperiments(saved, 3)).toEqual(["loop-guard", "cheap-summary"])
+    expect(normalizeSavedExperiments(saved, 2)).toEqual(["loop-guard", "cheap-summary", ...ARCH7_76_DEFAULT_ON])
+    for (const name of ["read-window-200", "merge-repeat-reads", "truncate-expand"]) expect(EXPERIMENT_NAMES as readonly string[]).not.toContain(name)
   })
 })

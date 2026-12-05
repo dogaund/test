@@ -82,9 +82,8 @@ export const CORE_PROMPT_BUDGET_TOKENS = 3_000
 /** R29: видимых инструментов не больше 20 (§4.1). */
 export const CORE_VISIBLE_MAX = 20
 
-/** Окно read_file_range по умолчанию (§4.2: 120 строк; X5 сравнивает с 200 — методика read-window-200). */
+/** Окно read_file_range по умолчанию (§4.2: 120 строк; окно 200 (X5) отклонено живым A/B). */
 export const READ_WINDOW_DEFAULT = 120
-export const READ_WINDOW_ALTERNATIVE = 200
 /** Файл без диапазона читается целиком, если в нём не больше стольких строк; иначе — скелет (§4.2). */
 export const READ_FULL_MAX_LINES = 400
 

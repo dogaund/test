@@ -1,5 +1,5 @@
 /**
- * Регрессия klio 2026-12-05 (X13 relevance-retrieval, X15 merge-repeat-reads):
+ * Регрессия klio 2026-12-05 (X13 relevance-retrieval, X15 merge-repeat-reads — X15 удалён 2026-12-05):
  *  1. X13 остановился decision-early-stop на интериме «принято» (строгий 97.5 %),
  *     а финальный гейт понизил вердикт до «нужно больше данных» rule-uncalibrated
  *     (X0 klio: FP 12.8 % > 10 %). Стоп без решения обрывал добор повторов.

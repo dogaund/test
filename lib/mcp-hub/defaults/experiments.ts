@@ -18,15 +18,20 @@
  * Этап 7.6b: X4 (script-tools), X7 (phase-effort), X10 (structural-grep) — по
  * умолчанию выключены (вторая рука живого A/B 7.7); EXPERIMENTS_REVISION прежний:
  * новые методики в сохранённые списки не добавляются.
- * X13–X16 (2026-12-05): relevance-retrieval, cheap-summary, merge-repeat-reads,
- * truncate-expand — автоматические методики сборки контекста (agent/context-methods.ts),
- * по умолчанию выключены до живого A/B; EXPERIMENTS_REVISION прежний.
+ * X13–X16 (2026-12-05): relevance-retrieval, cheap-summary — автоматические
+ * методики сборки контекста (agent/context-methods.ts), по умолчанию выключены
+ * до живого A/B; EXPERIMENTS_REVISION прежний.
+ *
+ * 2026-12-05 (решение по живому A/B): удалены merge-repeat-reads (X15) и
+ * truncate-expand (X16) — код, флаги и UI-записи убраны; read-window-200 (X5)
+ * удалена, окно read_file_range остаётся 120. Старые имена в сохранённых
+ * настройках отбрасываются normalizeSavedExperiments (неизвестное имя).
  */
 
 export const EXPERIMENT_NAMES = ["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "explore-scout", "delta-read", "phase-checkpoint",
-  "mask-batches", "lazy-threshold", "repo-map-state", "read-window-200", "patch-syntax-check", "ttl-continuation",
-  "script-tools", "phase-effort", "structural-grep",
-  "relevance-retrieval", "cheap-summary", "merge-repeat-reads", "truncate-expand"] as const
+  "mask-batches", "lazy-threshold", "repo-map-state", "patch-syntax-check", "ttl-continuation",
+  "script-tools", "phase-effort", "structural-grep", "lazy-code-index",
+  "relevance-retrieval", "cheap-summary"] as const
 export type ExperimentName = (typeof EXPERIMENT_NAMES)[number]
 
 /** Замороженные методики: не развиваются, по умолчанию выключены, ждут решения живого A/B X9. */
@@ -86,16 +91,14 @@ export const UI_EXPERIMENTS: ReadonlyArray<{ name: ExperimentName; label: string
   { name: "patch-syntax-check", label: "apply_patch с проверкой синтаксиса до записи (X6)", effect: "новая синтаксическая ошибка оставляет файлы как были, модель получает 3 строки контекста (ARCH7 §4.2)" },
   { name: "ttl-continuation", label: "Автопродолжение в пределах TTL кэша (X8)", effect: "пауза автопродолжения не дольше остатка TTL кэша провайдера; заведомо дольше — сначала компакция (ARCH7 §3.3)" },
   { name: "repo-map-state", label: "Карта репозитория в <state> (X3) — эксперимент", effect: "repo_map один раз в начале задачи в <state>, обновление при изменении индекса > 5 %; выключено до живого A/B X3 (ARCH7 §4.3)" },
-  { name: "read-window-200", label: "Окно read_file_range 200 строк (X5) — эксперимент", effect: "вторая рука X5: окно 200 строк вместо 120 (ARCH7 §4.2)" },
   // ARCH7 7.6b: эксперименты X4, X7, X10 — по умолчанию выключены до живого A/B 7.7.
   { name: "script-tools", label: "Скрипт вызывает инструменты (X4) — эксперимент", effect: "run_script: несколько чтений одним вызовом, когда нужен только отфильтрованный/агрегированный результат в песочнице node:vm; инструменты — через тот же конвейер (правила, guards, журнал); только чтения (ARCH7 §3.4 п.4)" },
   { name: "phase-effort", label: "Усилие рассуждений по фазам (X7) — эксперимент", effect: "разведка — low, план и правка — medium, если усилие не выбрано вручную; смена усилия не пересобирает префикс (ARCH7 §3.3)" },
   { name: "structural-grep", label: "Структурный поиск grep_files mode:\"ast\" (X10) — эксперимент", effect: "шаблон кода с метапеременными ($X, $$$) по TS/JS через имеющийся typescript; другие языки — отказ с подсказкой regex (ARCH7 §7.2)" },
-  // X13–X16: автоматические методики сборки контекста — по умолчанию выключены до живого A/B.
+  { name: "lazy-code-index", label: "Ленивые схемы кодового индекса (X18) — эксперимент", effect: "схемы code_outline/code_search/code_refs/code_symbol уходят за search_tools (группа code-index), в префиксе запроса только строка каталога; вызов — call_tool голым именем; экономия — токены схем индекса на каждом запросе" },
+  // X13–X14: автоматические методики сборки контекста — по умолчанию выключены до живого A/B.
   { name: "relevance-retrieval", label: "Подбор контекста по релевантности (X13) — эксперимент", effect: "старые результаты инструментов, лексически не связанные с текущим шагом (BM25 + пути), уходят за маркер recall:id; последние 4 пачки и закреплённые не трогаются" },
   { name: "cheap-summary", label: "Сжатие хвоста хода дешёвой моделью (X14) — эксперимент", effect: "при пороге сжатия ранние шаги хода суммируются моделью пула summary (иначе воркеров) вместо маскирования; сбой — прежнее сжатие" },
-  { name: "merge-repeat-reads", label: "Склейка повторных чтений файла (X15) — эксперимент", effect: "в запросе остаётся последнее полное чтение файла/диапазона, ранние — маркер «см. более позднее чтение» (с пометкой «до правки», если файл менялся)" },
-  { name: "truncate-expand", label: "Обрезка длинного вывода > 4000 токенов (X16) — эксперимент", effect: "результат длиннее 4000 токенов режется до головы+хвоста с recall:art_…; полный текст — recall (без методики — капы режима до 25K)" },
   // ARCH7 7.1: заморожены до живого A/B X9 — по умолчанию выключены.
   { name: "explore-scout", label: "Разведчик-изолятор контекста (E-01) — заморожено", effect: "read-only delegate_explore в режимах worker/supervisor. Выключено по умолчанию до живого A/B X9 (ARCH7 7.7): удаляется при экономии < 10 %" },
   { name: "phase-checkpoint", label: "Phase Checkpoint + Edit Ledger (E-04) — заморожено", effect: "пересборка контекста на границах подзадач в State Card. Выключено по умолчанию до живого A/B X9 (ARCH7 7.7): удаляется при экономии < 10 % на long-задачах" },
@@ -103,6 +106,9 @@ export const UI_EXPERIMENTS: ReadonlyArray<{ name: ExperimentName; label: string
 
 /** Удалённые методики — для карточки UI (не переключаются; решение в REPORT-ARCH7-AB.md). */
 export const REMOVED_EXPERIMENTS: ReadonlyArray<{ name: string; label: string; verdict: string }> = [
+  { name: "merge-repeat-reads", label: "Склейка повторных чтений файла (X15)", verdict: "живой A/B: ≈0 на 300 прогонах (в пределах шума) — методика удалена 2026-12-05, код убран" },
+  { name: "truncate-expand", label: "Обрезка длинного вывода > 4000 токенов (X16)", verdict: "живой A/B: вред +10,1 % токенов при равном качестве — методика удалена 2026-12-05, код убран" },
+  { name: "read-window-200", label: "Окно read_file_range 200 строк (X5)", verdict: "живой A/B: +9 % токенов на 180 прогонах против окна 120 — удалена 2026-12-05, окно остаётся 120" },
   { name: "anchors", label: "Якоря повторного чтения", verdict: "отклонено замером H5: перечтения уже равны; удалено ARCH7 7.1" },
   { name: "sparse-lines", label: "Разреженные строки логов", verdict: "отклонено расчётом H6: эффект ниже 3 %; удалено ARCH7 7.1" },
   { name: "stable-prefix", label: "Стабильный префикс запроса", verdict: "отклонено замером H7: префикс уже байт-стабилен; удалено ARCH7 7.1" },

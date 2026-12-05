@@ -25,7 +25,9 @@ function buildDeps(): AgentDeps {
     // ТЗ V39-03: доступность инструментов по состоянию исполнения (без lazy).
     executionTools: (servers) => manager.getExposedTools(false, true, false, servers),
     toolCatalog: (servers?: string[]) =>
-      readExperiment("lazy-tools") ? manager.getAgentToolCatalog(servers) : null,
+      readExperiment("lazy-tools") || readExperiment("lazy-code-index") ? manager.getAgentToolCatalog(servers) : null,
+    // Манипуляционная проверка X2/X18: сработала ли отсрочка схем (method-activation).
+    toolDeferrals: (servers?: string[]) => manager.agentToolDeferrals(servers),
     acquire: (role, neededPromptTokens, forcedModel, opts) =>
       manager.getDelegateService().acquireAgentEndpoint(role, neededPromptTokens, forcedModel, opts),
     previewModel: (role, forcedModel) => manager.getDelegateService().previewAgentModel(role, forcedModel),

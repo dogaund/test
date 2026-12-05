@@ -1,0 +1,21 @@
+export function escapeHtml(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+}
+
+const inlineRules = [
+  [/\*\*(.+?)\*\*/g, "<strong>$1</strong>"],
+  [/\*(.+?)\*/g, "<em>$1</em>"],
+  [/`([^`]+)`/g, "<code>$1</code>"],
+  [/\[([^\]]+)\]\((\S+?)\)/g, '<a href="$2">$1</a>'],
+]
+
+export function renderInline(text) {
+  return inlineRules.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), escapeHtml(text))
+}
+
+export function renderBlock(line) {
+  const heading = /^(#{1,6})\s+(.*)$/.exec(line)
+  if (heading) return `<h${heading[1].length}>${renderInline(heading[2])}</h${heading[1].length}>`
+  if (/^\s*[-*]\s+/.test(line)) return `<li>${renderInline(line.replace(/^\s*[-*]\s+/, ""))}</li>`
+  return line.trim() ? `<p>${renderInline(line)}</p>` : ""
+}

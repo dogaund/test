@@ -1,0 +1,30 @@
+export function escapeHtml(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")
+}
+
+const inlineRules = [
+  [/~~(.+?)~~/g, "<del>$1</del>"],
+  [/\*\*(.+?)\*\*/g, "<strong>$1</strong>"],
+  [/\*(.+?)\*/g, "<em>$1</em>"],
+  [/\[([^\]]+)\]\((\S+?)(?:\s+&quot;(.+?)&quot;)?\)/g, (_, label, href, title) => (title ? `<a href="${href}" title="${title}">${label}</a>` : `<a href="${href}">${label}</a>`)],
+]
+
+export function renderInline(text) {
+  const codes = []
+  const masked = escapeHtml(text).replace(/`([^`]+)`/g, (_, code) => `\u0000${codes.push(code) - 1}\u0000`)
+  const html = inlineRules.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), masked)
+  return html.replace(/\u0000(\d+)\u0000/g, (_, index) => `<code>${codes[Number(index)]}</code>`)
+}
+
+function slugify(text) {
+  return text.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "")
+}
+
+export function renderBlock(line) {
+  const heading = /^(#{1,6})\s+(.*)$/.exec(line)
+  if (heading) return `<h${heading[1].length} id="${slugify(heading[2])}">${renderInline(heading[2])}</h${heading[1].length}>`
+  const ordered = /^\s*(\d+)[.)]\s+(.*)$/.exec(line)
+  if (ordered) return `<li value="${ordered[1]}">${renderInline(ordered[2])}</li>`
+  if (/^\s*[-*]\s+/.test(line)) return `<li>${renderInline(line.replace(/^\s*[-*]\s+/, ""))}</li>`
+  return line.trim() ? `<p>${renderInline(line)}</p>` : ""
+}

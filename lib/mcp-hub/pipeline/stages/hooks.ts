@@ -49,8 +49,13 @@ export const preToolUseStage: PipelineStage = {
   },
 }
 
-/** Дописать текстовый блок в результат MCP ({content: [...]}); прочие формы — как есть. */
-function appendText(result: unknown, text: string): unknown {
+/**
+ * Дописать текстовый блок в результат: MCP ({content: [...]}) — новым блоком, строка (встроенные
+ * исполнители хаба) — через перевод строки; прочие формы — как есть. До 2026-12-05 строковый
+ * результат молча терял вывод хука (X11: verifyOutputTokens=0 у обеих рук при доставленных хуках).
+ */
+export function appendText(result: unknown, text: string): unknown {
+  if (typeof result === "string") return result ? `${result}\n${text}` : text
   if (!result || typeof result !== "object" || !Array.isArray((result as { content?: unknown }).content)) return result
   const value = result as { content: unknown[] }
   return { ...value, content: [...value.content, { type: "text", text }] }

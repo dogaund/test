@@ -39,7 +39,7 @@ import {
   expectedContextMode, scopeTaskCountCheck, calibrationGateDecision, verifyHookCommandsObservable,
   DECISION_RULE_VERSION, decisionRule, droppedExperimentReason,
   verifyDrexArmDelivery, isDrexFallbackRun, drexEmptyStreak, drexArmSummary, DREX_EMPTY_STOP_RUNS,
-  armTokenSummary, codeIndexConfigProblem, verifyCodeIndexArmDelivery,
+  armTokenSummary, activationSummary, applyActivationGate, activationProbeFailed, ACTIVATION_PROBE_RUNS,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -126,6 +126,18 @@ const EXPERIMENT_TASK_SETS = {
   // X8 (Д3 п.4): задачи с ГАРАНТИРОВАННЫМ автопродолжением — иначе метрика
   // continuationCacheHitRate снова пуста (в s20 она была null 608/608).
   X8: ["context-cache", "context-revisions", "long-1", "long-2", "long-3", "long-4", "stress-1", "stress-2", "cmd-1", "short-1"],
+  // X6 (patch-syntax-check): 6 syntax-fragile задач (многоханковые правки в плотном JS/TS/JSON/CSS/JSX,
+  // bench/syntax-fixtures.mjs) + по одной обязательной short/long/stress/cmd (требование resolveTasks).
+  X6: ["syntax-1", "syntax-2", "syntax-3", "syntax-4", "syntax-5", "syntax-6", "short-1", "long-1", "stress-1", "cmd-1"],
+  // Ревизия 2026-12-05 (задачи, на которых методика гарантированно срабатывает):
+  // X3/X10 — 6 задач разведки в проекте ~45 файлов (bench/explore-fixtures.mjs: trace/rename/signature);
+  // на прежних 1–4-файловых фикстурах карта репозитория и ast-поиск не давали разницы.
+  X3: ["explore-1", "explore-2", "explore-3", "explore-4", "explore-5", "explore-6", "short-1", "long-1", "stress-1", "cmd-1"],
+  X10: ["explore-1", "explore-2", "explore-3", "explore-4", "explore-5", "explore-6", "short-1", "long-1", "stress-1", "cmd-1"],
+  // X4 — 6 задач агрегации по 24 файлам данных (bench/aggregate-fixtures.mjs): нужен только итог — случай run_script.
+  X4: ["aggregate-1", "aggregate-2", "aggregate-3", "aggregate-4", "aggregate-5", "aggregate-6", "short-1", "long-1", "stress-1", "cmd-1"],
+  // X14 — задачи, где вход хода превышает порог компакции ≈ 50K (stress: лог 4000 событий; long; context-*).
+  X14: ["stress-1", "stress-2", "stress-3", "stress-4", "long-1", "long-2", "long-3", "context-cache", "context-revisions", "short-1", "cmd-1"],
   // X0 (Д17): A/A-калибровка — полный набор с расширенными группами.
   X0: ["short-1", "short-2", "short-3", "short-4", "short-5", "short-6", "long-1", "long-2", "long-3", "long-4", "long-5", "long-6", "stress-1", "stress-2", "cmd-1"],
 }
@@ -316,16 +328,16 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // S21, Д16: сверяются ТОЛЬКО методики контекста хода (ExperimentFlags —
   // цикл/маски/TTL/lazy-tools/repo-map/scout/checkpoint/phase-effort).
   // Глобальные (bash-filter, agent-compact-tools, lazy-threshold,
-  // patch-syntax-check, read-window-200) читаются каталогом хаба вне хода и
+  // patch-syntax-check) читаются каталогом хаба вне хода и
   // через settings.experiments проекта не доставляются — сверять их со списком
   // руки значило бы ломать каждый прогон ложным config-invalid (живой смоук
   // X0 это показал: 9 в env против 5 флаговых у хаба).
-  const FLAG_EXPERIMENTS = new Set(["loop-guard", "explore-scout", "phase-checkpoint", "delta-read", "lazy-tools", "mask-batches", "ttl-continuation", "repo-map-state", "phase-effort", "script-tools", "structural-grep", "relevance-retrieval", "cheap-summary", "merge-repeat-reads", "truncate-expand"])
+  const FLAG_EXPERIMENTS = new Set(["loop-guard", "explore-scout", "phase-checkpoint", "delta-read", "lazy-tools", "mask-batches", "ttl-continuation", "repo-map-state", "phase-effort", "script-tools", "structural-grep", "relevance-retrieval", "cheap-summary", "lazy-code-index"])
   const expectedAll = (armConfig.env?.MCP_HUB_EXPERIMENT ?? "").split(",").map(s => s.trim()).filter(Boolean)
   const effective = metrics.effectiveConfig
   // S21, Д16-бис: хаб с experimentsAll сообщает ВСЕ методики хода (глобальные
   // тоже идут под переопределением проекта) — тогда сверяется полный список руки
-  // (X2 lazy-threshold, X5 read-window-200, X6 patch-syntax-check раньше шли A/A).
+  // (X2 lazy-threshold, X6 patch-syntax-check раньше шли A/A).
   const fullCheck = Array.isArray(effective?.experimentsAll)
   const expectedExperiments = (fullCheck ? [...new Set(expectedAll)] : expectedAll.filter(n => FLAG_EXPERIMENTS.has(n))).sort()
   let configMismatch = null
@@ -362,8 +374,6 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // X17 drex-context-controller: доставка руки — metrics.drex (B: контроллер отработал,
   // A: не отработал; обе — одинаковый прогрев индекса). Расхождение → config-invalid.
   if (!configMismatch) configMismatch = verifyDrexArmDelivery(armConfig.env, metrics, arm)
-  // X18 code-index-off: у A инструменты индекса отсутствуют в effective-config.codeIndexTools, у B есть.
-  if (!configMismatch && experiment.armDelivery === "code-index") configMismatch = verifyCodeIndexArmDelivery(armConfig.env, metrics, arm)
   // S21, Д12: класс провала. infra — нет метрик/ошибка API (не провал модели):
   // прогон повторяется, в качество не идёт. censored — завершение лимитом.
   const noMetrics = !metrics || metrics.inputTokens == null
@@ -563,9 +573,10 @@ function selfCheckNewMetricBranches() {
   const x11 = EXPERIMENTS.find(e => e.id === "X11")
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate не хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
-  // Токенный гард X3/X6/X10: выигрыш по основной метрике, но рост
-  // эффективных токенов сверх допуска -> удалено.
-  for (const id of ["X3", "X6", "X10"]) {
+  // Токенный гард X6: выигрыш по основной метрике, но рост эффективных
+  // токенов сверх допуска -> удалено. У X3/X10 с ревизии 2026-12-05 токены —
+  // основная метрика (pairedPercent −10 %), разведочные вызовы — вторичная.
+  for (const id of ["X6"]) {
     const x = EXPERIMENTS.find(e => e.id === id)
     cases.push([`${id} основная метрика лучше, токены не выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
     cases.push([`${id} основная метрика лучше, токены выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
@@ -723,10 +734,6 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     if (config.arms.B.env?.MCP_BENCH_DREX !== "1" || config.arms.A.env?.MCP_BENCH_DREX === "1") throw new Error("конфиг X17: MCP_BENCH_DREX=1 должен быть только у руки B")
     if (config.arms.A.env?.MCP_BENCH_INDEX_WARM !== config.arms.B.env?.MCP_BENCH_INDEX_WARM) throw new Error("конфиг X17: MCP_BENCH_INDEX_WARM должен совпадать в руках (одинаковый прогрев индекса)")
   }
-  if (experiment.armDelivery === "code-index") {
-    const problem = codeIndexConfigProblem(config)
-    if (problem) throw new Error(`конфиг X18: ${problem}`)
-  }
   // S21, Д16 п.3 (manipulation check): если у A и B одинаковая конфигурация
   // методик (env-руки), эксперимент не запускается вовсе — «руки не
   // различаются». Проверка по ДЕЙСТВИТЕЛЬНО доставленной руке выполняется
@@ -736,7 +743,7 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     const armExperiments = arm => (config.arms[arm].env?.MCP_HUB_EXPERIMENT ?? "").split(",").map(s => s.trim()).filter(Boolean).sort().join(",")
     const armHooks = arm => (config.arms[arm].env?.MCP_BENCH_HOOKS ?? null)
     const armMode = arm => (config.arms[arm].env?.MCP_BENCH_MODE ?? null)
-    const armDrex = arm => (config.arms[arm].env?.MCP_BENCH_DREX ?? null) + "|" + (config.arms[arm].env?.MCP_BENCH_PERMISSIONS ?? "")
+    const armDrex = arm => (config.arms[arm].env?.MCP_BENCH_DREX ?? null)
     const experimentsDiffer = armExperiments("A") !== armExperiments("B")
     const hooksDiffer = armHooks("A") !== armHooks("B")
     const modeDiffer = armMode("A") !== armMode("B")
@@ -825,6 +832,12 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
       stoppedEarly = { reason: "config-invalid", atTask: task.id, atRep: rep, detail: `X17: ${DREX_EMPTY_STOP_RUNS} прогона руки B подряд без пакета Drex (последняя причина: ${run.metrics?.drex?.fallbackReason ?? "?"}) — рука B не доставлена` }
       break
     }
+    // 2026-12-05 (манипуляционная проверка срабатывания): первые ACTIVATION_PROBE_RUNS
+    // измеренных прогонов руки B без единой активации методики — A/A по факту, дальше не тратим ключи.
+    if (activationProbeFailed(experiment, runs)) {
+      stoppedEarly = { reason: "activation-missing", atTask: task.id, atRep: rep, detail: `${ACTIVATION_PROBE_RUNS} измеренных прогонов руки B без срабатывания ${experiment.activation.names.join("/")} — методика не срабатывает на этих задачах` }
+      break
+    }
     // Защита от петель (ТЗ §8.3) проверяется по уже собранным парам той же задачи/повтора.
     // S21, Д7: с успехом/endReason (петля — только провал B или лимит).
     const paired = runs.filter(r => r.task === task.id && r.rep === rep)
@@ -892,11 +905,12 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000, ruleVersion: RULE_VERSION })
   }
   const ctx = { ...agg, resamples: RESAMPLES, rng, ruleVersion: RULE_VERSION, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
-  const ruled = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers)
+  // Срабатывание методики (activation): у руки B 0 активаций или доля ниже minShare — эксперимент недействителен.
+  const ruled = applyActivationGate(applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers), activationSummary(experiment, runs))
   // --smoke (1 повтор) — проверка стенда, не измерение: вердикт не выносится,
   // иначе X0 c n=2 давал «удалено» и мог попасть в отчёт/калибровку.
-  const decision = SMOKE ? { id: ruled.id, methodology: ruled.methodology, status: "нужно больше данных", reasonCode: "smoke", reason: "smoke-прогон (1 повтор): вердикт не выносится", uncalibratedDecision: ruled, quality: ruled.quality } : ruled
-  return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult, ...(experiment.armDelivery === "drex" ? { drexSummary: drexArmSummary(runs) } : {}), ...(experiment.armDelivery === "code-index" ? { armSummary: armTokenSummary(runs) } : {}) }
+  const decision = SMOKE ? { id: ruled.id, methodology: ruled.methodology, status: "нужно больше данных", reasonCode: "smoke", reason: "smoke-прогон (1 повтор): вердикт не выносится", uncalibratedDecision: ruled, quality: ruled.quality, ...(ruled.activation ? { activation: ruled.activation } : {}) } : ruled
+  return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult, ...(experiment.armDelivery === "drex" ? { drexSummary: drexArmSummary(runs) } : {}), ...(experiment.id === "X18" ? { armSummary: armTokenSummary(runs) } : {}) }
 }
 
 /**
@@ -989,7 +1003,7 @@ async function recomputeExperiment(config, experimentId, sourceDir, tasks, desti
     aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000, ruleVersion: RULE_VERSION })
   }
   const ctx = { ...agg, resamples: RESAMPLES, rng, ruleVersion: RULE_VERSION, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics?.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1), ruleVersion: RULE_VERSION }) } }
-  const decision = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers)
+  const decision = applyActivationGate(applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers), activationSummary(experiment, runs))
   return { ...RULE_META, experiment, decision, runs, provider: primaryProvider, seed: SEED, recomputed: true, sourceDir, statusBefore, decisionBefore, armConfigCheck, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult }
 }
 
