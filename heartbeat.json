@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-05T14:40:49.746Z",
+  "run": "47509559725",
+  "chain": "7",
+  "experiments": {
+    "X0": {
+      "runs": 150,
+      "classes": {
+        "ok": 140,
+        "model": 7,
+        "timeout": 3
+      },
+      "done": true
+    },
+    "X12": {
+      "runs": 60,
+      "classes": {
+        "ok": 58,
+        "model": 2
+      },
+      "done": true
+    },
+    "X7": {
+      "runs": 20,
+      "classes": {
+        "ok": 20
+      },
+      "done": true
+    }
+  },
+  "lastQueueLine": "[queue] X9-phase-checkpoint старт (попытка 0) 12-05T11:40:01"
+}
