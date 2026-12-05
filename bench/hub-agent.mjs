@@ -10,6 +10,7 @@ import {weightedInputCost,postCompactionRepeats,compactionEconomics} from './con
 // система воркспейса, в чистый модуль она не входит.
 import { reduceAgentEvents, continuationCacheHitRateFromUsage, servedByList } from './hub-agent-metrics.mjs'
 import { validateMetrics, validateTrajectory } from './schemas.mjs'
+import { buildDrexContext, drexFlatMetrics } from './drex-context.mjs'
 const base = process.env.MCP_BENCH_HUB_URL ?? "http://127.0.0.1:3000"
 const workspace = process.env.MCP_BENCH_WORKSPACE, prompt = process.env.MCP_BENCH_PROMPT, model = process.env.MCP_BENCH_MODEL
 if (!workspace || !prompt || !model) throw new Error("Адаптер запускается через bench/run.mjs")
@@ -49,13 +50,49 @@ try {
     const list = String(experimentsRaw).split(",").map(s => s.trim()).filter(Boolean)
     experimentsPatch = { experiments: { list, exclusive: experimentsExclusive } }
   }
-  const projectPatch = { settings: { confirmMode: "auto", poolMode: "worker", maxIterations: Number(process.env.MCP_BENCH_MAX_ITERATIONS) || 80, ...(Number(process.env.MCP_BENCH_TURN_BUDGET) > 0 ? { turnInputBudget: Number(process.env.MCP_BENCH_TURN_BUDGET) } : {}), ...(hooksRaw ? { hooks: JSON.parse(hooksRaw) } : {}), ...(experimentsPatch ?? {}) } }
+  // X18 code-index-off: MCP_BENCH_PERMISSIONS (JSON PermissionRules) — правила доступа проекта;
+  // запрет голым именем (code_outline, …) убирает инструмент из схем хода. Канал — тот же PATCH проекта.
+  const permissionsRaw = process.env.MCP_BENCH_PERMISSIONS
+  // X18: MCP_BENCH_PROMPT_NO_CODE_INDEX=1 — промпт проекта = действующий промпт хаба без строки
+  // «Разведка: code_outline …» (иначе рука без инструментов индекса получает совет их звать).
+  // Строки нет — громкая ошибка (дрейф промпта), а не молчаливый A/A.
+  let promptOverride = null
+  if (process.env.MCP_BENCH_PROMPT_NO_CODE_INDEX === "1") {
+    const { prompt: current } = await api("/api/agent/system-prompt")
+    const lines = String(current ?? "").split("\n")
+    const at = lines.findIndex(line => line.startsWith("Разведка:") && line.includes("code_outline"))
+    if (at < 0) throw new Error("MCP_BENCH_PROMPT_NO_CODE_INDEX: в системном промпте хаба нет строки «Разведка: code_outline …» — обновите X18")
+    lines[at] = "Разведка: grep_files — поиск текста, затем read_file_range по диапазонам. Независимые чтения — параллельно в одном ответе; не перечитывай то, что уже в контексте."
+    promptOverride = lines.join("\n")
+  }
+  const projectPatch = { settings: { confirmMode: "auto", poolMode: "worker", maxIterations: Number(process.env.MCP_BENCH_MAX_ITERATIONS) || 80, ...(Number(process.env.MCP_BENCH_TURN_BUDGET) > 0 ? { turnInputBudget: Number(process.env.MCP_BENCH_TURN_BUDGET) } : {}), ...(hooksRaw ? { hooks: JSON.parse(hooksRaw) } : {}), ...(permissionsRaw ? { permissions: JSON.parse(permissionsRaw) } : {}), ...(promptOverride ? { systemPromptOverride: promptOverride } : {}), ...(experimentsPatch ?? {}) } }
   const patched = await api(`/api/agent/projects/${project.id}`, projectPatch, "PATCH")
   if (experimentsPatch) {
     const applied = patched?.project?.settings?.experiments
     if (!applied || JSON.stringify(applied.list ?? []) !== JSON.stringify(experimentsPatch.experiments.list) || !!applied.exclusive !== experimentsExclusive) {
       throw new Error(`хаб не принял settings.experiments (передано ${JSON.stringify(experimentsPatch.experiments)}, получено ${JSON.stringify(applied)}); живой A/B не может продолжать с недоставленной рукой`)
     }
+  }
+  // X17 drex-context-controller: MCP_BENCH_INDEX_WARM=1 (обе руки) — одинаковый
+  // прогрев кодового индекса до хода; MCP_BENCH_DREX=1 (только рука B) — пакет/подсказка
+  // контроллера Drex в НАЧАЛЕ первого сообщения пользователя (после стабильного
+  // префикса system/tools — кэш промпта не ломается; ранние сообщения не перестраиваются).
+  let drex = null, firstMessage = prompt
+  if (process.env.MCP_BENCH_INDEX_WARM === "1" || process.env.MCP_BENCH_DREX === "1") {
+    const hubCatalog = (op, body = {}) => api(`/api/agent/projects/${project.id}/context-catalog`, { op, ...body })
+    const warmStarted = Date.now()
+    const warm = await hubCatalog("warm").catch(e => ({ error: String(e?.message ?? e) }))
+    const indexWarm = { ms: Date.now() - warmStarted, coverage: warm?.coverage ?? null, error: warm?.error ?? null }
+    if (process.env.MCP_BENCH_DREX === "1") {
+      const built = await buildDrexContext({ task: prompt, group: process.env.MCP_BENCH_TASK_GROUP || null, hubCatalog, ...(process.env.MCP_BENCH_DREX_URL ? { url: process.env.MCP_BENCH_DREX_URL } : {}), log: line => console.error(line) })
+      drex = { ...built.metrics, indexWarm }
+      if (built.text) firstMessage = built.text + prompt
+    } else {
+      drex = { enabled: false, indexWarm }
+    }
+  }
+  if (permissionsRaw && JSON.stringify(patched?.project?.settings?.permissions?.deny ?? []) !== JSON.stringify(JSON.parse(permissionsRaw).deny ?? [])) {
+    throw new Error(`хаб не принял settings.permissions (передано ${permissionsRaw}); живой A/B не может продолжать с недоставленной рукой`)
   }
   const { chat } = await api("/api/agent/chats", { projectId: project.id }); chatId = chat.id
   const reasoningRaw = process.env.MCP_BENCH_REASONING
@@ -71,7 +108,7 @@ try {
   // обычным backoff (контроль); метрика сравнивается с порогом.
   const persistRaw = process.env.MCP_BENCH_PERSIST_MODE
   await api(`/api/agent/chats/${chat.id}`, { model, tokenEconomy: process.env.MCP_BENCH_MODE!=='quality', ...(persistRaw === "1" ? { persistMode: true } : {}), ...(reasoningRaw ? { reasoningEffort: /^\d+$/.test(reasoningRaw) ? Number(reasoningRaw) : reasoningRaw } : {}) }, "PATCH")
-  const response = await fetch(new URL(`/api/agent/chats/${chat.id}/message`, base), { headers, method: "POST", body: JSON.stringify({ text: prompt, requestId: process.env.MCP_BENCH_RUN_ID }), signal })
+  const response = await fetch(new URL(`/api/agent/chats/${chat.id}/message`, base), { headers, method: "POST", body: JSON.stringify({ text: firstMessage, requestId: process.env.MCP_BENCH_RUN_ID }), signal })
   if (!response.ok || !response.body) throw new Error(`Hub stream: HTTP ${response.status}`)
   const decoder = new TextDecoder()
   let buffer = "", rereads=0, filesUnknown=false
@@ -329,7 +366,12 @@ try {
     // auxiliary) — без «requests − auxiliaryRequests», которая теряла раунды
     // при batch_call и компакции; iterations (старое поле) остаётся для
     // совместимости, правила читают его прежним образом.
-    engineRequests: requestUsage.filter(r => r.kind !== "auxiliary").length }
+    engineRequests: requestUsage.filter(r => r.kind !== "auxiliary").length,
+    // X17 drex-context-controller (поля только в прогонах X17 — drex !== null, прочие
+    // методики/golden не меняются): llmTotalTokens = вход + выход LLM (числитель
+    // totalTokensPerSolvedTask, знаменатель — verify в arch7-live-ab.mjs); drex — доставка
+    // руки (enabled/route/packetTokens) и стоимость контроллера ОТДЕЛЬНО от токенов LLM.
+    ...(drex ? { llmTotalTokens: usage.inputTokens == null ? null : (usage.inputTokens ?? 0) + (usage.outputTokens ?? 0), drex, ...(drex.enabled ? drexFlatMetrics(drex) : {}) } : {}) }
   // Схема на стыке (bench/schemas.mjs): тип/null каждого поля и смысловые
   // инварианты. Нарушение — громко в stderr и schemaErrors в метриках;
   // arch7-live-ab.mjs классифицирует такой прогон как harness (в метрику не идёт).

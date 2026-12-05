@@ -13,6 +13,13 @@
           "kind": "user"
         },
         {
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ],
           "contextMode": "quality",
           "continueAcrossTurns": true,
           "experiments": [

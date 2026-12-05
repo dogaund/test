@@ -29,6 +29,7 @@ import { renderFileOutline, folderOverview, renderOutlineSync, renderSymbolicExc
 import { ServicePool } from "./service-pool"
 import { chunkedIndexFallback, commitGraphsFallback, lexicalFallbackSearch, type FallbackWriterHost } from "./fallback-writer"
 import { WEB_NODE_EXT_RE, type ParsedFileGraph } from "./types"
+import { neighborFileIds, rankCatalogFiles, type CatalogFileRow, type RankedCatalogFile } from "./context-catalog"
 
 /** Строки символов/рёбер — единые типы слоя чтения (обратная совместимость
  *  публичного API service.ts: менеджер и тесты импортируют их отсюда). */
@@ -486,6 +487,44 @@ export class CodeIndexService {
     if (!db) return null
     const rows = db.prepare("SELECT rel_path, file_sha256 FROM files").all() as Array<{ rel_path: string; file_sha256: string }>
     return new Map(rows.map(row => [row.rel_path, row.file_sha256]))
+  }
+
+  /** X17 (bench drex-context-controller): кандидаты каталога — PageRank по графу
+   *  импортов со смещением к фокусным файлам (context-catalog.rankCatalogFiles).
+   *  Только чтение SQLite; overlay не учитывается (каталог строится на свежем
+   *  проекте до первого хода). null — индекс выключен/не открыт. */
+  async catalogFiles(opts: { focusRels?: string[]; limit?: number } = {}): Promise<RankedCatalogFile[] | null> {
+    if (!this.enabled) return null
+    await this.ensureIndexed()
+    const graph = this.fileGraphSync()
+    if (!graph) return null
+    return rankCatalogFiles(graph.files, graph.edges, new Set(opts.focusRels ?? []), opts.limit ?? 80)
+  }
+
+  /** X17: соседи файлов по рёбрам импорта/ссылок (в обе стороны), без самих файлов. */
+  async catalogNeighbors(relPaths: string[], limit = 40): Promise<string[] | null> {
+    if (!this.enabled) return null
+    await this.ensureIndexed()
+    const graph = this.fileGraphSync()
+    if (!graph) return null
+    const byRel = new Map(graph.files.map(f => [f.relPath, f.fileId] as const))
+    const byId = new Map(graph.files.map(f => [f.fileId, f.relPath] as const))
+    const selected = new Set(relPaths.map(r => byRel.get(r)).filter((id): id is number => id !== undefined))
+    return neighborFileIds(graph.edges, selected).map(id => byId.get(id)).filter((r): r is string => !!r).slice(0, limit)
+  }
+
+  private fileGraphSync(): { files: CatalogFileRow[]; edges: Array<readonly [number, number]> } | null {
+    const db = this.db()
+    if (!db) return null
+    try {
+      const files = (db.prepare("SELECT file_id, rel_path, line_count FROM files").all() as Array<{ file_id: number; rel_path: string; line_count: number }>)
+        .map(r => ({ fileId: r.file_id, relPath: r.rel_path, lineCount: r.line_count }))
+      const edges = (db.prepare("SELECT DISTINCT from_file_id AS a, to_file_id AS b FROM edges WHERE to_file_id IS NOT NULL").all() as Array<{ a: number; b: number }>)
+        .map(e => [e.a, e.b] as const)
+      return { files, edges }
+    } catch {
+      return null
+    }
   }
 
   /**

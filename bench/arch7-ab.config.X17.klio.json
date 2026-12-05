@@ -1,0 +1,41 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта, 10 задач × 3 повтора — минимальная форма, при которой A/A-калибровка klio v2 проходит, ≈8 %): X17 drex-context-controller (2026-12-05): A = X0-базис (DEFAULT_EXPERIMENTS 7.6), B = базис + контекст от Drex-контроллера до старта агента (bench/drex-context.mjs: каталог = кодовый индекс хаба через /api/agent/projects/:id/context-catalog — outline, repo-rank, рёбра импорта, срезы символов; Drex noul-вопросы: нужен ли файл → добор соседей → sufficiency; пакет ≤2K токенов или подсказка путей для cmd/stress и sufficiency<0.5) в первом сообщении пользователя. Переключатель — MCP_BENCH_DREX=1 только у B; MCP_BENCH_INDEX_WARM=1 у обеих (одинаковый прогрев индекса до хода). Ключ Drex — env HUB_KEY_NACE_1 (секрет Actions), в конфиге не хранится. Доставка руки — metrics.drex (verifyDrexArmDelivery); B с drexFallback — infra.",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_INDEX_WARM": "1"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_INDEX_WARM": "1",
+        "MCP_BENCH_DREX": "1"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "cacheFreeOnly": true
+}

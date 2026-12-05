@@ -38,6 +38,8 @@ import {
   aaCalibration, classifyRun, isMeasurementRun, NON_MEASUREMENT_CLASSES, continuationCacheStats,
   expectedContextMode, scopeTaskCountCheck, calibrationGateDecision, verifyHookCommandsObservable,
   DECISION_RULE_VERSION, decisionRule, droppedExperimentReason,
+  verifyDrexArmDelivery, isDrexFallbackRun, drexEmptyStreak, drexArmSummary, DREX_EMPTY_STOP_RUNS,
+  armTokenSummary, codeIndexConfigProblem, verifyCodeIndexArmDelivery,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -297,7 +299,7 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   const values = { root, workspace, prompt: taskPrompt(task), model: armConfig.model ?? provider.model, provider: provider.id, maxIterations: String(task.maxIterations) }
   const command = armConfig.command.map(v => v.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k] ?? ""))
   const started = Date.now()
-  const output = await execute(command, workspace, { ...armConfig.env, MCP_BENCH_WORKSPACE: workspace, MCP_BENCH_RUN_ID: runId, MCP_BENCH_PROMPT: values.prompt, MCP_BENCH_MODEL: values.model, MCP_BENCH_PROVIDER: values.provider, MCP_BENCH_METRICS_FILE: metricsFile, MCP_BENCH_TRAJECTORY_FILE: trajectoryFile, MCP_BENCH_SEED: crnSeed(task.id, rep), MCP_BENCH_MAX_ITERATIONS: values.maxIterations, MCP_BENCH_DEADLINE: String(started + task.timeoutSeconds * 1000) }, task.timeoutSeconds * 1000)
+  const output = await execute(command, workspace, { ...armConfig.env, MCP_BENCH_WORKSPACE: workspace, MCP_BENCH_RUN_ID: runId, MCP_BENCH_PROMPT: values.prompt, MCP_BENCH_MODEL: values.model, MCP_BENCH_PROVIDER: values.provider, MCP_BENCH_METRICS_FILE: metricsFile, MCP_BENCH_TRAJECTORY_FILE: trajectoryFile, MCP_BENCH_SEED: crnSeed(task.id, rep), MCP_BENCH_MAX_ITERATIONS: values.maxIterations, MCP_BENCH_TASK_GROUP: task.group, MCP_BENCH_DEADLINE: String(started + task.timeoutSeconds * 1000) }, task.timeoutSeconds * 1000)
   let metrics = parseAgentOutput(output.stdout)
   try { metrics = { ...metrics, ...JSON.parse(readFileSync(metricsFile, "utf8")) } } catch {}
   const verify = await execute(["sh", path.join(root, "bench", "tasks", task.id, "verify.sh"), workspace], workspace, {}, 60_000)
@@ -357,6 +359,11 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   if (armConfig.env?.MCP_BENCH_PERSIST_MODE === "1" && effective && !configMismatch && effective.persistMode !== true) {
     configMismatch = `рука ${arm}: MCP_BENCH_PERSIST_MODE=1 требует persistMode чата, ход шёл с completion=single — метрика continuationCacheHitRate не измеряется (Д3-бис)`
   }
+  // X17 drex-context-controller: доставка руки — metrics.drex (B: контроллер отработал,
+  // A: не отработал; обе — одинаковый прогрев индекса). Расхождение → config-invalid.
+  if (!configMismatch) configMismatch = verifyDrexArmDelivery(armConfig.env, metrics, arm)
+  // X18 code-index-off: у A инструменты индекса отсутствуют в effective-config.codeIndexTools, у B есть.
+  if (!configMismatch && experiment.armDelivery === "code-index") configMismatch = verifyCodeIndexArmDelivery(armConfig.env, metrics, arm)
   // S21, Д12: класс провала. infra — нет метрик/ошибка API (не провал модели):
   // прогон повторяется, в качество не идёт. censored — завершение лимитом.
   const noMetrics = !metrics || metrics.inputTokens == null
@@ -371,9 +378,13 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   const truncated = metrics?.truncated ?? (!metrics?.doneEvent || metrics.doneEvent.turnOutcome === "error")
   const harnessBug = /Maximum call stack|TypeError|ReferenceError|SyntaxError/i.test(failureText)
   const schemaBroken = Array.isArray(metrics?.schemaErrors) && metrics.schemaErrors.length > 0
-  const failureClass = classifyRun({ timedOut: output.timedOut, noMetrics, configMismatch, success, harnessBug, truncated, schemaBroken })
+  let failureClass = classifyRun({ timedOut: output.timedOut, noMetrics, configMismatch, success, harnessBug, truncated, schemaBroken })
+  // X17: рука B без пакета (Drex/индекс недоступны, drexFallback) — не измерение методики:
+  // класс infra → автоповтор, в метрику не идёт, --resume переснимает слот.
+  const drexFallback = isDrexFallbackRun({ arm, metrics })
+  if (drexFallback && !NON_MEASUREMENT_CLASSES.has(failureClass)) failureClass = "infra"
   const censored = metrics?.censored ?? (metrics?.endReason ? ["iteration-limit", "budget", "loop-guard"].includes(metrics.endReason) : null)
-  return { task: task.id, group: task.group, arm, rep, success, metrics, timedOut: output.timedOut, failureClass, configMismatch, censored, verifyCode: verify.code, verifyTail: String(verify.stdout ?? "").slice(-2000) + String(verify.stderr ?? "").slice(-1000), adapterCode: output.code }
+  return { task: task.id, group: task.group, arm, rep, success, metrics, timedOut: output.timedOut, failureClass, configMismatch, censored, ...(drexFallback ? { drexFallback: true } : {}), verifyCode: verify.code, verifyTail: String(verify.stdout ?? "").slice(-2000) + String(verify.stderr ?? "").slice(-1000), adapterCode: output.code }
 }
 
 /* ------------------------------------------------------------------------ *
@@ -707,6 +718,15 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     const silent = await verifyHookCommandsObservable(config)
     if (silent.length) throw new Error(`конфиг X11 не может дать метрику verifyOutputTokens: ${silent.join("; ")}`)
   }
+  // X17: рука B — MCP_BENCH_DREX=1, рука A — без него; прогрев индекса одинаков в обеих.
+  if (experiment.armDelivery === "drex") {
+    if (config.arms.B.env?.MCP_BENCH_DREX !== "1" || config.arms.A.env?.MCP_BENCH_DREX === "1") throw new Error("конфиг X17: MCP_BENCH_DREX=1 должен быть только у руки B")
+    if (config.arms.A.env?.MCP_BENCH_INDEX_WARM !== config.arms.B.env?.MCP_BENCH_INDEX_WARM) throw new Error("конфиг X17: MCP_BENCH_INDEX_WARM должен совпадать в руках (одинаковый прогрев индекса)")
+  }
+  if (experiment.armDelivery === "code-index") {
+    const problem = codeIndexConfigProblem(config)
+    if (problem) throw new Error(`конфиг X18: ${problem}`)
+  }
   // S21, Д16 п.3 (manipulation check): если у A и B одинаковая конфигурация
   // методик (env-руки), эксперимент не запускается вовсе — «руки не
   // различаются». Проверка по ДЕЙСТВИТЕЛЬНО доставленной руке выполняется
@@ -716,11 +736,13 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     const armExperiments = arm => (config.arms[arm].env?.MCP_HUB_EXPERIMENT ?? "").split(",").map(s => s.trim()).filter(Boolean).sort().join(",")
     const armHooks = arm => (config.arms[arm].env?.MCP_BENCH_HOOKS ?? null)
     const armMode = arm => (config.arms[arm].env?.MCP_BENCH_MODE ?? null)
+    const armDrex = arm => (config.arms[arm].env?.MCP_BENCH_DREX ?? null) + "|" + (config.arms[arm].env?.MCP_BENCH_PERMISSIONS ?? "")
     const experimentsDiffer = armExperiments("A") !== armExperiments("B")
     const hooksDiffer = armHooks("A") !== armHooks("B")
     const modeDiffer = armMode("A") !== armMode("B")
+    const drexDiffer = armDrex("A") !== armDrex("B")
     // X0 (aaMode) — СОЗНАТЕЛЬНО одинаковые руки (калибровка, Д17): пропуск.
-    if (!experimentsDiffer && !hooksDiffer && !modeDiffer && !config.aaMode) {
+    if (!experimentsDiffer && !hooksDiffer && !modeDiffer && !drexDiffer && !config.aaMode) {
       throw new Error(`руки не различаются: A и B имеют одинаковые env (MCP_HUB_EXPERIMENT/MCP_BENCH_HOOKS/MCP_BENCH_MODE) — это A/A-прогон, живой A/B отказано (S21 Д16; главный дефект s20: 11 из 13 строк были именно такими)`)
     }
   }
@@ -797,6 +819,12 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
       stoppedEarly = { reason: "config-invalid", atTask: task.id, atRep: rep, detail: run.configMismatch }
       break
     }
+    // X17: пакет пуст у DREX_EMPTY_STOP_RUNS прогонов руки B подряд (после автоповторов) —
+    // рука B фактически не доставлена: config-invalid.
+    if (experiment.armDelivery === "drex" && arm === "B" && drexEmptyStreak(runs) >= DREX_EMPTY_STOP_RUNS) {
+      stoppedEarly = { reason: "config-invalid", atTask: task.id, atRep: rep, detail: `X17: ${DREX_EMPTY_STOP_RUNS} прогона руки B подряд без пакета Drex (последняя причина: ${run.metrics?.drex?.fallbackReason ?? "?"}) — рука B не доставлена` }
+      break
+    }
     // Защита от петель (ТЗ §8.3) проверяется по уже собранным парам той же задачи/повтора.
     // S21, Д7: с успехом/endReason (петля — только провал B или лимит).
     const paired = runs.filter(r => r.task === task.id && r.rep === rep)
@@ -868,7 +896,7 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
   // --smoke (1 повтор) — проверка стенда, не измерение: вердикт не выносится,
   // иначе X0 c n=2 давал «удалено» и мог попасть в отчёт/калибровку.
   const decision = SMOKE ? { id: ruled.id, methodology: ruled.methodology, status: "нужно больше данных", reasonCode: "smoke", reason: "smoke-прогон (1 повтор): вердикт не выносится", uncalibratedDecision: ruled, quality: ruled.quality } : ruled
-  return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult }
+  return { ...RULE_META, experiment, decision, runs, stoppedEarly, provider: actualProvider, seed: SEED, servedByMismatches: agg.servedByMismatches, mismatchExamples: agg.mismatchExamples, aaCalibration: aaCalibrationResult, ...(experiment.armDelivery === "drex" ? { drexSummary: drexArmSummary(runs) } : {}), ...(experiment.armDelivery === "code-index" ? { armSummary: armTokenSummary(runs) } : {}) }
 }
 
 /**

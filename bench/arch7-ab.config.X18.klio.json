@@ -1,0 +1,40 @@
+{
+  "_note": "klio-перемер (DeepSeek V4.1 Flash, без кэша промпта, 10 задач × 3 повтора — минимальная форма, при которой A/A-калибровка klio v2 проходит, ≈8 %): X18 code-index-off (2026-12-05): A = инструменты кодового индекса ВЫКЛ — правила доступа проекта deny code_outline/code_refs/code_search/code_symbol/repo_map (MCP_BENCH_PERMISSIONS → settings.permissions; запрет голым именем убирает инструмент из схем и исполнения), агенту остаются read/grep/list, из системного промпта убрана строка «Разведка: code_outline …» (MCP_BENCH_PROMPT_NO_CODE_INDEX=1, заменена на grep_files → read_file_range); B = индекс ВКЛ (текущая база, X0-базис DEFAULT_EXPERIMENTS 7.6). Доставка — effective-config.codeIndexTools (A: [], B: 5 инструментов). Внутренние потребители индекса хаба (скелеты компакции, режим read_file) одинаковы в руках — варьируются только инструменты агента.",
+  "providers": [
+    {
+      "id": "klio",
+      "supportsCache": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+    }
+  ],
+  "arms": {
+    "A": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
+        "MCP_BENCH_PERMISSIONS": "{\"deny\": [\"code_outline\", \"code_refs\", \"code_search\", \"code_symbol\", \"repo_map\"]}",
+        "MCP_BENCH_PROMPT_NO_CODE_INDEX": "1"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    },
+    "B": {
+      "command": [
+        "node",
+        "{{root}}/bench/hub-agent.mjs"
+      ],
+      "env": {
+        "MCP_BENCH_MODE": "quality",
+        "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
+        "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation"
+      },
+      "model": "klio/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "cacheFreeOnly": true
+}

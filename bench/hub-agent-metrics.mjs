@@ -173,7 +173,7 @@ export function reduceAgentEvents(events, opts = {}) {
     // Д16: effective-config — манипуляционная проверка доставки руки.
     // S21, Д3-бис: persistMode — ось completion (без неё X8 не измеряется).
     if (event.type === "effective-config") {
-      c.effectiveConfig = { experiments: event.experiments ?? [], ...(Array.isArray(event.experimentsAll) ? { experimentsAll: event.experimentsAll } : {}), contextMode: event.contextMode ?? null, persistMode: event.continueAcrossTurns === true || event.persistMode === true, reasoningEffort: event.reasoningEffort ?? null, maxIterations: event.maxIterations ?? null, hooks: event.hooks ?? [] }
+      c.effectiveConfig = { experiments: event.experiments ?? [], ...(Array.isArray(event.experimentsAll) ? { experimentsAll: event.experimentsAll } : {}), contextMode: event.contextMode ?? null, persistMode: event.continueAcrossTurns === true || event.persistMode === true, reasoningEffort: event.reasoningEffort ?? null, maxIterations: event.maxIterations ?? null, hooks: event.hooks ?? [], ...(Array.isArray(event.codeIndexTools) ? { codeIndexTools: event.codeIndexTools } : {}) }
     }
     if (event.type === "confirm-request" || event.type === "question-request") throw new Error("Замер требует автономной задачи; возник запрос подтверждения/уточнения")
   }

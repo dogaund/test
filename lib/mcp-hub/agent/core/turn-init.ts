@@ -32,6 +32,8 @@ import { applyTurnPhaseCheckpoint } from "../phase-checkpoint"
 import { budgetForProvider, ContextBudget as ContextBudgetClass } from "../context-budget"
 import { resolvedPricing } from "../../delegate/pricing"
 import { codeIndexFor } from "../../code-index/service"
+import { CODE_INDEX_TOOL_NAMES } from "../../native-tools"
+import { schemaDeniedByRules } from "../../pipeline/permissions"
 import { DELEGATE_TOOL_ALIASES } from "../delegation-context"
 import { unresolvedToolActions, recoverToolActions } from "../tool-action-journal"
 import { appendMessage, getChat } from "../store"
@@ -332,6 +334,10 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
     maxIterations: config.runtime.maxIterations ?? null,
     hooks: projectHookNames(project),
     experimentsAll: enabledExperimentsForProject(project.settings.experiments),
+    // X18 (живой A/B code-index-off, 2026-12-05): инструменты кодового индекса, доступные
+    // ходу — индекс включён в настройках хаба и имя не запрещено правилами проекта
+    // (запрет голым именем убирает инструмент из схем и исполнения, ToolCatalog).
+    codeIndexTools: config.runtime.codeIndex?.enabled === false ? [] : [...CODE_INDEX_TOOL_NAMES].filter(name => !schemaDeniedByRules(project.settings.permissions, name)).sort(),
   })
   if (!policy.access.readOnly && !hasWriteTool(scope.tools)) port.emit(run, { type: "note", text: NO_WRITE_WARNING })
   scope.canDelegate = scope.tools.some(t => DELEGATE_TOOL_ALIASES.has(t.name))

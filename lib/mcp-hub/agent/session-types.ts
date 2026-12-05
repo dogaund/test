@@ -239,6 +239,8 @@ export type AgentEvent = (
       reasoningEffort: string | number | null
       maxIterations: number | null
       hooks: string[]
+      /** X18: инструменты кодового индекса, доступные ходу (индекс включён и имя не запрещено проектом). */
+      codeIndexTools?: string[]
     }
   /**
    * LLM-запрос в полёте: deadlineAt — момент (epoch мс), когда истечёт таймаут

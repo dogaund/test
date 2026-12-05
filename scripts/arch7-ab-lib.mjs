@@ -49,6 +49,17 @@ export const EXPERIMENTS = [
   { id: "X14", methodology: "cheap-summary", hypothesis: "Сжатие хвоста хода дешёвой моделью вместо маскирования/вытеснения при пороге контекста (fallback — прежнее)", metric: "эффективные оплачиваемые токены (вкл. токены сводки)", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
   { id: "X15", methodology: "merge-repeat-reads", hypothesis: "Склейка повторных чтений одного файла: в запросе — последнее полное чтение, ранние — маркер", metric: "эффективные оплачиваемые токены", threshold: "−5% при не-ухудшении", rule: { kind: "pairedPercent", percent: -5, scope: "all" } },
   { id: "X16", methodology: "truncate-expand", hypothesis: "Обрезка вывода > 4000 токенов до головы+хвоста с recall (вместо капов режима до 25K)", metric: "эффективные оплачиваемые токены", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
+  // X17 (2026-12-05): внешний контроллер контекста на Drex (Nace systemone) — НЕ флаг experiments.ts,
+  // а клиент бенча (bench/drex-context.mjs; каталог — кодовый индекс хаба). A = X0-базис, B = базис +
+  // пакет/подсказка Drex в первом сообщении. Доставка — metrics.drex (verifyDrexArmDelivery); прогоны B
+  // с drexFallback — infra (переснимаются, в метрику не идут). Стоимость Drex — отдельно (drexArmSummary).
+  { id: "X17", methodology: "drex-context-controller", armDelivery: "drex", hypothesis: "Контекст до старта агента собирает Drex-контроллер (outline кодового индекса → noul-вопросы «нужен ли файл?», добор по рёбрам импорта, sufficiency), пакет срезов ≤2K токенов / подсказка путей в первом сообщении", metric: "эффективные оплачиваемые токены LLM (Drex — отдельно, drexCostUsd)", threshold: "−10% при не-ухудшении", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
+  // X18 (2026-12-05): инструменты кодового индекса выкл (A) против вкл (B, текущая база). Не флаг experiments.ts:
+  // рука A — правила доступа проекта deny code_outline/code_search/code_refs/code_symbol/repo_map
+  // (MCP_BENCH_PERMISSIONS → settings.permissions, инструмент не публикуется и не исполняется); доставка —
+  // effective-config.codeIndexTools (verifyCodeIndexArmDelivery). Внутренние потребители индекса хаба
+  // (скелеты компакции, режим read_file) одинаковы в руках — варьируются только инструменты агента.
+  { id: "X18", methodology: "code-index-off", armDelivery: "code-index", hypothesis: "Инструменты кодового индекса (outline/search/refs/symbol/repo_map) против их отсутствия (только read/grep/list): B = индекс вкл (база), A = выкл", metric: "эффективные оплачиваемые токены LLM, доля решённых, totalTokensPerSolvedTask", threshold: "индекс оставить при −10% токенов в B при не-ухудшении; иначе — кандидат на выключение", rule: { kind: "pairedPercent", percent: -10, scope: "all" } },
 ]
 
 /* ------------------------------------------------------------------------ *
@@ -974,4 +985,110 @@ export async function verifyHookCommandsObservable(config) {
     }
   }
   return problems
+}
+
+/* ------------------------------------------------------------------------ *
+ * X17 drex-context-controller (2026-12-05): проверка доставки руки и сводка *
+ * (токены LLM на решённую задачу, стоимость/латентность Drex — отдельно).  *
+ * ------------------------------------------------------------------------ */
+/** Расхождение доставки руки X17 или null. Рука с MCP_BENCH_DREX=1 обязана нести metrics.drex.enabled. */
+export function verifyDrexArmDelivery(armEnv, metrics, arm) {
+  const wants = armEnv?.MCP_BENCH_DREX === "1"
+  const warm = armEnv?.MCP_BENCH_INDEX_WARM === "1"
+  if (!wants && !warm) return null
+  if (!metrics || metrics.inputTokens == null) return null // нет метрик — это infra, не config
+  const d = metrics.drex
+  if (!d) return `рука ${arm} (X17): metrics.drex отсутствует — клиент бенча без контроллера/прогрева индекса`
+  if (wants && d.enabled !== true) return `рука ${arm} (X17): MCP_BENCH_DREX=1, но контроллер Drex не отработал`
+  if (!wants && d.enabled === true) return `рука ${arm} (X17): контроллер Drex сработал в контрольной руке`
+  return null
+}
+/** Прогон руки B без пакета из-за недоступности Drex/индекса (fallback) — не измерение методики. */
+export function isDrexFallbackRun(run) {
+  return run?.arm === "B" && run?.metrics?.drex?.enabled === true && run.metrics.drex.fallback === true
+}
+/** Порог «пакет пуст во всех прогонах»: столько подряд прогонов руки B без пакета → config-invalid. */
+export const DREX_EMPTY_STOP_RUNS = 4
+export function drexEmptyStreak(runs) {
+  let n = 0
+  for (let i = runs.length - 1; i >= 0; i--) {
+    const r = runs[i]
+    if (r.arm !== "B") continue
+    if (r.metrics?.drex?.enabled === true && (r.metrics.drex.packetTokens ?? 0) === 0) n++
+    else break
+  }
+  return n
+}
+const med = values => { const v = values.filter(Number.isFinite).sort((a, b) => a - b); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null }
+/**
+ * X17/X18: токены LLM на решённую задачу и доля успеха по рукам (только измерительные прогоны).
+ * @returns {Record<"A" | "B", { runs: number, solved: number, successRate: number | null, llmTotalTokens: number, totalTokensPerSolvedTask: number | null }>}
+ */
+export function armTokenSummary(runs) {
+  /** @type {any} */
+  const arms = {}
+  for (const arm of ["A", "B"]) {
+    const rs = runs.filter(r => r.arm === arm && isMeasurementRun(r))
+    const tokens = rs.reduce((sum, r) => sum + (r.metrics?.llmTotalTokens ?? ((r.metrics?.inputTokens ?? 0) + (r.metrics?.outputTokens ?? 0))), 0)
+    const solved = rs.filter(r => r.success).length
+    arms[arm] = { runs: rs.length, solved, successRate: rs.length ? Math.round((solved / rs.length) * 1000) / 1000 : null, llmTotalTokens: tokens, totalTokensPerSolvedTask: solved ? Math.round(tokens / solved) : null }
+  }
+  return arms
+}
+/** Сводка X17: armTokenSummary + Drex отдельно (стоимость/латентность/маршруты). */
+export function drexArmSummary(runs) {
+  const arms = armTokenSummary(runs)
+  const b = runs.filter(r => r.arm === "B" && r.metrics?.drex?.enabled === true)
+  const routes = { packet: 0, hint: 0, none: 0 }
+  for (const r of b) routes[r.metrics.drex.route] = (routes[r.metrics.drex.route] ?? 0) + 1
+  const costs = b.map(r => r.metrics.drex.costUsd).filter(Number.isFinite)
+  return {
+    arms,
+    drex: {
+      runs: b.length, fallbackRuns: b.filter(r => r.metrics.drex.fallback).length, routes,
+      calls: b.reduce((s, r) => s + (r.metrics.drex.calls ?? 0), 0),
+      latencyMsMedian: med(b.map(r => r.metrics.drex.latencyMs)),
+      costUsd: costs.length ? costs.reduce((s, c) => s + c, 0) : null,
+      inputTokens: b.reduce((s, r) => s + (r.metrics.drex.inputTokens ?? 0), 0),
+      outputTokens: b.reduce((s, r) => s + (r.metrics.drex.outputTokens ?? 0), 0),
+      packetTokensMedian: med(b.map(r => r.metrics.drex.packetTokens)),
+      filesSelectedMedian: med(b.map(r => r.metrics.drex.filesSelected)),
+      sufficiencyMedian: med(b.map(r => r.metrics.drex.sufficiency)),
+    },
+  }
+}
+
+/* ------------------------------------------------------------------------ *
+ * X18 code-index-off (2026-12-05): доставка руки по effective-config.        *
+ * ------------------------------------------------------------------------ */
+export const CODE_INDEX_TOOLS = Object.freeze(["code_outline", "code_refs", "code_search", "code_symbol", "repo_map"])
+/** Имена инструментов индекса, запрещённые рукой голым именем (MCP_BENCH_PERMISSIONS). */
+export function armDeniedCodeIndexTools(armEnv) {
+  let deny = []
+  try { deny = JSON.parse(armEnv?.MCP_BENCH_PERMISSIONS ?? "{}")?.deny ?? [] } catch { return null }
+  return CODE_INDEX_TOOLS.filter(t => deny.includes(t))
+}
+/** Статическая проверка конфига X18: A запрещает все инструменты индекса, B — ни одного. null — ок. */
+export function codeIndexConfigProblem(config) {
+  const a = armDeniedCodeIndexTools(config?.arms?.A?.env), b = armDeniedCodeIndexTools(config?.arms?.B?.env)
+  if (a === null || b === null) return "MCP_BENCH_PERMISSIONS руки — не JSON"
+  if (a.length !== CODE_INDEX_TOOLS.length) return `рука A должна запрещать все инструменты индекса (${CODE_INDEX_TOOLS.join(", ")}), запрещает: ${a.join(", ") || "—"}`
+  if (b.length) return `рука B (индекс вкл) не должна запрещать инструменты индекса: ${b.join(", ")}`
+  if (config.arms.A.env?.MCP_BENCH_PROMPT_NO_CODE_INDEX !== "1") return "рука A должна убирать из промпта совет звать инструменты индекса (MCP_BENCH_PROMPT_NO_CODE_INDEX=1)"
+  if (config.arms.B.env?.MCP_BENCH_PROMPT_NO_CODE_INDEX === "1") return "рука B (индекс вкл) должна работать с обычным промптом"
+  return null
+}
+/** Сверка доставки руки X18 по effective-config.codeIndexTools; null — ок. */
+export function verifyCodeIndexArmDelivery(armEnv, metrics, arm) {
+  if (!metrics || metrics.inputTokens == null) return null
+  const eff = metrics.effectiveConfig
+  if (!eff) return null // отсутствие effective-config ловит общая проверка
+  if (!Array.isArray(eff.codeIndexTools)) return `рука ${arm} (X18): хаб не сообщает effective-config.codeIndexTools — доставку не проверить`
+  const denied = armDeniedCodeIndexTools(armEnv) ?? []
+  const leaked = eff.codeIndexTools.filter(t => denied.includes(t))
+  if (leaked.length) return `рука ${arm} (X18): инструменты индекса должны быть выключены, ход видел: ${leaked.join(", ")}`
+  if (!denied.length && eff.codeIndexTools.length === 0) return `рука ${arm} (X18): индекс должен быть включён, ход не видел ни одного инструмента индекса (индекс выключен в настройках хаба?)`
+  const called = Object.keys(metrics.toolNames ?? {}).filter(n => denied.some(t => n === t || n.endsWith(`__${t}`)))
+  if (called.length) return `рука ${arm} (X18): вызваны запрещённые инструменты индекса: ${called.join(", ")}`
+  return null
 }
