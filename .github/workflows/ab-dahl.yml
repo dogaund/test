@@ -25,6 +25,8 @@ env:
   MCP_HUB_POOL_BUSY_MAX_BACKOFF_MS: "15000"
   HUB_KEY_DAHL_1: ${{ secrets.HUB_KEY_DAHL_1 }}
   HUB_KEY_DAHL_2: ${{ secrets.HUB_KEY_DAHL_2 }}
+  # 2026-12-05: часть очереди sandbase перенесена на dahl для ускорения
+  AB_QUEUE: "X0 X7 X12 X9-phase-checkpoint"
 jobs:
   ab:
     runs-on: ubuntu-latest
@@ -72,7 +74,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           n=0
-          for x in X0 X7; do
+          for x in $AB_QUEUE; do
             [ -f "$OUT/$x/$x.result.json" ] || [ -f "$OUT/$x/X9.result.json" ] || n=$((n+1))
           done
           echo "not done: $n"

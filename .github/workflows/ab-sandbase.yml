@@ -27,7 +27,7 @@ env:
   AB_PROVIDER: sandbase
   AB_CFG_SUFFIX: sandbase
   AB_LIVE_BRANCH: ab-live-sandbase
-  AB_QUEUE: "X0 X1 X8 X9-explore-scout X9-phase-checkpoint X12"
+  AB_QUEUE: "X0 X1 X8 X9-explore-scout"  # X12, X9-phase-checkpoint → dahl (2026-12-05)
 jobs:
   ab:
     runs-on: ubuntu-latest
