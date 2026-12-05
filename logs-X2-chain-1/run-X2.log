@@ -1,0 +1,128 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X2/X2.runs.json) — запуск с нуля
+{"experiment":"X2","task":"short-5","arm":"A","rep":0,"success":false,"failureClass":"harness"}
+{"experiment":"X2","task":"short-5","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-6","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-6","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X2","interimAfterRep":0,"status":"принято","reasonCode":"accepted","usedTasks":6,"stop":false}
+{"experiment":"X2","task":"short-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"cmd-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"cmd-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-6","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-6","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"long-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"long-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-5","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-5","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-4","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","task":"short-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X2","interimAfterRep":1,"status":"принято","reasonCode":"accepted","usedTasks":7,"stop":true}
+{
+  "experiment": "X2",
+  "status": "принято",
+  "stoppedEarly": {
+    "reason": "decision-early-stop",
+    "atTask": "short-4",
+    "atRep": 1,
+    "detail": "интерим: принято (accepted), задач в сравнении 7, мед. -63.6% — СТОП: X2: принято при полном покрытии scoped-задач",
+    "decision": {
+      "id": "X2",
+      "methodology": "lazy-threshold",
+      "quality": {
+        "ok": true,
+        "solvedTasksA": 10,
+        "solvedTasksB": 10,
+        "shareDropInTasks": 0,
+        "catastrophic": [],
+        "totalTasks": 10,
+        "cmhP": 0.5570301897746721,
+        "shareDropPp": -3.3333333333333326,
+        "regression": false,
+        "catastrophicRelevant": false,
+        "reps": 3
+      },
+      "ruleVersion": 2,
+      "status": "принято",
+      "perGroup": {
+        "long-1": {
+          "status": "принято",
+          "reasonCode": "accepted",
+          "medianPercent": -63.61353334892475,
+          "boot": {
+            "lower": -63.61353334892475,
+            "upper": -63.61353334892475,
+            "resamples": 2000,
+            "n": 1,
+            "lowerP": 0.025,
+            "upperP": 0.975,
+            "ruleVersion": 2,
+            "strict": true
+          },
+          "meetsThreshold": true,
+          "bootNegative": true,
+          "thresholdPercent": 0,
+          "ruleVersion": 2,
+          "usedTasks": [
+            "long-1"
+          ],
+          "skipped": []
+        },
+        "short": {
+          "status": "принято",
+          "reasonCode": "accepted",
+          "medianPercent": -78.2935828112224,
+          "boot": {
+            "lower": -82.76426204604253,
+            "upper": -64.83021858737064,
+            "resamples": 2000,
+            "n": 6,
+            "lowerP": 0.025,
+            "upperP": 0.975,
+            "ruleVersion": 2,
+            "strict": true
+          },
+          "meetsThreshold": true,
+          "bootNegative": true,
+          "thresholdPercent": -30,
+          "ruleVersion": 2,
+          "usedTasks": [
+            "short-3",
+            "short-4",
+            "short-1",
+            "short-6",
+            "short-2",
+            "short-5"
+          ],
+          "skipped": []
+        }
+      }
+    }
+  }
+}
+Внимание: не найдены строки/блоки для: X2 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X2/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X2
