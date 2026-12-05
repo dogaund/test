@@ -22,6 +22,17 @@
             "mask-batches",
             "ttl-continuation"
           ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
           "hooks": [],
           "maxIterations": 24,
           "reasoningEffort": null,
