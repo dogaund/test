@@ -315,7 +315,7 @@ export async function initTurn(port: TurnEnginePort, run: ActiveRun, project: Ag
   // Состав поля experiments: только методики, доставляемые КОНТЕКСТОМ ХОДА
   // (ExperimentFlags: цикл, маски, TTL, lazy-tools, repo-map, scout,
   // checkpoint, phase-effort) — глобальные (bash-filter, agent-compact-tools,
-  // lazy-threshold, patch-syntax-check) читаются вне хода
+  // lazy-threshold) читаются вне хода
   // (tool-directory/hub-builtin-tools/bash-tool) и в сверке руки не участвуют:
   // стенду важно, что ХОД получил свою конфигурацию, а не что глобальный
   // каталог хаба где-то совпал. Стенд сверяет только пересечение списков.

@@ -12,7 +12,7 @@
  * реально сработала. Стенд (bench/hub-agent-metrics.mjs) копит их в
  * metrics.methodActivations, а scripts/arch7-live-ab.mjs объявляет эксперимент
  * недействительным (activation-missing), если у руки B активаций нет.
- * Активации script-tools / structural-grep / patch-syntax-check / hook-verify
+ * Активации script-tools / structural-grep / hook-verify
  * стенд выводит из уже испускаемых событий (tool-end), новое событие им не нужно.
  */
 

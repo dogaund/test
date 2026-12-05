@@ -83,7 +83,7 @@ const ECONOMY_MECHANISMS = ["explore-scout", "delta-read", "phase-checkpoint"] a
  *  их вердикт `not_measured`, а не DISABLE. */
 const MEASURED_MECHANISMS: ReadonlySet<string> = new Set(["delta-read", "phase-checkpoint"])
 /** ARCH7 7.6: механизмы ядра, включённые по умолчанию (ARCH7_76_DEFAULT_ON), — в базе всех срезов: срез C отражает умолчания 7.6. */
-const BASE_FLAGS = ["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "mask-batches", "lazy-threshold", "patch-syntax-check", "ttl-continuation"] as const
+const BASE_FLAGS = ["bash-filter", "loop-guard", "lazy-tools", "agent-compact-tools", "mask-batches", "lazy-threshold", "ttl-continuation"] as const
 
 /** Классы задач §8.3.2: 12 задач, по 3 на класс. */
 const TASKS: Array<{ id: string; klass: "K1" | "K2" | "K3" | "K4"; title: string }> = [

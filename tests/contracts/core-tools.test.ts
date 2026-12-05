@@ -32,8 +32,6 @@ import { readFileRange } from "@/lib/mcp-hub/native-tools"
 import { extractSkeletonReadTargets, skeletonThreshold } from "@/lib/mcp-hub/agent/core/tool-guards"
 import { baseVisibleToModel } from "@/lib/mcp-hub/agent/core/ingest-delta-read"
 import { isPageSnapshotTool, snapshotDigest } from "@/lib/mcp-hub/snapshot-digest"
-import { patchSyntaxRegressions } from "@/lib/mcp-hub/patch-syntax-gate"
-import { isPreExecutionError } from "@/lib/mcp-hub/pre-execution-error"
 import { personalizedPageRank } from "@/lib/mcp-hub/code-index/repo-rank"
 import { computeStaleAllow } from "@/lib/mcp-hub/agent/core/context-fsm"
 import { CONTEXT_TABLE } from "@/lib/mcp-hub/agent/core/policy/table"
@@ -241,25 +239,6 @@ describe("снимки страниц (§3.4): оглавление ≤ 1,5K т�
     const pw = Array.from({ length: 700 }, (_, i) => `- link "Ссылка ${i}" [ref=e${i}]:\n  - /url: /page/${i}`).join("\n")
     expect(snapshotDigest(pw, "def456")).toContain('link "Ссылка 0" [e0]')
     expect(snapshotDigest("uid=1 button \"ok\"", "x")).toBeNull()
-  })
-})
-
-describe("apply_patch: проверка синтаксиса до записи (§4.2, X6)", () => {
-  const io = (files: Record<string, string>) => ({ exists: (p: string) => p in files, read: (p: string) => files[p]! })
-
-  it("новая синтаксическая ошибка — отказ PreExecutionError с 3 строками контекста; файлы не трогаются", () => {
-    let error: unknown
-    try { patchSyntaxRegressions([{ path: "/p/a.ts", content: "export function f() {\n  return 1\n\nexport const x = 2\n" }], io({ "/p/a.ts": "export function f() {\n  return 1\n}\n" })) } catch (e) { error = e }
-    expect(isPreExecutionError(error)).toBe(true)
-    expect(String(error instanceof Error ? error.message : error)).toContain("/p/a.ts:")
-    expect(String(error instanceof Error ? error.message : error)).toContain("ни один файл не изменён")
-  })
-
-  it("файл, сломанный до правки, и форматы без парсера не блокируются; JSON проверяется", () => {
-    expect(() => patchSyntaxRegressions([{ path: "/p/b.ts", content: "let = ;" }], io({ "/p/b.ts": "let = ;;" }))).not.toThrow()
-    expect(() => patchSyntaxRegressions([{ path: "/p/c.go", content: "func (" }], io({}))).not.toThrow()
-    expect(() => patchSyntaxRegressions([{ path: "/p/d.json", content: "{\"a\": }" }], io({}))).toThrow()
-    expect(() => patchSyntaxRegressions([{ path: "/p/e.ts", remove: true }], io({ "/p/e.ts": "x" }))).not.toThrow()
   })
 })
 

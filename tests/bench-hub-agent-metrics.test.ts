@@ -245,19 +245,7 @@ describe("Ревизия №1/№3: фатальность ошибки и ви�
   })
 })
 
-describe("2026-12-05: срабатывания методик (methodActivations) и X6 без смещения", () => {
-  const REFUSAL = "apply_patch: правка вносит синтаксическую ошибку — ни один файл не изменён (проверка до записи)\na.ts:3 ..."
-  it("X6: отказ проверки до записи — preWriteRefusals и активация patch-syntax-check, НЕ failedEdits", () => {
-    const { counters } = reduceAgentEvents([toolStart("1", PATCH), toolEnd("1", false, REFUSAL), toolStart("2", PATCH), toolEnd("2", false, "контекст не найден")])
-    expect(counters.preWriteRefusals).toBe(1)
-    expect(counters.failedEdits).toBe(1)
-    expect(counters.methodActivations).toEqual({ "patch-syntax-check": 1 })
-  })
-  it("X6: запись с синтаксической ошибкой (микро-проверка после правки) — syntaxBrokenWrites", () => {
-    const { counters } = reduceAgentEvents([toolStart("1", PATCH), toolEnd("1", true, "ok\n[микро-проверка синтаксиса сразу после правки — 2 проблем(ы)]")])
-    expect(counters.syntaxBrokenWrites).toBe(1)
-    expect(counters.failedEdits).toBe(0)
-  })
+describe("2026-12-05: срабатывания методик (methodActivations)", () => {
   it("X4/X10: run_script и grep_files mode ast считаются только при успехе; обычный grep — нет", () => {
     const { counters } = reduceAgentEvents([
       toolStart("1", "run_script", { code: "1" }), toolEnd("1", true, "ok"),

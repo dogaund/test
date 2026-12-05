@@ -511,9 +511,9 @@ describe("MCP_HUB_EXPERIMENT (ТЗ13)", () => {
       expect(experimentEnabled("explore-scout")).toBe(false)
       expect(experimentEnabled("phase-checkpoint")).toBe(false)
       // ARCH7 7.6: в дефолт вошли механизмы ядра X1/X2/X6/X8 (mask-batches,
-      // lazy-threshold, patch-syntax-check, ttl-continuation) — актуальный
+      // lazy-threshold, ttl-continuation) — актуальный
       // список DEFAULT_EXPERIMENTS (см. experiments-settings.test.ts).
-      expect(enabledExperiments().sort()).toEqual(["agent-compact-tools", "bash-filter", "delta-read", "lazy-threshold", "lazy-tools", "loop-guard", "mask-batches", "patch-syntax-check", "ttl-continuation"])
+      expect(enabledExperiments().sort()).toEqual(["agent-compact-tools", "bash-filter", "delta-read", "lazy-threshold", "lazy-tools", "loop-guard", "mask-batches", "ttl-continuation"])
     } finally { restore() }
   })
   it("включение одной и нескольких через запятую, с пробелами", () => {
@@ -524,7 +524,7 @@ describe("MCP_HUB_EXPERIMENT (ТЗ13)", () => {
       expect(experimentEnabled("anchors")).toBe(false)
       // env объединяется с дефолтом настроек (нет поля experiments —
       // DEFAULT_EXPERIMENTS 7.6) по ИЛИ.
-      expect(enabledExperiments().sort()).toEqual(["agent-compact-tools", "bash-filter", "delta-read", "lazy-threshold", "lazy-tools", "loop-guard", "mask-batches", "patch-syntax-check", "ttl-continuation"])
+      expect(enabledExperiments().sort()).toEqual(["agent-compact-tools", "bash-filter", "delta-read", "lazy-threshold", "lazy-tools", "loop-guard", "mask-batches", "ttl-continuation"])
     } finally { restore() }
   })
 })

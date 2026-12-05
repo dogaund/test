@@ -538,7 +538,7 @@ export class TurnStepEngine {
 
   /** PLAN_TOOLS → EXECUTE_TOOLS → INGEST_RESULTS (единый каркас ToolExecutor). */
   private executeTools(iter: number, completionText: string, toolCalls: ToolCall[]): Promise<StepVerdict> {
-    // S21, Д16-бис: инструменты хаба (patch-syntax-check, bash-filter) читают методики
+    // S21, Д16-бис: инструменты хаба (bash-filter и др.) читают методики
     // глобально — исполнение батча идёт под переопределением проекта (рука A/B живого стенда).
     return withProjectExperiments(this.project.settings.experiments, () => this.executeToolsInner(iter, completionText, toolCalls))
   }

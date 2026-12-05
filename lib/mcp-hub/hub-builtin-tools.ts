@@ -25,7 +25,6 @@ import { PROCESS_META_KEY, parseProcessOutcome } from "./process-outcome"
 import { findDisallowedPath } from "./path-guard"
 import { CodeIndexTools } from "./hub-code-index-tools"
 import { ExperimentTools } from "./experiment-tools"
-import { patchSyntaxRegressions } from "./patch-syntax-gate"
 import { runPostToolBatchHooks } from "./pipeline/hooks"
 import { buildCorrectedEditArgs, singleEditArgs, whitespaceTolerantMatch } from "./edit-tolerance"
 import { ResourceGate } from "./resource-gate"
@@ -79,9 +78,6 @@ export class BuiltinTools {
         remove: p => { staged.push({ path: p, remove: true }) },
       }
       const outcome = applyPatch(args, { allowedDirectories: s.allowedDirectories, dirsEnforced: s.dirsEnforced, defaultCwd: panelProjectDir, io: stagingIo })
-      // ARCH7 §4.2 (X6, методика patch-syntax-check): разбор новых текстов в памяти
-      // ДО записи — новая синтаксическая ошибка оставляет файлы как были.
-      if (this.core.experiment("patch-syntax-check")) patchSyntaxRegressions(staged, stagingIo)
       applyBatch(staged)
       // ARCH7 7.1: диапазоны правки в новом файле — одной строкой (бывшая методика post-patch-status).
       const lines = outcome.files.map(file => {

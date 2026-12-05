@@ -126,9 +126,6 @@ const EXPERIMENT_TASK_SETS = {
   // X8 (Д3 п.4): задачи с ГАРАНТИРОВАННЫМ автопродолжением — иначе метрика
   // continuationCacheHitRate снова пуста (в s20 она была null 608/608).
   X8: ["context-cache", "context-revisions", "long-1", "long-2", "long-3", "long-4", "stress-1", "stress-2", "cmd-1", "short-1"],
-  // X6 (patch-syntax-check): 6 syntax-fragile задач (многоханковые правки в плотном JS/TS/JSON/CSS/JSX,
-  // bench/syntax-fixtures.mjs) + по одной обязательной short/long/stress/cmd (требование resolveTasks).
-  X6: ["syntax-1", "syntax-2", "syntax-3", "syntax-4", "syntax-5", "syntax-6", "short-1", "long-1", "stress-1", "cmd-1"],
   // Ревизия 2026-12-05 (задачи, на которых методика гарантированно срабатывает):
   // X3/X10 — 6 задач разведки в проекте ~45 файлов (bench/explore-fixtures.mjs: trace/rename/signature);
   // на прежних 1–4-файловых фикстурах карта репозитория и ast-поиск не давали разницы.
@@ -327,8 +324,8 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // провалом модели), эксперимент останавливается с reasonCode:"config-invalid".
   // S21, Д16: сверяются ТОЛЬКО методики контекста хода (ExperimentFlags —
   // цикл/маски/TTL/lazy-tools/repo-map/scout/checkpoint/phase-effort).
-  // Глобальные (bash-filter, agent-compact-tools, lazy-threshold,
-  // patch-syntax-check) читаются каталогом хаба вне хода и
+  // Глобальные (bash-filter, agent-compact-tools, lazy-threshold)
+  // читаются каталогом хаба вне хода и
   // через settings.experiments проекта не доставляются — сверять их со списком
   // руки значило бы ломать каждый прогон ложным config-invalid (живой смоук
   // X0 это показал: 9 в env против 5 флаговых у хаба).
@@ -573,14 +570,6 @@ function selfCheckNewMetricBranches() {
   const x11 = EXPERIMENTS.find(e => e.id === "X11")
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate не хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
   cases.push(["X11 verifyOutputTokens -30%, failedEditRate хуже", decideExperiment(x11, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
-  // Токенный гард X6: выигрыш по основной метрике, но рост эффективных
-  // токенов сверх допуска -> удалено. У X3/X10 с ревизии 2026-12-05 токены —
-  // основная метрика (pairedPercent −10 %), разведочные вызовы — вторичная.
-  for (const id of ["X6"]) {
-    const x = EXPERIMENTS.find(e => e.id === id)
-    cases.push([`${id} основная метрика лучше, токены не выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: false } }).status, "принято"])
-    cases.push([`${id} основная метрика лучше, токены выросли`, decideExperiment(x, { ...baseCtx, extra: { secondaryWorsened: true } }).status, "удалено"])
-  }
   let failed = 0
   for (const [label, got, want] of cases) {
     const ok = got === want

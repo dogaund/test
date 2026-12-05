@@ -48,7 +48,7 @@
 | X3 | `repo-map-state` | `MCP_HUB_EXPERIMENT` (имя `repo-map-state`) | потребитель — `lib/mcp-hub/agent/core/turn-engine.ts:268` (`cfg.runtime.experiments.repoMapState`) | `bench/arch7-ab.config.X3.json` |
 | X4 | `script-tools` | `MCP_HUB_EXPERIMENT` (имя `script-tools`) | потребитель — `lib/mcp-hub/hub-builtin-tools.ts:42,46,64` (`ExperimentTools.handles/runScript`) | `bench/arch7-ab.config.X4.json` |
 | X5 | `read-window-200` — **удалена 2026-12-05** | — (имя убрано из списка методик; старые сохранённые настройки читаются, окно `read_file_range` осталось 120) | — | — (конфиги удалены) |
-| X6 | `patch-syntax-check` | `MCP_HUB_EXPERIMENT` (имя `patch-syntax-check`) | в `ARCH7_76_DEFAULT_ON`, `lib/mcp-hub/defaults/experiments.ts:36` | `bench/arch7-ab.config.X6.json` |
+| X6 | `patch-syntax-check` — **удалена 2026-12-05** | — (имя убрано из списка методик и из `ARCH7_76_DEFAULT_ON`; старые сохранённые настройки читаются) | — | — |
 | X7 | `phase-effort` | `MCP_HUB_EXPERIMENT` (имя `phase-effort`) | потребитель — `lib/mcp-hub/agent/core/turn-engine.ts:378,436` (`s.config.runtime.experiments.phaseEffort`) | `bench/arch7-ab.config.X7.json` |
 | X8 | `ttl-continuation` | `MCP_HUB_EXPERIMENT` (имя `ttl-continuation`) | потребитель — `lib/mcp-hub/agent/core/turn-commit.ts:172` (`run.config?.runtime.experiments.ttlContinuation`) | `bench/arch7-ab.config.X8.json` |
 | X9 (explore-scout) | `explore-scout` | `MCP_HUB_EXPERIMENT` (имя `explore-scout`); `FROZEN_EXPERIMENTS` НЕ блокирует явный env-флаг (блокирует только legacy-нормализацию сохранённых списков в `normalizeSavedExperiments()`) | потребитель — `lib/mcp-hub/agent/core/tool-ingest.ts:160` (`ctx.config.runtime.experiments.exploreScout`) | `bench/arch7-ab.config.X9-explore-scout.json` (запуск с `--methodology explore-scout`) |
@@ -62,14 +62,14 @@
 ## Ревизия 2026-12-05: удалённые методики и задачи, на которых методика срабатывает
 
 - Удалены X5 (`read-window-200`), X15 (`merge-repeat-reads`), X16 (`truncate-expand`): код, флаги и конфиги. В `EXPERIMENTS` (scripts/arch7-ab-lib.mjs) они остались со `status: "removed"` для истории.
-- Гейт срабатывания: у X2, X3, X4, X6, X10, X11, X14, X18 в `EXPERIMENTS` есть `activation: { names, minShare }`. Хаб пишет срабатывания методик (`lib/mcp-hub/agent/core/method-activations.ts`) в метрики прогона (`methodActivations`). Если в руке B метод сработал в доле прогонов меньше `minShare`, `scripts/arch7-live-ab.mjs` останавливает замер с причиной `activation-missing`, а не выдаёт ложный вердикт «эффекта нет».
+- Гейт срабатывания: у X2, X3, X4, X10, X11, X14, X18 в `EXPERIMENTS` есть `activation: { names, minShare }`. Хаб пишет срабатывания методик (`lib/mcp-hub/agent/core/method-activations.ts`) в метрики прогона (`methodActivations`). Если в руке B метод сработал в доле прогонов меньше `minShare`, `scripts/arch7-live-ab.mjs` останавливает замер с причиной `activation-missing`, а не выдаёт ложный вердикт «эффекта нет».
 
 | X | Что мешало срабатыванию | Что изменено |
 |---|---|---|
 | X2 | схемы сторонних инструментов в бенче < 10K токенов — порог lazy-threshold не достигался | обе руки `MCP_BENCH_BIG_SCHEMA=1`: бенч подключает MCP-сервер `bench/fixtures/big-schema-mcp.mjs` (18 инструментов, ≈ 15,8K токенов схем) и удаляет его после прогона; рука A — без lazy-tools/lazy-threshold |
 | X3 | фикстуры 1–4 файла; индекс не успевал построиться — repo_map не попадал в `<state>` | задачи `explore-1…6` (`bench/explore-fixtures.mjs`, проект ~45 файлов: trace/rename/signature); обе руки `MCP_BENCH_INDEX_WARM=1` |
 | X4 | агрегировать было нечего; результат чтения нумерован — JSON.parse в скрипте падал | задачи `aggregate-1…6` (`bench/aggregate-fixtures.mjs`, 24 файла данных); в песочнице `tools.read(path)` — сырой текст; описание run_script называет случай «нужен только итог» |
-| X6 | сильная модель не писала синтаксически сломанные файлы | задачи `syntax-1…6` (`bench/syntax-fixtures.mjs`); замер на слабой модели NVIDIA локально |
+| X6 | сильная и слабые модели не пишут синтаксически сломанные файлы | **удалена 2026-12-05**: 0 срабатываний в 24 прогонах слабых моделей NVIDIA на задачах `syntax-1…6` |
 | X10 | grep_files почти не звался | те же `explore-1…6` (переименование с псевдонимами/реэкспортами — случай ast-поиска); `MCP_BENCH_INDEX_WARM=1` |
 | X11 | вывод хука терялся у строковых результатов встроенных инструментов (apply_patch); matcher не ловил `fs__write_file`; новые (неотслеживаемые) файлы не проверялись | `appendText` (`lib/mcp-hub/pipeline/stages/hooks.ts`) дописывает вывод и к строке; matcher `(.*__)?(apply_patch\|edit_file\|write_file\|replace_content\|replace_in_file)`; команда хука берёт и `git ls-files --others` |
 | X14 | quality-режим: компакция не срабатывала никогда (compressions = 0) | обе руки `MCP_BENCH_MODE=economy` + `MCP_BENCH_ECONOMY_PATCH` (ручной порог компакции ≈ 50K, профиль восстанавливается после прогона); задачи stress/long/context |
@@ -138,8 +138,6 @@ node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X1.json  --experim
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X2.json  --experiment X2
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X3.json  --experiment X3
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X4.json  --experiment X4
-node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X5.json  --experiment X5
-node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X6.json  --experiment X6
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X7.json  --experiment X7
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X8.json  --experiment X8
 node scripts/arch7-live-ab.mjs --config bench/arch7-ab.config.X10.json --experiment X10
