@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-05T22:23:25.085Z",
+  "run": "47570753616",
+  "chain": "9",
+  "experiments": {
+    "X0": {
+      "runs": 150,
+      "classes": {
+        "ok": 140,
+        "model": 7,
+        "timeout": 3
+      },
+      "done": true
+    },
+    "X11": {
+      "runs": 59,
+      "classes": {
+        "ok": 57,
+        "model": 2
+      },
+      "done": false
+    },
+    "X12": {
+      "runs": 60,
+      "classes": {
+        "ok": 58,
+        "model": 2
+      },
+      "done": true
+    },
+    "X7": {
+      "runs": 20,
+      "classes": {
+        "ok": 20
+      },
+      "done": true
+    }
+  },
+  "lastQueueLine": "[queue] X11 старт (попытка 0) 12-05T21:34:40"
+}
