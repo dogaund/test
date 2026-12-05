@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-05T18:42:58.080Z",
+  "run": "47552202503",
+  "chain": "1",
+  "experiments": {
+    "X0": {
+      "runs": 150,
+      "classes": {
+        "ok": 148,
+        "model": 1,
+        "harness": 1
+      },
+      "done": true
+    },
+    "X11": {
+      "runs": 47,
+      "classes": {
+        "ok": 46,
+        "model": 1
+      },
+      "done": false
+    }
+  },
+  "spendUsd": "0.3393",
+  "budgetUsd": "1.1",
+  "budgetStop": false,
+  "http402": 0,
+  "lastQueueLine": "[queue] X11 старт (попытка 0) 12-05T18:15:37"
+}
