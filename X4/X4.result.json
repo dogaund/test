@@ -1,0 +1,4980 @@
+{
+  "ruleVersion": 2,
+  "decisionRule": "bootstrap 95% two-sided (2.5%/97.5%)",
+  "experiment": {
+    "id": "X4",
+    "methodology": "script-tools",
+    "activation": {
+      "names": [
+        "script-tools"
+      ],
+      "minShare": 0.3
+    },
+    "hypothesis": "Скрипт вызывает инструменты (песочница), когда результат чтений нужен отфильтрованным/агрегированным (ревизия 2026-12-04: не по счётчику ≥ 3 чтений)",
+    "metric": "токены на задачах разведки",
+    "threshold": "−25%, 0 нарушений guards",
+    "rule": {
+      "kind": "pairedPercent",
+      "percent": -25,
+      "requireZero": "guardViolations"
+    }
+  },
+  "decision": {
+    "id": "X4",
+    "methodology": "script-tools",
+    "status": "нужно больше данных",
+    "reasonCode": "activation-missing",
+    "invalid": true,
+    "reason": "методика ни разу не сработала в руке B (0 активаций script-tools на 10 прогонах) — A/A по факту, вердикт не выносится",
+    "activation": {
+      "names": [
+        "script-tools"
+      ],
+      "minShare": 0.3,
+      "bRuns": 10,
+      "activatedRuns": 0,
+      "total": 0,
+      "share": 0,
+      "byTask": {
+        "aggregate-4": {
+          "runs": 1,
+          "activated": 0
+        },
+        "aggregate-1": {
+          "runs": 1,
+          "activated": 0
+        },
+        "aggregate-6": {
+          "runs": 1,
+          "activated": 0
+        },
+        "aggregate-2": {
+          "runs": 1,
+          "activated": 0
+        },
+        "stress-1": {
+          "runs": 1,
+          "activated": 0
+        },
+        "aggregate-5": {
+          "runs": 1,
+          "activated": 0
+        },
+        "short-1": {
+          "runs": 1,
+          "activated": 0
+        },
+        "long-1": {
+          "runs": 1,
+          "activated": 0
+        },
+        "cmd-1": {
+          "runs": 1,
+          "activated": 0
+        },
+        "aggregate-3": {
+          "runs": 1,
+          "activated": 0
+        }
+      },
+      "armAActivatedRuns": 0,
+      "ok": false,
+      "reason": "методика ни разу не сработала в руке B (0 активаций script-tools на 10 прогонах) — A/A по факту, вердикт не выносится"
+    },
+    "uncheckedDecision": {
+      "id": "X4",
+      "methodology": "script-tools",
+      "quality": {
+        "ok": true,
+        "solvedTasksA": 10,
+        "solvedTasksB": 10,
+        "shareDropInTasks": 0,
+        "catastrophic": [],
+        "totalTasks": 10,
+        "cmhP": 0.5000000005248086,
+        "shareDropPp": 0,
+        "regression": false,
+        "catastrophicRelevant": false,
+        "reps": 3
+      },
+      "ruleVersion": 2,
+      "status": "нужно больше данных",
+      "economy": {
+        "status": "нужно больше данных",
+        "reasonCode": "inconclusive-ci",
+        "medianPercent": 15.788105257835618,
+        "boot": {
+          "lower": -38.723152875648765,
+          "upper": 42.37324755137315,
+          "resamples": 2000,
+          "n": 10,
+          "lowerP": 0.025,
+          "upperP": 0.975,
+          "ruleVersion": 2
+        },
+        "meetsThreshold": false,
+        "bootNegative": false,
+        "thresholdPercent": -25,
+        "ruleVersion": 2,
+        "usedTasks": [
+          "aggregate-4",
+          "aggregate-1",
+          "aggregate-6",
+          "aggregate-2",
+          "stress-1",
+          "aggregate-5",
+          "short-1",
+          "long-1",
+          "cmd-1",
+          "aggregate-3"
+        ],
+        "skipped": []
+      },
+      "guardOk": true,
+      "secondaryGuardOk": true
+    },
+    "quality": {
+      "ok": true,
+      "solvedTasksA": 10,
+      "solvedTasksB": 10,
+      "shareDropInTasks": 0,
+      "catastrophic": [],
+      "totalTasks": 10,
+      "cmhP": 0.5000000005248086,
+      "shareDropPp": 0,
+      "regression": false,
+      "catastrophicRelevant": false,
+      "reps": 3
+    }
+  },
+  "runs": [
+    {
+      "task": "aggregate-4",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 37831,
+        "outputTokens": 1904,
+        "reasoningTokens": 435,
+        "cacheReadInputTokens": 30208,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 17,
+        "toolCalls": 7,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 3133,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": null,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 1,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 6,
+          "fs__write_file": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494523817,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3295,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4404,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4839,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5792,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6197,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6491,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494523818,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6813,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 17,
+          "systemTokens": 8228,
+          "toolSchemaTokens": 46801,
+          "toolCount": 323,
+          "historyTokens": 4315,
+          "toolResultTokens": 9202,
+          "taskTokens": 3281,
+          "imageTokens": 0
+        },
+        "durationMs": 16525,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 18
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": true,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "verified",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": true,
+        "engineRequests": 7,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "cache_hit_ratio",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": true,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-4",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 48023,
+        "outputTokens": 1627,
+        "reasoningTokens": 163,
+        "cacheReadInputTokens": 32256,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 9,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2549,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": null,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5
+        },
+        "requestUsage": [
+          {
+            "at": 1796494540430,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3371,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4519,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5385,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6243,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6377,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7174,
+            "cacheRead": 5120,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7401,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494540431,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7553,
+            "cacheRead": 7168,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 9,
+          "systemTokens": 4356,
+          "toolSchemaTokens": 25497,
+          "toolCount": 180,
+          "historyTokens": 6216,
+          "toolResultTokens": 14111,
+          "taskTokens": 1737,
+          "imageTokens": 0
+        },
+        "durationMs": 11153,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 10
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": true,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": true,
+        "engineRequests": 8,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "cache_hit_ratio",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": true,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-1",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 66715,
+        "outputTokens": 2460,
+        "reasoningTokens": 449,
+        "cacheReadInputTokens": 55552,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 10,
+        "toolCalls": 6,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2635,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.8326763096754852,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 6
+        },
+        "requestUsage": [
+          {
+            "at": 1796494560665,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3372,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560666,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4608,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5095,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6174,
+            "cacheRead": 4864,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6566,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7341,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8027,
+            "cacheRead": 7168,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8217,
+            "cacheRead": 7680,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8561,
+            "cacheRead": 7680,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494560667,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8754,
+            "cacheRead": 8192,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 10,
+          "systemTokens": 4840,
+          "toolSchemaTokens": 28330,
+          "toolCount": 200,
+          "historyTokens": 11188,
+          "toolResultTokens": 20345,
+          "taskTokens": 1930,
+          "imageTokens": 0
+        },
+        "durationMs": 14774,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 11
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 10,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-1",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 44513,
+        "outputTokens": 2774,
+        "reasoningTokens": 540,
+        "cacheReadInputTokens": 33792,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 7,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2412,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7591490126479905,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5
+        },
+        "requestUsage": [
+          {
+            "at": 1796494579347,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3295,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579348,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4595,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579348,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5510,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579348,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6119,
+            "cacheRead": 5376,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579348,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7250,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579349,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8510,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494579349,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9234,
+            "cacheRead": 8192,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 7,
+          "systemTokens": 3388,
+          "toolSchemaTokens": 19271,
+          "toolCount": 133,
+          "historyTokens": 7150,
+          "toolResultTokens": 13688,
+          "taskTokens": 1351,
+          "imageTokens": 0
+        },
+        "durationMs": 13223,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 8
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 7,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-6",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 54597,
+        "outputTokens": 1801,
+        "reasoningTokens": 470,
+        "cacheReadInputTokens": 45056,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 10,
+        "toolCalls": 7,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2588,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.8252468084326978,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "code_outline": 1,
+          "run_command": 6
+        },
+        "requestUsage": [
+          {
+            "at": 1796494601953,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3298,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3967,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4325,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4989,
+            "cacheRead": 4096,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5493,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6157,
+            "cacheRead": 5120,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6302,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6528,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6688,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494601955,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6850,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 10,
+          "systemTokens": 4840,
+          "toolSchemaTokens": 27530,
+          "toolCount": 190,
+          "historyTokens": 7056,
+          "toolResultTokens": 12627,
+          "taskTokens": 2030,
+          "imageTokens": 0
+        },
+        "durationMs": 17141,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 1,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 11
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 10,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-6",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 51773,
+        "outputTokens": 2088,
+        "reasoningTokens": 330,
+        "cacheReadInputTokens": 40448,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 8,
+        "toolCalls": 6,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2415,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7812566395611612,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5,
+          "batch_call": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494622072,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3375,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4574,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5568,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6502,
+            "cacheRead": 5376,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7267,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7884,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8204,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494622073,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8399,
+            "cacheRead": 7424,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 8,
+          "systemTokens": 3880,
+          "toolSchemaTokens": 22664,
+          "toolCount": 160,
+          "historyTokens": 7577,
+          "toolResultTokens": 16126,
+          "taskTokens": 1624,
+          "imageTokens": 0
+        },
+        "durationMs": 14657,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 9
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 8,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-2",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 23401,
+        "outputTokens": 1218,
+        "reasoningTokens": 183,
+        "cacheReadInputTokens": 17152,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 5,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2681,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7329601299089783,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 4,
+          "read_file_range": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494641267,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3397,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494641268,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3902,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494641268,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4522,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494641268,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5640,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494641268,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5940,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 5,
+          "systemTokens": 2425,
+          "toolSchemaTokens": 14165,
+          "toolCount": 100,
+          "historyTokens": 2049,
+          "toolResultTokens": 4190,
+          "taskTokens": 1125,
+          "imageTokens": 0
+        },
+        "durationMs": 13730,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 1,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 6
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 5,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-2",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 56877,
+        "outputTokens": 4526,
+        "reasoningTokens": 2900,
+        "cacheReadInputTokens": 46592,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 10,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2477,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.8191711939799919,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "batch_call": 1,
+          "run_command": 4
+        },
+        "requestUsage": [
+          {
+            "at": 1796494662506,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3320,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3799,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4044,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5203,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5494,
+            "cacheRead": 4864,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5670,
+            "cacheRead": 5120,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6766,
+            "cacheRead": 5376,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6930,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7742,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494662507,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7909,
+            "cacheRead": 7424,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 10,
+          "systemTokens": 4840,
+          "toolSchemaTokens": 27530,
+          "toolCount": 190,
+          "historyTokens": 7312,
+          "toolResultTokens": 16216,
+          "taskTokens": 2250,
+          "imageTokens": 0
+        },
+        "durationMs": 15781,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 11
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 10,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "stress-1",
+      "group": "stress",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 100546,
+        "outputTokens": 4873,
+        "reasoningTokens": 1843,
+        "cacheReadInputTokens": 79616,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 14,
+        "toolCalls": 18,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2490,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7918365723151592,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 2,
+        "filesTouched": 3,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 8,
+          "code_outline": 1,
+          "read_file_range": 7,
+          "fs__write_file": 2
+        },
+        "requestUsage": [
+          {
+            "at": 1796494693157,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3268,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3658,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4632,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5389,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6142,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6305,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6582,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7333,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7904,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693159,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9019,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693160,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9668,
+            "cacheRead": 7424,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693160,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10000,
+            "cacheRead": 8448,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693160,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10216,
+            "cacheRead": 9216,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494693160,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10430,
+            "cacheRead": 9472,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 14,
+          "systemTokens": 6776,
+          "toolSchemaTokens": 38542,
+          "toolCount": 266,
+          "historyTokens": 23489,
+          "toolResultTokens": 34082,
+          "taskTokens": 2520,
+          "imageTokens": 0
+        },
+        "durationMs": 25193,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 6,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 15
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 80,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "verified",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 14,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "stress-1",
+      "group": "stress",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 127239,
+        "outputTokens": 6105,
+        "reasoningTokens": 3280,
+        "cacheReadInputTokens": 107520,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 18,
+        "toolCalls": 20,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 34183,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.8450239313418055,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 7,
+        "filesTouched": 3,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 7,
+          "code_outline": 1,
+          "read_file_range": 10,
+          "apply_patch": 2
+        },
+        "requestUsage": [
+          {
+            "at": 1796494733759,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3346,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733760,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3715,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4502,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4928,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5988,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6130,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6337,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6555,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6974,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7196,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7655,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8002,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8329,
+            "cacheRead": 7168,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8566,
+            "cacheRead": 7680,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9278,
+            "cacheRead": 7936,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9593,
+            "cacheRead": 8192,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9945,
+            "cacheRead": 8704,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494733761,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10200,
+            "cacheRead": 9216,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 18,
+          "systemTokens": 8712,
+          "toolSchemaTokens": 50994,
+          "toolCount": 360,
+          "historyTokens": 28073,
+          "toolResultTokens": 40577,
+          "taskTokens": 3240,
+          "imageTokens": 0
+        },
+        "durationMs": 35136,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 6,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 19
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 80,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "verified",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 18,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-5",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 38881,
+        "outputTokens": 1605,
+        "reasoningTokens": 280,
+        "cacheReadInputTokens": 30720,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 7,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2704,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7901031352074278,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5
+        },
+        "requestUsage": [
+          {
+            "at": 1796494750066,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3320,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4300,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5487,
+            "cacheRead": 4096,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5744,
+            "cacheRead": 5376,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6271,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6807,
+            "cacheRead": 5888,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494750067,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6952,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 7,
+          "systemTokens": 3388,
+          "toolSchemaTokens": 19271,
+          "toolCount": 133,
+          "historyTokens": 4941,
+          "toolResultTokens": 10384,
+          "taskTokens": 1575,
+          "imageTokens": 0
+        },
+        "durationMs": 10812,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 8
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 7,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-5",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 40836,
+        "outputTokens": 2335,
+        "reasoningTokens": 825,
+        "cacheReadInputTokens": 31488,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 7,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2518,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7710843373493976,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5
+        },
+        "requestUsage": [
+          {
+            "at": 1796494766751,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3398,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4104,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4587,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5905,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7065,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7711,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494766753,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8066,
+            "cacheRead": 7424,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 7,
+          "systemTokens": 3395,
+          "toolSchemaTokens": 19831,
+          "toolCount": 140,
+          "historyTokens": 4499,
+          "toolResultTokens": 12780,
+          "taskTokens": 1575,
+          "imageTokens": 0
+        },
+        "durationMs": 11220,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 8
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 7,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "short-1",
+      "group": "short",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 23699,
+        "outputTokens": 2383,
+        "reasoningTokens": 1348,
+        "cacheReadInputTokens": 17152,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 6,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 13215,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7237436178741719,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 4,
+          "apply_patch": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494785865,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3184,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494785867,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3493,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494785867,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3665,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494785867,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3929,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494785867,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4410,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494785867,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5018,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 6,
+          "systemTokens": 2904,
+          "toolSchemaTokens": 16518,
+          "toolCount": 114,
+          "historyTokens": 2126,
+          "toolResultTokens": 2472,
+          "taskTokens": 534,
+          "imageTokens": 0
+        },
+        "durationMs": 13661,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 7
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 8,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "verified",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 6,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "short-1",
+      "group": "short",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 14522,
+        "outputTokens": 779,
+        "reasoningTokens": 311,
+        "cacheReadInputTokens": 9984,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 4,
+        "toolCalls": 3,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 6160,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.687508607629803,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 1,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 2,
+          "fs__write_file": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494797815,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3261,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494797816,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3526,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494797816,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3740,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494797816,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3995,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 4,
+          "systemTokens": 1940,
+          "toolSchemaTokens": 11332,
+          "toolCount": 80,
+          "historyTokens": 563,
+          "toolResultTokens": 841,
+          "taskTokens": 356,
+          "imageTokens": 0
+        },
+        "durationMs": 6486,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 5
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 8,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "verified",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 4,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "long-1",
+      "group": "long",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 136790,
+        "outputTokens": 11730,
+        "reasoningTokens": 3208,
+        "cacheReadInputTokens": 106752,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 15,
+        "toolCalls": 18,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2434,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7804079245558886,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 5,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5,
+          "code_outline": 1,
+          "read_file_range": 4,
+          "apply_patch": 5,
+          "fs__write_file": 2,
+          "call_tool": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494847496,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3335,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847497,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3768,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4144,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4511,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6547,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6852,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7223,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9546,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9650,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 12012,
+            "cacheRead": 9216,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 12461,
+            "cacheRead": 9216,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 13230,
+            "cacheRead": 11520,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 13721,
+            "cacheRead": 12032,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 14219,
+            "cacheRead": 12800,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494847498,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 15571,
+            "cacheRead": 13312,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 15,
+          "systemTokens": 7260,
+          "toolSchemaTokens": 41295,
+          "toolCount": 285,
+          "historyTokens": 66519,
+          "toolResultTokens": 24299,
+          "taskTokens": 3840,
+          "imageTokens": 0
+        },
+        "durationMs": 44237,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 5,
+        "failedEdits": 1,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 16
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 80,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "needs_work",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 15,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "long-1",
+      "group": "long",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 79337,
+        "outputTokens": 10246,
+        "reasoningTokens": 5003,
+        "cacheReadInputTokens": 57344,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 11,
+        "toolCalls": 14,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 40359,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7227901231455689,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 4,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 6,
+          "apply_patch": 4,
+          "fs__write_file": 4
+        },
+        "requestUsage": [
+          {
+            "at": 1796494894498,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3411,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3769,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4038,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4929,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6590,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6941,
+            "cacheRead": 4352,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7100,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10026,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10382,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 10877,
+            "cacheRead": 9472,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494894500,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 11274,
+            "cacheRead": 9728,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 11,
+          "systemTokens": 5324,
+          "toolSchemaTokens": 31163,
+          "toolCount": 220,
+          "historyTokens": 27205,
+          "toolResultTokens": 13409,
+          "taskTokens": 2816,
+          "imageTokens": 0
+        },
+        "durationMs": 41542,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 12
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 80,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "needs_work",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 11,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "cmd-1",
+      "group": "cmd",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 59307,
+        "outputTokens": 1437,
+        "reasoningTokens": 527,
+        "cacheReadInputTokens": 47616,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 8,
+        "toolCalls": 6,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2519,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.8028731852901007,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 1,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 4,
+          "read_file_range": 1,
+          "apply_patch": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494912565,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3314,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912566,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4804,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7255,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7842,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8700,
+            "cacheRead": 7168,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 8955,
+            "cacheRead": 8448,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9130,
+            "cacheRead": 8704,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494912567,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 9307,
+            "cacheRead": 8704,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 8,
+          "systemTokens": 3872,
+          "toolSchemaTokens": 22664,
+          "toolCount": 160,
+          "historyTokens": 4048,
+          "toolResultTokens": 28220,
+          "taskTokens": 1192,
+          "imageTokens": 0
+        },
+        "durationMs": 12610,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 1,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 9
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 12,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "needs_work",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 8,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "cmd-1",
+      "group": "cmd",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 41656,
+        "outputTokens": 1429,
+        "reasoningTokens": 636,
+        "cacheReadInputTokens": 32768,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 7,
+        "toolCalls": 7,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2436,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.786633378144805,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 2,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "batch_call": 1,
+          "read_file_range": 2,
+          "run_command": 3,
+          "apply_patch": 1
+        },
+        "requestUsage": [
+          {
+            "at": 1796494930022,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3236,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930023,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4719,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930023,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5348,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930023,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6655,
+            "cacheRead": 5120,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930024,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6995,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930024,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7274,
+            "cacheRead": 6656,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494930024,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 7429,
+            "cacheRead": 6912,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 7,
+          "systemTokens": 3388,
+          "toolSchemaTokens": 19271,
+          "toolCount": 133,
+          "historyTokens": 2721,
+          "toolResultTokens": 16669,
+          "taskTokens": 1043,
+          "imageTokens": 0
+        },
+        "durationMs": 11952,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 2,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 8
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 12,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "needs_work",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 7,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-3",
+      "group": "aggregate",
+      "arm": "A",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 20963,
+        "outputTokens": 1041,
+        "reasoningTokens": 210,
+        "cacheReadInputTokens": 15104,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 5,
+        "toolCalls": 4,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 13186,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.720507560940705,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 4
+        },
+        "requestUsage": [
+          {
+            "at": 1796494949160,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3296,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494949161,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3728,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494949161,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4033,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494949161,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4795,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494949161,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5111,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 5,
+          "systemTokens": 2420,
+          "toolSchemaTokens": 13765,
+          "toolCount": 95,
+          "historyTokens": 1542,
+          "toolResultTokens": 2664,
+          "taskTokens": 1015,
+          "imageTokens": 0
+        },
+        "durationMs": 13634,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 6
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 5,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    },
+    {
+      "task": "aggregate-3",
+      "group": "aggregate",
+      "arm": "B",
+      "rep": 0,
+      "success": true,
+      "metrics": {
+        "inputTokens": 41383,
+        "outputTokens": 1568,
+        "reasoningTokens": 436,
+        "cacheReadInputTokens": 33024,
+        "cacheCreationInputTokens": 0,
+        "cost": null,
+        "firstRequestCacheShare": 0,
+        "iterations": 8,
+        "toolCalls": 5,
+        "compressions": 0,
+        "emergencyCompressions": 0,
+        "apiErrors": null,
+        "autoRetries": null,
+        "ttftMs": 2880,
+        "weighted_input_cost": null,
+        "weighted_input_cost_unit": "USD",
+        "cache_hit_ratio": 0.7980088442113912,
+        "overflow_errors": 0,
+        "physical_fail": 0,
+        "rereads": 0,
+        "filesTouched": 0,
+        "compactions_per_task": 0,
+        "compaction_cost": 0,
+        "cache_rewrite_cost": 0,
+        "gross_context_savings": 0,
+        "net_context_savings": 0,
+        "repeated_actions_after_compaction": 0,
+        "repeat_actions_per_compaction": null,
+        "costFree": false,
+        "toolNames": {
+          "run_command": 5
+        },
+        "requestUsage": [
+          {
+            "at": 1796494966409,
+            "kind": "first",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 3375,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966410,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4101,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4437,
+            "cacheRead": 3840,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 4878,
+            "cacheRead": 4096,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5577,
+            "cacheRead": 4608,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 5884,
+            "cacheRead": 5376,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6389,
+            "cacheRead": 5632,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          },
+          {
+            "at": 1796494966411,
+            "kind": "tool-round",
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "input": 6742,
+            "cacheRead": 6144,
+            "cacheWrite": 0,
+            "reasoningEffort": null,
+            "effortSupported": null
+          }
+        ],
+        "requestComposition": {
+          "requests": 8,
+          "systemTokens": 3872,
+          "toolSchemaTokens": 22664,
+          "toolCount": 160,
+          "historyTokens": 4995,
+          "toolResultTokens": 8980,
+          "taskTokens": 1624,
+          "imageTokens": 0
+        },
+        "durationMs": 11794,
+        "endReason": "final",
+        "failure": null,
+        "explorationCallsBeforeFirstEdit": 0,
+        "failedEdits": 0,
+        "guardViolations": 0,
+        "continuationCacheHitRate": null,
+        "verifyOutputTokens": 0,
+        "methodActivations": {},
+        "preWriteRefusals": 0,
+        "syntaxBrokenWrites": 0,
+        "servedBy": [
+          {
+            "providerId": "klio",
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requests": 9
+          }
+        ],
+        "effectiveConfig": {
+          "experiments": [
+            "loop-guard",
+            "delta-read",
+            "lazy-tools",
+            "mask-batches",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "experimentsAll": [
+            "bash-filter",
+            "loop-guard",
+            "lazy-tools",
+            "agent-compact-tools",
+            "delta-read",
+            "mask-batches",
+            "lazy-threshold",
+            "patch-syntax-check",
+            "ttl-continuation",
+            "script-tools"
+          ],
+          "contextMode": "quality",
+          "persistMode": false,
+          "reasoningEffort": null,
+          "maxIterations": 30,
+          "hooks": [],
+          "codeIndexTools": [
+            "code_outline",
+            "code_refs",
+            "code_search",
+            "code_symbol",
+            "repo_map"
+          ]
+        },
+        "unknownToolCalls": {
+          "count": 0,
+          "names": {}
+        },
+        "censored": false,
+        "iterationLimit": null,
+        "doneEvent": {
+          "status": "idle",
+          "turnOutcome": "completed",
+          "stopped": false,
+          "goalStatus": "partial",
+          "endReason": null
+        },
+        "transientErrors": [],
+        "turnKinds": {
+          "user": 1
+        },
+        "truncated": false,
+        "streamsWithoutDone": 0,
+        "benchDeadlineHit": false,
+        "eventsIncomplete": false,
+        "engineRequests": 8,
+        "missingMetrics": [
+          "cost",
+          "apiErrors",
+          "autoRetries",
+          "weighted_input_cost",
+          "repeat_actions_per_compaction",
+          "failure",
+          "continuationCacheHitRate",
+          "iterationLimit"
+        ]
+      },
+      "timedOut": false,
+      "failureClass": "ok",
+      "configMismatch": null,
+      "censored": false,
+      "verifyCode": 0,
+      "verifyTail": "",
+      "adapterCode": 0
+    }
+  ],
+  "stoppedEarly": {
+    "reason": "activation-missing",
+    "atTask": "aggregate-3",
+    "atRep": 0,
+    "detail": "10 измеренных прогонов руки B без срабатывания script-tools — методика не срабатывает на этих задачах"
+  },
+  "provider": {
+    "id": "klio",
+    "supportsCache": false,
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "tariffNote": "klio: $0.036 in / $0.50 out per 1M, кэша промпта нет"
+  },
+  "seed": 9507,
+  "servedByMismatches": 0,
+  "mismatchExamples": [],
+  "aaCalibration": null
+}

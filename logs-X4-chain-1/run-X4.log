@@ -1,0 +1,34 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X4/X4.runs.json) — запуск с нуля
+{"experiment":"X4","task":"aggregate-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-6","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-6","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-5","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-5","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X4","task":"aggregate-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X4",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "activation-missing",
+    "atTask": "aggregate-3",
+    "atRep": 0,
+    "detail": "10 измеренных прогонов руки B без срабатывания script-tools — методика не срабатывает на этих задачах"
+  }
+}
+Внимание: не найдены строки/блоки для: X4 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X4/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X4

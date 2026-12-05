@@ -1,0 +1,1156 @@
+
+> my-project@0.1.0 start /home/runner/work/test/test
+> next start -H 127.0.0.1
+
+▲ Next.js 16.3.3
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 99ms
+✓ Running next.config.mjs took 13ms
+[mcp-hub] delegate: бейджи синхронизированы с .mcp-hub/badges.json (из файла 21, дописано 0)
+[caps] models.dev: 2026-12-05T18:12:42.890Z, sha256=f48e4b3560c3c979d166c12549b6a83b7771cc875c0bfffb04a78a6f4dd21e56
+[mcp-hub] Запуск MCP-хаба: 9 серверов в конфигурации
+[mcp-hub] Отслеживание конфигурации включено: /home/runner/work/test/test/mcp-servers.json
+[mcp-hub] Ленивый старт включён: 2 серверов будут подключены при первом вызове инструмента
+[mcp-hub] delegate: вручную сняты локальные блокировки klio: подключений 0. Серверные ограничения не изменены.
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-v1l90I): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2766 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":2766,"growth":48000,"deficit":0,"free":854514,"maxOutputTokens":32768,"requestBytes":13126,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[caps] klio/deepseek/deepseek-v4.1-flash-1017: promptCache.mode unknown → automatic (usage)
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3332,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-v1l90I
+[mcp-hub] code_outline: /tmp/mcp-ab-v1l90I → 720 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5217 T=452640 R=260640 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08,"inputLimit":905280,"estimatedInput":5217,"growth":48000,"deficit":0,"free":852063,"maxOutputTokens":32768,"requestBytes":18639,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[caps] klio/deepseek/deepseek-v4.1-flash-1017: reasoning.roundTrip unknown → reasoning-content (response)
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5385,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && cat package.json && echo '--- shard-00 ---' && cat shard-00.mjs && echo '--- all md5 ---' && md
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && head -40 trace-00.log && echo '...' && wc -l trace-00.log && tail -20 trace-00.log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8285 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":8285,"growth":48000,"deficit":0,"free":847192,"maxOutputTokens":32768,"requestBytes":26483,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8294,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && head -8 trace-00.log | cat -A | head -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9792 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":9792,"growth":48000,"deficit":0,"free":845685,"maxOutputTokens":32768,"requestBytes":30798,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9292,"cacheReadInputTokens":7936,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && awk '/^--- начало stdout ---$/{f=1;next} /^--- конец stdout ---$/{f=0} f' trace-00.log | wc -l;
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && cat > /tmp/an.mjs <<'EOF'
+import fs from 'node:fs';
+const agg = {ttls:{}, levels:{}, keysMissin
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11846 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":11846,"growth":48000,"deficit":0,"free":843631,"maxOutputTokens":32768,"requestBytes":38250,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":11767,"cacheReadInputTokens":8960,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && cat > /tmp/an2.mjs <<'EOF'
+import fs from 'node:fs';
+const all = {};
+for (let i=0;i<30;i++){
+  
+[mcp-hub] [context] event=decision owner=local reason=none estimate=14466 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":14466,"growth":48000,"deficit":0,"free":841011,"maxOutputTokens":32768,"requestBytes":46789,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":14558,"cacheReadInputTokens":8960,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && cat > /tmp/an3.mjs <<'EOF'
+import fs from 'node:fs';
+const out=[];
+function calc(r){ const inpu
+[mcp-hub] [context] event=decision owner=local reason=none estimate=18429 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":18429,"growth":48000,"deficit":0,"free":837048,"maxOutputTokens":32768,"requestBytes":55349,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":17520,"cacheReadInputTokens":11264,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && node --version && git log --oneline -3 && git status --porcelain
+[mcp-hub] [context] event=decision owner=local reason=none estimate=21369 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":21369,"growth":48000,"deficit":0,"free":834108,"maxOutputTokens":32768,"requestBytes":60101,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":18696,"cacheReadInputTokens":14080,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=20814 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":20814,"growth":48000,"deficit":0,"free":834663,"maxOutputTokens":32768,"requestBytes":61562,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":18969,"cacheReadInputTokens":17152,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=20446 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":20446,"growth":48000,"deficit":0,"free":835031,"maxOutputTokens":32768,"requestBytes":64654,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":19678,"cacheReadInputTokens":17920,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] write_file: инструмент вернул ошибку — Parent directory does not exist: /tmp/mcp-ab-v1l90I/test
+[mcp-hub] [context] event=decision owner=local reason=none estimate=21996 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":21996,"growth":48000,"deficit":0,"free":833481,"maxOutputTokens":32768,"requestBytes":69383,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":21198,"cacheReadInputTokens":18176,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: create_directory
+[mcp-hub] [context] event=decision owner=local reason=none estimate=21280 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":21280,"growth":48000,"deficit":0,"free":834197,"maxOutputTokens":32768,"requestBytes":69762,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":21298,"cacheReadInputTokens":18688,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=22275 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":22275,"growth":48000,"deficit":0,"free":833202,"maxOutputTokens":32768,"requestBytes":74775,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":22879,"cacheReadInputTokens":20224,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && node --test test/shard-00.test.mjs 2>&1 | tail -15
+[mcp-hub] [context] event=decision owner=local reason=none estimate=23003 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":23003,"growth":48000,"deficit":0,"free":832474,"maxOutputTokens":32768,"requestBytes":76166,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":23257,"cacheReadInputTokens":20224,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && for i in $(seq -w 1 29); do cp shard-00.mjs shard-$i.mjs; sed "s|shard-00.mjs|shard-$i.mjs|; s|
+[mcp-hub] [context] event=decision owner=local reason=none estimate=23596 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":23596,"growth":48000,"deficit":0,"free":831881,"maxOutputTokens":32768,"requestBytes":78907,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":23994,"cacheReadInputTokens":21760,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && node --test test/ 2>&1 | tail -12
+[mcp-hub] [context] event=decision owner=local reason=none estimate=24153 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":24153,"growth":48000,"deficit":0,"free":831324,"maxOutputTokens":32768,"requestBytes":80860,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":24449,"cacheReadInputTokens":22272,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && node --test test/*.test.mjs 2>&1 | tail -10
+[mcp-hub] [context] event=decision owner=local reason=none estimate=24587 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":24587,"growth":48000,"deficit":0,"free":830890,"maxOutputTokens":32768,"requestBytes":81656,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub:filesystem] Замер памяти завершён: 264 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 284 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":24686,"cacheReadInputTokens":23040,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && cat > /tmp/verify.mjs <<'EOF'
+const mods = [];
+for (let i=0;i<30;i++){
+  const p = `/tmp/mcp-ab
+[mcp-hub] [context] event=decision owner=local reason=none estimate=26397 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":26397,"growth":48000,"deficit":0,"free":829080,"maxOutputTokens":32768,"requestBytes":88564,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":26776,"cacheReadInputTokens":23296,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-v1l90I && git status --porcelain | grep -Ev '^\?\? test/$' | head -40 && echo '--- logs/package untouched
+[mcp-hub] [context] event=decision owner=local reason=none estimate=27503 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":27503,"growth":48000,"deficit":0,"free":827974,"maxOutputTokens":32768,"requestBytes":92181,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":27844,"cacheReadInputTokens":23552,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=27994 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":27994,"growth":48000,"deficit":0,"free":827483,"maxOutputTokens":32768,"requestBytes":93598,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":28128,"cacheReadInputTokens":25856,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-XXyDAz): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2178 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2178,"growth":48000,"deficit":0,"free":853299,"maxOutputTokens":32768,"requestBytes":13450,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3409,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-XXyDAz
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3924 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":3924,"growth":48000,"deficit":0,"free":851553,"maxOutputTokens":32768,"requestBytes":20297,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5627,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6247 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":6247,"growth":48000,"deficit":0,"free":849230,"maxOutputTokens":32768,"requestBytes":30936,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8791,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && md5sum shard-*.mjs | awk '{print $1}' | sort -u | wc -l && for f in trace-*.log; do echo -n "$f
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && git log --oneline | head -20 && git status --short
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9198 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":9198,"growth":48000,"deficit":0,"free":846279,"maxOutputTokens":32768,"requestBytes":34029,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10079,"cacheReadInputTokens":8448,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && cat > /tmp/an.mjs <<'EOF'
+import fs from 'fs';
+for (let i=0;i<30;i++){
+  const n=String(i).padS
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12128 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":12128,"growth":48000,"deficit":0,"free":843349,"maxOutputTokens":32768,"requestBytes":39789,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":12196,"cacheReadInputTokens":9728,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && node -v && cat > /tmp/an2.mjs <<'EOF'
+import fs from 'fs';
+for (let i=0;i<30;i++){
+  const n=St
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13548 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":13548,"growth":48000,"deficit":0,"free":841929,"maxOutputTokens":32768,"requestBytes":43199,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":13454,"cacheReadInputTokens":12032,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=15424 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":15424,"growth":48000,"deficit":0,"free":840053,"maxOutputTokens":32768,"requestBytes":47329,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":14423,"cacheReadInputTokens":12032,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=16296 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":16296,"growth":48000,"deficit":0,"free":839181,"maxOutputTokens":32768,"requestBytes":53622,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":16069,"cacheReadInputTokens":13056,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && node shard-00.mjs && node -e "
+import('./shard-00.mjs').then(async m=>{
+const fs=await import('
+[mcp-hub] [context] event=decision owner=local reason=none estimate=17208 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":17208,"growth":48000,"deficit":0,"free":838269,"maxOutputTokens":32768,"requestBytes":55259,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":16559,"cacheReadInputTokens":13824,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-XXyDAz/shard-00.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=16627 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":16627,"growth":48000,"deficit":0,"free":838850,"maxOutputTokens":32768,"requestBytes":56654,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":16926,"cacheReadInputTokens":15360,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && node shard-00.mjs && node -e "import('./shard-00.mjs').then(m=>console.log('import без тестов O
+[mcp-hub] [context] event=decision owner=local reason=none estimate=17215 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":17215,"growth":48000,"deficit":0,"free":838262,"maxOutputTokens":32768,"requestBytes":57683,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":17251,"cacheReadInputTokens":15872,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && cat > /tmp/gen.mjs <<'GEN'
+import fs from 'fs';
+const base = fs.readFileSync('shard-00.mjs', 'u
+[mcp-hub] [context] event=decision owner=local reason=none estimate=19382 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":19382,"growth":48000,"deficit":0,"free":836095,"maxOutputTokens":32768,"requestBytes":67416,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":20044,"cacheReadInputTokens":16128,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && echo "== git status ==" && git status --short && echo "== package.json ==" && cat package.json 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=20552 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":20552,"growth":48000,"deficit":0,"free":834925,"maxOutputTokens":32768,"requestBytes":70050,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":20755,"cacheReadInputTokens":16640,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=21087 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":21087,"growth":48000,"deficit":0,"free":834390,"maxOutputTokens":32768,"requestBytes":72815,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":21319,"cacheReadInputTokens":19200,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && cat > /tmp/verify.mjs <<'VER'
+import fs from 'fs';
+
+const ref = (rows) => rows.reduce((a, r) =>
+[mcp-hub] [context] event=decision owner=local reason=none estimate=23539 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":23539,"growth":48000,"deficit":0,"free":831938,"maxOutputTokens":32768,"requestBytes":80626,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":23877,"cacheReadInputTokens":19968,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && sed -i 's|await import(`./shard-${name}.mjs`)|await import(`/tmp/mcp-ab-XXyDAz/shard-${name}.mj
+[mcp-hub] [context] event=decision owner=local reason=none estimate=24118 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":24118,"growth":48000,"deficit":0,"free":831359,"maxOutputTokens":32768,"requestBytes":82709,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":24684,"cacheReadInputTokens":20480,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && echo "== размеры/строки ==" && wc -l shard-*.mjs | tail -3 && echo "== экспорт evaluate во всех
+[mcp-hub] [context] event=decision owner=local reason=none estimate=26077 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":26077,"growth":48000,"deficit":0,"free":829400,"maxOutputTokens":32768,"requestBytes":87761,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":26029,"cacheReadInputTokens":23040,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=29343 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":29343,"growth":48000,"deficit":0,"free":826134,"maxOutputTokens":32768,"requestBytes":98179,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":29240,"cacheReadInputTokens":24064,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && git diff --stat | tail -3 && node /tmp/verify.mjs | tail -2 && for f in shard-*.mjs; do node "$
+[mcp-hub] [context] event=decision owner=local reason=none estimate=30561 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":30561,"growth":48000,"deficit":0,"free":824916,"maxOutputTokens":32768,"requestBytes":102680,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":30593,"cacheReadInputTokens":25344,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-XXyDAz && echo "== различия между модулями только в seed/номере ==" && for f in shard-0[1-9].mjs shard-[1
+[mcp-hub] [context] event=decision owner=local reason=none estimate=31310 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":31310,"growth":48000,"deficit":0,"free":824167,"maxOutputTokens":32768,"requestBytes":106158,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":31536,"cacheReadInputTokens":28416,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=31834 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":31834,"growth":48000,"deficit":0,"free":823643,"maxOutputTokens":32768,"requestBytes":107513,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub:filesystem] Замер памяти завершён: 263 МБ (пик по дереву процессов)
+[mcp-hub:chrome-devtools] Замер памяти завершён: 261 МБ (пик по дереву процессов)
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":31821,"cacheReadInputTokens":29952,"stages":[]}
+[mcp-hub] delegate: вручную сняты локальные блокировки klio: подключений 11. Серверные ограничения не изменены.
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-C3iPQh): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2866 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":2866,"growth":48000,"deficit":0,"free":852611,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3295,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-C3iPQh && echo "---" && ls -la /tmp/mcp-ab-C3iPQh/data/sales | head -40
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-C3iPQh/package.json 2>/dev/null; echo "---"; ls /tmp/mcp-ab-C3iPQh/data/sales | wc -l
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3754 T=451738 R=259738 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.08183146614710181,"inputLimit":903477,"estimatedInput":3754,"growth":48000,"deficit":0,"free":851723,"maxOutputTokens":32768,"requestBytes":15776,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4404,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: head -c 600 /tmp/mcp-ab-C3iPQh/data/sales/central-q1.json; echo; echo "---"; git -C /tmp/mcp-ab-C3iPQh status --short
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4644 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":4644,"growth":48000,"deficit":0,"free":839965,"maxOutputTokens":32768,"requestBytes":17099,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4839,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cat > /tmp/calc.mjs <<'EOF'
+import fs from 'node:fs';
+const dir = '/tmp/mcp-ab-C3iPQh/data/sales';
+const rev = {}, qtyBy
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5646 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":5646,"growth":48000,"deficit":0,"free":838963,"maxOutputTokens":32768,"requestBytes":20021,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5792,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-C3iPQh && node -e '
+const fs=require("node:fs");
+const dir="data/sales";
+const acc={};
+for(const f of fs.
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6223 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6223,"growth":48000,"deficit":0,"free":838386,"maxOutputTokens":32768,"requestBytes":21264,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6197,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6348 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6348,"growth":48000,"deficit":0,"free":838261,"maxOutputTokens":32768,"requestBytes":22528,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6491,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-C3iPQh && git status --short && echo "--- root:" && ls -A && echo "--- valid:" && node -e 'const s=requir
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6859 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6859,"growth":48000,"deficit":0,"free":837750,"maxOutputTokens":32768,"requestBytes":23723,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6813,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-iTSfoL): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3612 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3612,"growth":48000,"deficit":0,"free":840997,"maxOutputTokens":32768,"requestBytes":13066,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3612 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3612,"growth":48000,"deficit":0,"free":840997,"maxOutputTokens":32768,"requestBytes":13066,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3371,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-iTSfoL && ls -la /tmp/mcp-ab-iTSfoL/data/sales | head -40
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3925 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3925,"growth":48000,"deficit":0,"free":840684,"maxOutputTokens":32768,"requestBytes":16717,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4519,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-iTSfoL/package.json; echo '---'; head -c 600 /tmp/mcp-ab-iTSfoL/data/sales/central-q1.json; echo; echo '
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5311 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":5311,"growth":48000,"deficit":0,"free":839298,"maxOutputTokens":32768,"requestBytes":19418,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5385,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-iTSfoL && node -e "
+const fs=require('fs');
+const files=fs.readdirSync('data/sales').filter(f=>f.endsWith
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6113 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6113,"growth":48000,"deficit":0,"free":838496,"maxOutputTokens":32768,"requestBytes":22068,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6243,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6358 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6358,"growth":48000,"deficit":0,"free":838251,"maxOutputTokens":32768,"requestBytes":22773,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6377,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-iTSfoL && git status --porcelain && echo '--- independent check (python)' && python3 -c "
+import json,glo
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7103 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":7103,"growth":48000,"deficit":0,"free":837506,"maxOutputTokens":32768,"requestBytes":25578,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7174,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-iTSfoL && cat summary.json && echo '--- files changed:' && git status --porcelain
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7345 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":7345,"growth":48000,"deficit":0,"free":837264,"maxOutputTokens":32768,"requestBytes":26391,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7401,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7516 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":7516,"growth":48000,"deficit":0,"free":837093,"maxOutputTokens":32768,"requestBytes":27157,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7553,"cacheReadInputTokens":7168,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-xDUBFh): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3612 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3612,"growth":48000,"deficit":0,"free":840997,"maxOutputTokens":32768,"requestBytes":13066,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3372,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-xDUBFh && echo "---" && ls -la /tmp/mcp-ab-xDUBFh/data/sales | head -40
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3977 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3977,"growth":48000,"deficit":0,"free":840632,"maxOutputTokens":32768,"requestBytes":17034,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4608,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-xDUBFh/package.json; echo "---"; head -c 600 /tmp/mcp-ab-xDUBFh/data/sales/central-q1.json; echo; echo "
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4843 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":4843,"growth":48000,"deficit":0,"free":839766,"maxOutputTokens":32768,"requestBytes":18555,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5095,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-xDUBFh && node --input-type=module -e '
+import fs from "node:fs";
+const dir = "data/sales";
+const files =
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5876 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":5876,"growth":48000,"deficit":0,"free":838733,"maxOutputTokens":32768,"requestBytes":22393,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6174,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-xDUBFh && cat summary.json && echo "--- git status ---" && git status --porcelain && echo "--- files ---"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6422 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6422,"growth":48000,"deficit":0,"free":838187,"maxOutputTokens":32768,"requestBytes":23638,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6566,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-xDUBFh && python3 - <<'EOF'
+import json,glob,collections,os
+rev=collections.Counter(); q=collections.Coun
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7183 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":7183,"growth":48000,"deficit":0,"free":837426,"maxOutputTokens":32768,"requestBytes":26224,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7341,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7997 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":7997,"growth":48000,"deficit":0,"free":836612,"maxOutputTokens":32768,"requestBytes":29230,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8027,"cacheReadInputTokens":7168,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8226 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":8226,"growth":48000,"deficit":0,"free":836383,"maxOutputTokens":32768,"requestBytes":30141,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8217,"cacheReadInputTokens":7680,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-xDUBFh && node -e "JSON.parse(require('fs').readFileSync('summary.json','utf8')); console.log('summary.js
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8481 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":8481,"growth":48000,"deficit":0,"free":836128,"maxOutputTokens":32768,"requestBytes":31516,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8561,"cacheReadInputTokens":7680,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8711 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":8711,"growth":48000,"deficit":0,"free":835898,"maxOutputTokens":32768,"requestBytes":32440,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8754,"cacheReadInputTokens":8192,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-LEJcBn): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2885 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":2885,"growth":48000,"deficit":0,"free":841724,"maxOutputTokens":32768,"requestBytes":12742,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3295,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la; echo "---"; ls -la data/sales/ | head -40; echo "---"; cat package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3960 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3960,"growth":48000,"deficit":0,"free":840649,"maxOutputTokens":32768,"requestBytes":17107,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4595,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-LEJcBn && head -c 600 data/sales/central-q1.json; echo; echo "---"; node -e "
+const fs=require('fs');
+con
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5421 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":5421,"growth":48000,"deficit":0,"free":839188,"maxOutputTokens":32768,"requestBytes":20071,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5510,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-LEJcBn && node -e "
+const fs=require('fs');
+const files=fs.readdirSync('data/sales').sort();
+let minq=1e9
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6120 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6120,"growth":48000,"deficit":0,"free":838489,"maxOutputTokens":32768,"requestBytes":22222,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6119,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-LEJcBn && node -e "
+const fs=require('fs');
+const files=fs.readdirSync('data/sales').filter(f=>f.endsWith
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6928 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":6928,"growth":48000,"deficit":0,"free":837681,"maxOutputTokens":32768,"requestBytes":26073,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7250,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-LEJcBn && node -e "
+const fs=require('fs');
+// независимый пересчёт: через shell-подобный reduce без Map,
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8244 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":8244,"growth":48000,"deficit":0,"free":836365,"maxOutputTokens":32768,"requestBytes":30668,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8510,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9245 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":9245,"growth":48000,"deficit":0,"free":835364,"maxOutputTokens":32768,"requestBytes":33766,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9234,"cacheReadInputTokens":8192,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-WNbyoY): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2889 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":2889,"growth":48000,"deficit":0,"free":841720,"maxOutputTokens":32768,"requestBytes":12763,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3298,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] code_outline: /tmp/mcp-ab-WNbyoY → 230 символов
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-WNbyoY && ls /tmp/mcp-ab-WNbyoY/logs | head -30
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3648 T=446304 R=254304 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.09287646528403967,"inputLimit":892609,"estimatedInput":3648,"growth":48000,"deficit":0,"free":840961,"maxOutputTokens":32768,"requestBytes":15076,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3967,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-WNbyoY/package.json; echo '---'; head -5 /tmp/mcp-ab-WNbyoY/logs/node-a-mon.log; echo '---'; wc -l /tmp/
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4147 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4147,"growth":48000,"deficit":0,"free":813842,"maxOutputTokens":32768,"requestBytes":16163,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4325,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-WNbyoY/logs && awk '{print $2}' *.log | sort | uniq -c; echo '--- NF check ---'; awk 'NF!=5 {print FILENA
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4746 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4746,"growth":48000,"deficit":0,"free":813243,"maxOutputTokens":32768,"requestBytes":18696,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4989,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-WNbyoY && python3 - <<'EOF'
+import glob, os, json, collections
+byCode=collections.Counter(); byNode=colle
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5487 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5487,"growth":48000,"deficit":0,"free":812502,"maxOutputTokens":32768,"requestBytes":20281,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5493,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-WNbyoY && python3 - <<'EOF'
+import glob, os, json, collections
+byCode=collections.Counter(); byNode=colle
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6165 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6165,"growth":48000,"deficit":0,"free":811824,"maxOutputTokens":32768,"requestBytes":22423,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6157,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6277 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6277,"growth":48000,"deficit":0,"free":811712,"maxOutputTokens":32768,"requestBytes":23162,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6302,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-WNbyoY && python3 -c "import json;d=json.load(open('errors.json'));print(list(d), sum(d['errorsByCode'].v
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6575 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6575,"growth":48000,"deficit":0,"free":811414,"maxOutputTokens":32768,"requestBytes":23972,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6528,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6655 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6655,"growth":48000,"deficit":0,"free":811334,"maxOutputTokens":32768,"requestBytes":24759,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6688,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6833 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6833,"growth":48000,"deficit":0,"free":811156,"maxOutputTokens":32768,"requestBytes":25558,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6850,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-pv4VB9): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3617 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3617,"growth":48000,"deficit":0,"free":814372,"maxOutputTokens":32768,"requestBytes":13087,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3375,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-pv4VB9 && ls /tmp/mcp-ab-pv4VB9/logs | head -30 && ls /tmp/mcp-ab-pv4VB9/logs | wc -l
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-pv4VB9/package.json; head -5 /tmp/mcp-ab-pv4VB9/logs/*.log | head -40
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4242 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4242,"growth":48000,"deficit":0,"free":813747,"maxOutputTokens":32768,"requestBytes":16585,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4574,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-pv4VB9 && cat logs/*.log | awk '{print $2, $3}' | sort | uniq -c | head -20; echo ---; grep -hE '^[^ ]+ [
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5137 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5137,"growth":48000,"deficit":0,"free":812852,"maxOutputTokens":32768,"requestBytes":20238,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5568,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-pv4VB9 && node -e '
+const fs=require("fs");
+const byCode={},byNode={};
+for(const f of fs.readdirSync("log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6322 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6322,"growth":48000,"deficit":0,"free":811667,"maxOutputTokens":32768,"requestBytes":23599,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6502,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] batch_call: 2 шаг(ов), режим parallel
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-pv4VB9 && awk '$2=="ERROR"{c[$3]++; n=split(FILENAME,p,"-"); node=p[1]"-"p[2]; b[node]++} END{for(k in c)
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-pv4VB9 && cat errors.json && node -e 'JSON.parse(require("fs").readFileSync("errors.json"));console.log("
+[mcp-hub] batch_call: все 2 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6842 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6842,"growth":48000,"deficit":0,"free":811147,"maxOutputTokens":32768,"requestBytes":25858,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7267,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7835 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7835,"growth":48000,"deficit":0,"free":810154,"maxOutputTokens":32768,"requestBytes":28441,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7884,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-pv4VB9 && ls -a && git status --porcelain
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8176 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8176,"growth":48000,"deficit":0,"free":809813,"maxOutputTokens":32768,"requestBytes":29883,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8204,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8390 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8390,"growth":48000,"deficit":0,"free":809599,"maxOutputTokens":32768,"requestBytes":30861,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8399,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-kn860c): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3678 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3678,"growth":48000,"deficit":0,"free":814311,"maxOutputTokens":32768,"requestBytes":13178,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3397,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-kn860c && echo "---" && ls /tmp/mcp-ab-kn860c/services | head -50 && echo "---" && ls /tmp/mcp-ab-kn8
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Ошибка вызова read_file_range: Файл не существует: /tmp/mcp-ab-kn860c/services/adservice/service.json
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3667 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3667,"growth":48000,"deficit":0,"free":814322,"maxOutputTokens":32768,"requestBytes":14692,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3902,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-kn860c && cat package.json && echo "---" && find . -path ./.git -prune -o -type f -print && echo "---" &&
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4262 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4262,"growth":48000,"deficit":0,"free":813727,"maxOutputTokens":32768,"requestBytes":16779,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4522,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-kn860c && node -e '
+const fs=require("fs"),p=require("path");
+const dir=fs.readdirSync("services");
+const
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5539 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5539,"growth":48000,"deficit":0,"free":812450,"maxOutputTokens":32768,"requestBytes":20402,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5640,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-kn860c && git status --porcelain && echo "---" && node -e 'const r=require("./report.json");console.log("
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5970 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5970,"growth":48000,"deficit":0,"free":812019,"maxOutputTokens":32768,"requestBytes":21474,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5940,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-lGImWB): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2950 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2950,"growth":48000,"deficit":0,"free":815039,"maxOutputTokens":32768,"requestBytes":12854,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3320,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] batch_call: 1 шаг(ов), режим sequential
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-lGImWB && ls /tmp/mcp-ab-lGImWB/services | head -40 && cat /tmp/mcp-ab-lGImWB/package.json 2>/dev/nul
+[mcp-hub] batch_call: все 1 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3543 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3543,"growth":48000,"deficit":0,"free":814446,"maxOutputTokens":32768,"requestBytes":14153,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3799,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-lGImWB && cat services/svc-01/service.json && echo '---' && ls services/svc-01 && find services -type f |
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3950 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":3950,"growth":48000,"deficit":0,"free":769761,"maxOutputTokens":32768,"requestBytes":14973,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4044,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-lGImWB && node -e '
+const fs=require("fs");
+const dirs=fs.readdirSync("services");
+const S=[];
+for(const 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5196 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":5196,"growth":48000,"deficit":0,"free":768515,"maxOutputTokens":32768,"requestBytes":18146,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5203,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6079 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":6079,"growth":48000,"deficit":0,"free":767632,"maxOutputTokens":32768,"requestBytes":19562,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5494,"cacheReadInputTokens":4864,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5979 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":5979,"growth":48000,"deficit":0,"free":767732,"maxOutputTokens":32768,"requestBytes":20430,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5670,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-lGImWB && node -e '
+const fs=require("fs");
+const S=fs.readdirSync("services").map(d=>JSON.parse(fs.readF
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7102 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":7102,"growth":48000,"deficit":0,"free":766609,"maxOutputTokens":32768,"requestBytes":23958,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6766,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6912 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":6912,"growth":48000,"deficit":0,"free":766799,"maxOutputTokens":32768,"requestBytes":24747,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6930,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-lGImWB && node -e '
+const fs=require("fs");
+const S=fs.readdirSync("services").map(d=>JSON.parse(fs.readF
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7709 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":7709,"growth":48000,"deficit":0,"free":766002,"maxOutputTokens":32768,"requestBytes":27734,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7742,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7873 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":7873,"growth":48000,"deficit":0,"free":765838,"maxOutputTokens":32768,"requestBytes":28536,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7909,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-QoZRLn): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2896 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":2896,"growth":48000,"deficit":0,"free":770815,"maxOutputTokens":32768,"requestBytes":12740,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3268,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-QoZRLn
+[mcp-hub] code_outline: /tmp/mcp-ab-QoZRLn → 156 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3470 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":3470,"growth":48000,"deficit":0,"free":770241,"maxOutputTokens":32768,"requestBytes":14044,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3658,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && wc -l events.log && head -c 600 events.log && echo "---- TAIL ----" && tail -c 600 events.log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4331 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":4331,"growth":48000,"deficit":0,"free":769380,"maxOutputTokens":32768,"requestBytes":17792,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4632,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && echo "== пустые строки ==" && grep -c '^[[:space:]]*$' events.log; echo "== всего ==" && wc -l 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5266 T=410855 R=218855 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.1649269311064718,"inputLimit":821711,"estimatedInput":5266,"growth":48000,"deficit":0,"free":768445,"maxOutputTokens":32768,"requestBytes":21125,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5389,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && node -e '
+const fs=require("fs");
+const txt=fs.readFileSync("events.log","utf8");
+const lines=t
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6139 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6139,"growth":48000,"deficit":0,"free":811850,"maxOutputTokens":32768,"requestBytes":23869,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6142,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6417 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6417,"growth":48000,"deficit":0,"free":811572,"maxOutputTokens":32768,"requestBytes":24569,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6305,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && md5sum engine.mjs source.mjs && echo '--- engine.mjs ---' && cat -A engine.mjs | head -5 && ech
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6663 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6663,"growth":48000,"deficit":0,"free":811326,"maxOutputTokens":32768,"requestBytes":25471,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6582,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7384 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7384,"growth":48000,"deficit":0,"free":810605,"maxOutputTokens":32768,"requestBytes":28659,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7333,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7764 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7764,"growth":48000,"deficit":0,"free":810225,"maxOutputTokens":32768,"requestBytes":31575,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7904,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && node -e '
+import("./engine.mjs").then(async ({summarizeLog})=>{
+  const fs=await import("node:f
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8959 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8959,"growth":48000,"deficit":0,"free":809030,"maxOutputTokens":32768,"requestBytes":35922,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9019,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9682 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9682,"growth":48000,"deficit":0,"free":808307,"maxOutputTokens":32768,"requestBytes":38602,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9668,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && git status --porcelain && echo "--- package.json ---" && cat package.json && echo "--- log md5 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10032 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10032,"growth":48000,"deficit":0,"free":807957,"maxOutputTokens":32768,"requestBytes":39836,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10000,"cacheReadInputTokens":8448,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10247 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10247,"growth":48000,"deficit":0,"free":807742,"maxOutputTokens":32768,"requestBytes":40900,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10216,"cacheReadInputTokens":9216,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-QoZRLn && md5sum engine.mjs source.mjs && wc -l engine.mjs source.mjs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10406 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10406,"growth":48000,"deficit":0,"free":807583,"maxOutputTokens":32768,"requestBytes":41560,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10430,"cacheReadInputTokens":9472,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-4yNaFm): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3620 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3620,"growth":48000,"deficit":0,"free":814369,"maxOutputTokens":32768,"requestBytes":13064,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3346,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-4yNaFm
+[mcp-hub] code_outline: /tmp/mcp-ab-4yNaFm → 156 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3548 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3548,"growth":48000,"deficit":0,"free":814441,"maxOutputTokens":32768,"requestBytes":14309,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3715,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && head -5 events.log && echo ---- && tail -5 events.log && echo ---- && wc -l events.log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4297 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4297,"growth":48000,"deficit":0,"free":813692,"maxOutputTokens":32768,"requestBytes":17437,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4502,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4876 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4876,"growth":48000,"deficit":0,"free":813113,"maxOutputTokens":32768,"requestBytes":19423,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4928,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && node -e "
+const fs=require('fs');
+const lines=fs.readFileSync('events.log','utf8').split('\n');
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5907 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5907,"growth":48000,"deficit":0,"free":812082,"maxOutputTokens":32768,"requestBytes":22691,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5988,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6659 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6659,"growth":48000,"deficit":0,"free":811330,"maxOutputTokens":32768,"requestBytes":23272,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6130,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6394 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6394,"growth":48000,"deficit":0,"free":811595,"maxOutputTokens":32768,"requestBytes":24297,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6337,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && git log --oneline -5 --stat && ls -R . | head -30
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6816 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6816,"growth":48000,"deficit":0,"free":811173,"maxOutputTokens":32768,"requestBytes":25071,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6555,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-4yNaFm/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6807 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6807,"growth":48000,"deficit":0,"free":811182,"maxOutputTokens":32768,"requestBytes":26694,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6974,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7131 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7131,"growth":48000,"deficit":0,"free":810858,"maxOutputTokens":32768,"requestBytes":27767,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7196,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && node -e "
+import('./engine.mjs').then(async ({summarizeLog})=>{
+  const fs=await import('fs');
+
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7607 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7607,"growth":48000,"deficit":0,"free":810382,"maxOutputTokens":32768,"requestBytes":29453,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7655,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8161 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8161,"growth":48000,"deficit":0,"free":809828,"maxOutputTokens":32768,"requestBytes":30834,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8002,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-4yNaFm/source.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8463 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8463,"growth":48000,"deficit":0,"free":809526,"maxOutputTokens":32768,"requestBytes":32121,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8329,"cacheReadInputTokens":7168,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8546 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8546,"growth":48000,"deficit":0,"free":809443,"maxOutputTokens":32768,"requestBytes":33242,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8566,"cacheReadInputTokens":7680,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && node -e "
+Promise.all([import('./engine.mjs'),import('./source.mjs')]).then(([e,s])=>{
+  const 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9236 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9236,"growth":48000,"deficit":0,"free":808753,"maxOutputTokens":32768,"requestBytes":35879,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9278,"cacheReadInputTokens":7936,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9567 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9567,"growth":48000,"deficit":0,"free":808422,"maxOutputTokens":32768,"requestBytes":37313,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9593,"cacheReadInputTokens":8192,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-4yNaFm && md5sum engine.mjs source.mjs events.log package.json && node -e "import('./source.mjs').then(s=
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9939 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9939,"growth":48000,"deficit":0,"free":808050,"maxOutputTokens":32768,"requestBytes":38465,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9945,"cacheReadInputTokens":8704,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10136 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10136,"growth":48000,"deficit":0,"free":807853,"maxOutputTokens":32768,"requestBytes":39647,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10200,"cacheReadInputTokens":9216,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-FgYKJI): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2914 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2914,"growth":48000,"deficit":0,"free":815075,"maxOutputTokens":32768,"requestBytes":12854,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3320,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-FgYKJI && echo "---" && ls /tmp/mcp-ab-FgYKJI/services | head -50 && echo "---" && ls /tmp/mcp-ab-FgY
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-FgYKJI/package.json 2>/dev/null; echo "---"; cat /tmp/mcp-ab-FgYKJI/services/*/service.json 2>/dev/null 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3732 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3732,"growth":48000,"deficit":0,"free":814257,"maxOutputTokens":32768,"requestBytes":15634,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4300,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FgYKJI && node -e "
+const fs=require('fs'),path=require('path');
+const dirs=fs.readdirSync('services').so
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5302 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5302,"growth":48000,"deficit":0,"free":812687,"maxOutputTokens":32768,"requestBytes":19791,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5487,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5698 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5698,"growth":48000,"deficit":0,"free":812291,"maxOutputTokens":32768,"requestBytes":21079,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5744,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FgYKJI && cat report.json && echo "--- git status ---" && git status --porcelain && echo "--- pkg ---" &&
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6005 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6005,"growth":48000,"deficit":0,"free":811984,"maxOutputTokens":32768,"requestBytes":22873,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6271,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-FgYKJI && node -e "
+const fs=require('fs');
+const s=fs.readdirSync('services').map(d=>JSON.parse(fs.readF
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6802 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6802,"growth":48000,"deficit":0,"free":811187,"maxOutputTokens":32768,"requestBytes":24673,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6807,"cacheReadInputTokens":5888,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6913 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6913,"growth":48000,"deficit":0,"free":811076,"maxOutputTokens":32768,"requestBytes":25378,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6952,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-1da12M): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3642 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3642,"growth":48000,"deficit":0,"free":814347,"maxOutputTokens":32768,"requestBytes":13178,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3398,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-1da12M && ls /tmp/mcp-ab-1da12M/services | head -50 && ls /tmp/mcp-ab-1da12M/services | wc -l
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3765 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3765,"growth":48000,"deficit":0,"free":814224,"maxOutputTokens":32768,"requestBytes":15665,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4104,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-1da12M && cat package.json && echo "---" && cat services/svc-01/service.json && echo "---" && cat service
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4379 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4379,"growth":48000,"deficit":0,"free":813610,"maxOutputTokens":32768,"requestBytes":17546,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4587,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-1da12M && node -e '
+const fs=require("fs");
+const dirs=fs.readdirSync("services").sort();
+const rows=dirs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5951 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5951,"growth":48000,"deficit":0,"free":812038,"maxOutputTokens":32768,"requestBytes":21540,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5905,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-1da12M && node -e '
+const fs=require("fs");
+const dirs=fs.readdirSync("services").sort();
+const rows=dirs
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7100 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7100,"growth":48000,"deficit":0,"free":810889,"maxOutputTokens":32768,"requestBytes":25386,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7065,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-1da12M && node -e 'const r=require("./report.json");console.log("keys:"«скрыто»"conf
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7659 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7659,"growth":48000,"deficit":0,"free":810330,"maxOutputTokens":32768,"requestBytes":27745,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7711,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7967 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7967,"growth":48000,"deficit":0,"free":810022,"maxOutputTokens":32768,"requestBytes":29432,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8066,"cacheReadInputTokens":7424,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-yzUToy): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2850 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2850,"growth":48000,"deficit":0,"free":815139,"maxOutputTokens":32768,"requestBytes":12337,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3184,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-yzUToy && cat /tmp/mcp-ab-yzUToy/source.mjs && cat /tmp/mcp-ab-yzUToy/package.json
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3449 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3449,"growth":48000,"deficit":0,"free":814540,"maxOutputTokens":32768,"requestBytes":13312,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3493,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-yzUToy && git log --oneline -5 && git status --short && ls -R .git/../ | head -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3699 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3699,"growth":48000,"deficit":0,"free":814290,"maxOutputTokens":32768,"requestBytes":13922,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3665,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-yzUToy/source.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3941 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3941,"growth":48000,"deficit":0,"free":814048,"maxOutputTokens":32768,"requestBytes":15101,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3929,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-yzUToy && node -e '
+import("./source.mjs").then(({normalizeLabel:f})=>{
+const cases=[["  Hello World  ","
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4420 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4420,"growth":48000,"deficit":0,"free":813569,"maxOutputTokens":32768,"requestBytes":16848,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4410,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-yzUToy && node -e '
+import("./source.mjs").then(({normalizeLabel:f})=>{
+const cases=[["  Hello World  ","
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5378 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5378,"growth":48000,"deficit":0,"free":812611,"maxOutputTokens":32768,"requestBytes":19041,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5018,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-P94ZDo): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3578 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3578,"growth":48000,"deficit":0,"free":814411,"maxOutputTokens":32768,"requestBytes":12661,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3261,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la; echo ---; cat source.mjs; echo ---; cat package.json
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3512 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3512,"growth":48000,"deficit":0,"free":814477,"maxOutputTokens":32768,"requestBytes":13564,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3526,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3782 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3782,"growth":48000,"deficit":0,"free":814207,"maxOutputTokens":32768,"requestBytes":14527,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3740,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: node -e "import('./source.mjs').then(m=>{for(const v of ['  Hello World  ','a__b  c','Привет  Мир_Тест','MIXED_Case',42,
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3975 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3975,"growth":48000,"deficit":0,"free":814014,"maxOutputTokens":32768,"requestBytes":15408,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3995,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-Ei6uUf): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2928 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2928,"growth":48000,"deficit":0,"free":815061,"maxOutputTokens":32768,"requestBytes":12951,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3335,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: find /tmp/mcp-ab-Ei6uUf -type f -not -path "*/node_modules/*" -not -path "*/.git/*" | head -50 && echo "---" && cat /tmp
+[mcp-hub] code_outline: /tmp/mcp-ab-Ei6uUf → 237 символов
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3544 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3544,"growth":48000,"deficit":0,"free":814445,"maxOutputTokens":32768,"requestBytes":14424,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3768,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4136 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4136,"growth":48000,"deficit":0,"free":813853,"maxOutputTokens":32768,"requestBytes":16019,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4144,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5352 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5352,"growth":48000,"deficit":0,"free":812637,"maxOutputTokens":32768,"requestBytes":17688,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4511,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Ei6uUf/pricing.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Ei6uUf/cache.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Ei6uUf/retry.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Ei6uUf/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5588 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5588,"growth":48000,"deficit":0,"free":812401,"maxOutputTokens":32768,"requestBytes":25632,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6547,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: node --version
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6878 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6878,"growth":48000,"deficit":0,"free":811111,"maxOutputTokens":32768,"requestBytes":26950,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6852,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7113 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7113,"growth":48000,"deficit":0,"free":810876,"maxOutputTokens":32768,"requestBytes":28672,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7223,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] write_file: инструмент вернул ошибку — Parent directory does not exist: /tmp/mcp-ab-Ei6uUf/tests
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8417 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8417,"growth":48000,"deficit":0,"free":809572,"maxOutputTokens":32768,"requestBytes":36734,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9546,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: create_directory
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9605 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9605,"growth":48000,"deficit":0,"free":808384,"maxOutputTokens":32768,"requestBytes":37116,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9650,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10952 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10952,"growth":48000,"deficit":0,"free":807037,"maxOutputTokens":32768,"requestBytes":45383,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":12012,"cacheReadInputTokens":9216,"stages":[]}
+[mcp-hub] Вызов консоли: node --test tests/ 2>&1 | tail -30
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12211 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":12211,"growth":48000,"deficit":0,"free":805778,"maxOutputTokens":32768,"requestBytes":46765,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":12461,"cacheReadInputTokens":9216,"stages":[]}
+[mcp-hub] Вызов консоли: node --test "tests/*.test.mjs" 2>&1 | tail -40
+[mcp-hub] [context] event=decision owner=local reason=none estimate=12842 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":12842,"growth":48000,"deficit":0,"free":805147,"maxOutputTokens":32768,"requestBytes":49375,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":13230,"cacheReadInputTokens":11520,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-Ei6uUf/tests/modules.test.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13611 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":13611,"growth":48000,"deficit":0,"free":804378,"maxOutputTokens":32768,"requestBytes":51139,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":13721,"cacheReadInputTokens":12032,"stages":[]}
+[mcp-hub] Вызов консоли: node --test "tests/*.test.mjs" 2>&1 | tail -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=13979 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":13979,"growth":48000,"deficit":0,"free":804010,"maxOutputTokens":32768,"requestBytes":52860,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":14219,"cacheReadInputTokens":12800,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=15228 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":15228,"growth":48000,"deficit":0,"free":802761,"maxOutputTokens":32768,"requestBytes":58411,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":15571,"cacheReadInputTokens":13312,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-HE9Owv, /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-HE9Owv): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3673 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3673,"growth":48000,"deficit":0,"free":814316,"maxOutputTokens":32768,"requestBytes":13275,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3411,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: find /tmp/mcp-ab-HE9Owv -type f -not -path "*/node_modules/*" -not -path "*/.git/*" | head -100
+[mcp-hub] Вызов консоли: cat /tmp/mcp-ab-HE9Owv/package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3593 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3593,"growth":48000,"deficit":0,"free":814396,"maxOutputTokens":32768,"requestBytes":14456,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3769,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-HE9Owv && for f in pricing.mjs cache.mjs retry.mjs engine.mjs; do echo "=== $f ==="; cat -n $f; done
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4008 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4008,"growth":48000,"deficit":0,"free":813981,"maxOutputTokens":32768,"requestBytes":15420,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4038,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5506 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5506,"growth":48000,"deficit":0,"free":812483,"maxOutputTokens":32768,"requestBytes":19346,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4929,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-HE9Owv/pricing.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-HE9Owv/cache.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-HE9Owv/retry.mjs:updated
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-HE9Owv/engine.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6242 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6242,"growth":48000,"deficit":0,"free":811747,"maxOutputTokens":32768,"requestBytes":25945,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6590,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6850 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6850,"growth":48000,"deficit":0,"free":811139,"maxOutputTokens":32768,"requestBytes":27657,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6941,"cacheReadInputTokens":4352,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-HE9Owv && node -v && mkdir -p tests && ls
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7568 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7568,"growth":48000,"deficit":0,"free":810421,"maxOutputTokens":32768,"requestBytes":28201,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7100,"cacheReadInputTokens":6144,"stages":[]}
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub:filesystem] Вызов инструмента: write_file
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9129 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9129,"growth":48000,"deficit":0,"free":808860,"maxOutputTokens":32768,"requestBytes":38811,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10026,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-HE9Owv && node --test tests/ 2>&1 | tail -25
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10212 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10212,"growth":48000,"deficit":0,"free":807777,"maxOutputTokens":32768,"requestBytes":39929,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10382,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-HE9Owv && node --test "tests/*.test.mjs" 2>&1 | tail -20
+[mcp-hub] [context] event=decision owner=local reason=none estimate=10657 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":10657,"growth":48000,"deficit":0,"free":807332,"maxOutputTokens":32768,"requestBytes":41703,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":10877,"cacheReadInputTokens":9472,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=11213 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":11213,"growth":48000,"deficit":0,"free":806776,"maxOutputTokens":32768,"requestBytes":43568,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":11274,"cacheReadInputTokens":9728,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-AcYFcF, /tmp/mcp-ab-HE9Owv, /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-AcYFcF): chrome-devtools, filesystem
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3619 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3619,"growth":48000,"deficit":0,"free":814370,"maxOutputTokens":32768,"requestBytes":12937,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3314,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-AcYFcF && node run-tests.mjs; echo "EXIT=$?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4095 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4095,"growth":48000,"deficit":0,"free":813894,"maxOutputTokens":32768,"requestBytes":18878,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4804,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls /tmp/mcp-ab-AcYFcF/tests && grep -n "truncate" -A 30 /tmp/mcp-ab-AcYFcF/tests/*.mjs | head -120
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7169 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7169,"growth":48000,"deficit":0,"free":810820,"maxOutputTokens":32768,"requestBytes":27276,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7255,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-AcYFcF/lib.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7878 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7878,"growth":48000,"deficit":0,"free":810111,"maxOutputTokens":32768,"requestBytes":30004,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7842,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs 2>&1 | tail -25; echo "EXIT=${PIPESTATUS[0]}"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8271 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8271,"growth":48000,"deficit":0,"free":809718,"maxOutputTokens":32768,"requestBytes":33132,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8700,"cacheReadInputTokens":7168,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs > /tmp/out.txt 2>&1; echo "EXIT=$?"; tail -5 /tmp/out.txt
+[mcp-hub] [context] event=decision owner=local reason=none estimate=8837 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":8837,"growth":48000,"deficit":0,"free":809152,"maxOutputTokens":32768,"requestBytes":33970,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":8955,"cacheReadInputTokens":8448,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9088 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9088,"growth":48000,"deficit":0,"free":808901,"maxOutputTokens":32768,"requestBytes":34813,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9130,"cacheReadInputTokens":8704,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=9275 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":9275,"growth":48000,"deficit":0,"free":808714,"maxOutputTokens":32768,"requestBytes":35668,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":9307,"cacheReadInputTokens":8704,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-OcOjAX, /tmp/mcp-ab-AcYFcF, /tmp/mcp-ab-HE9Owv, /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-OcOjAX): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2892 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2892,"growth":48000,"deficit":0,"free":815097,"maxOutputTokens":32768,"requestBytes":12613,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3236,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] batch_call: 2 шаг(ов), режим parallel
+[mcp-hub] Вызов консоли: node run-tests.mjs
+[mcp-hub] Вызов консоли: ls -la
+[mcp-hub] batch_call: все 2 шаг(ов) выполнены
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3946 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3946,"growth":48000,"deficit":0,"free":814043,"maxOutputTokens":32768,"requestBytes":18070,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4719,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] Вызов консоли: ls tests && grep -rn "truncate" tests | head -60
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5299 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5299,"growth":48000,"deficit":0,"free":812690,"maxOutputTokens":32768,"requestBytes":20290,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5348,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] Вызов встроенного инструмента: read_file_range
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6866 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6866,"growth":48000,"deficit":0,"free":811123,"maxOutputTokens":32768,"requestBytes":25757,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6655,"cacheReadInputTokens":5120,"stages":[]}
+[mcp-hub] apply_patch: 1 файл(ов) — /tmp/mcp-ab-OcOjAX/lib.mjs:updated
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7089 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7089,"growth":48000,"deficit":0,"free":810900,"maxOutputTokens":32768,"requestBytes":27354,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6995,"cacheReadInputTokens":6400,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs > /tmp/out.txt 2>&1; echo "EXIT=$?"; tail -5 /tmp/out.txt; grep -c "×" /tmp/out.txt
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7141 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7141,"growth":48000,"deficit":0,"free":810848,"maxOutputTokens":32768,"requestBytes":28257,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7274,"cacheReadInputTokens":6656,"stages":[]}
+[mcp-hub] Вызов консоли: node run-tests.mjs > /dev/null 2>&1; echo "EXIT=$?"
+[mcp-hub] [context] event=decision owner=local reason=none estimate=7402 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":7402,"growth":48000,"deficit":0,"free":810587,"maxOutputTokens":32768,"requestBytes":28760,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":7429,"cacheReadInputTokens":6912,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-pyBlmk, /tmp/mcp-ab-OcOjAX, /tmp/mcp-ab-AcYFcF, /tmp/mcp-ab-HE9Owv, /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-pyBlmk): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=2915 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":2915,"growth":48000,"deficit":0,"free":815074,"maxOutputTokens":32768,"requestBytes":12763,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3296,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la; ls logs | head -40; ls logs | wc -l; cat package.json 2>/dev/null
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3484 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3484,"growth":48000,"deficit":0,"free":814505,"maxOutputTokens":32768,"requestBytes":14028,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3728,"cacheReadInputTokens":3072,"stages":[]}
+[mcp-hub] Вызов консоли: head -5 logs/node-a-mon.log; echo ---; wc -l logs/*.log | tail -3; echo ---; cat logs/*.log | awk '{print NF}' | sort | 
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3879 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3879,"growth":48000,"deficit":0,"free":814110,"maxOutputTokens":32768,"requestBytes":15007,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4033,"cacheReadInputTokens":3584,"stages":[]}
+[mcp-hub] Вызов консоли: node -e '
+const fs=require("fs"),p=require("path");
+const dir="logs";
+let byCode={},byNode={};
+for(const f of fs.readdir
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4675 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4675,"growth":48000,"deficit":0,"free":813314,"maxOutputTokens":32768,"requestBytes":17417,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4795,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Вызов консоли: git status --porcelain; echo ---; cat errors.json; node -e 'JSON.parse(require("fs").readFileSync("errors.json"))' && ec
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5016 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5016,"growth":48000,"deficit":0,"free":812973,"maxOutputTokens":32768,"requestBytes":18455,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5111,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] Обновлён список разрешённых директорий: /tmp/mcp-ab-y3QleY, /tmp/mcp-ab-pyBlmk, /tmp/mcp-ab-OcOjAX, /tmp/mcp-ab-AcYFcF, /tmp/mcp-ab-HE9Owv, /tmp/mcp-ab-Ei6uUf, /tmp/mcp-ab-P94ZDo, /tmp/mcp-ab-yzUToy, /tmp/mcp-ab-1da12M, /tmp/mcp-ab-FgYKJI, /tmp/mcp-ab-4yNaFm, /tmp/mcp-ab-QoZRLn, /tmp/mcp-ab-lGImWB, /tmp/mcp-ab-kn860c, /tmp/mcp-ab-pv4VB9, /tmp/mcp-ab-WNbyoY, /tmp/mcp-ab-LEJcBn, /tmp/mcp-ab-xDUBFh, /tmp/mcp-ab-iTSfoL, /tmp/mcp-ab-C3iPQh, /tmp/mcp-ab-XXyDAz, /tmp/mcp-ab-v1l90I, /tmp
+[mcp-hub] Перезапуск серверов (добавлена папка проекта агента: /tmp/mcp-ab-y3QleY): chrome-devtools, filesystem
+[mcp-hub:chrome-devtools] Подключение: npx -y chrome-devtools-mcp@latest --headless --isolated --executablePath /vercel/share/chrome/chrome/linux-151.0.7922.138/chrome-linux64/chrome {{ALLOWED_URL_PATTERNS_ARGS}}
+[mcp-hub:filesystem] Подключение: npx -y @modelcontextprotocol/server-filesystem {{ALLOWED_DIRS_ARGS}}
+[mcp-hub:filesystem] Подключено, инструментов: 16
+[mcp-hub:chrome-devtools] Подключено, инструментов: 33
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3642 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3642,"growth":48000,"deficit":0,"free":814347,"maxOutputTokens":32768,"requestBytes":13087,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":3375,"cacheReadInputTokens":0,"stages":[]}
+[mcp-hub] Вызов консоли: ls -la /tmp/mcp-ab-y3QleY && ls /tmp/mcp-ab-y3QleY/logs | head -30 && ls /tmp/mcp-ab-y3QleY/logs | wc -l
+[mcp-hub] [context] event=decision owner=local reason=none estimate=3767 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":3767,"growth":48000,"deficit":0,"free":814222,"maxOutputTokens":32768,"requestBytes":15863,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4101,"cacheReadInputTokens":3328,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-y3QleY && cat package.json && echo '---' && head -5 logs/node-a-mon.log && echo '---' && wc -l logs/*.log
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4283 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4283,"growth":48000,"deficit":0,"free":813706,"maxOutputTokens":32768,"requestBytes":16983,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4437,"cacheReadInputTokens":3840,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-y3QleY && awk '$2=="ERROR"{c[$3]++} END{for(k in c) print k, c[k]}' logs/*.log | sort && echo '=== by nod
+[mcp-hub] [context] event=decision owner=local reason=none estimate=4717 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":4717,"growth":48000,"deficit":0,"free":813272,"maxOutputTokens":32768,"requestBytes":18219,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":4878,"cacheReadInputTokens":4096,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-y3QleY && python3 - <<'EOF'
+import glob, json, os, collections
+codes = collections.Counter(); nodes = col
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5535 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5535,"growth":48000,"deficit":0,"free":812454,"maxOutputTokens":32768,"requestBytes":20459,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5577,"cacheReadInputTokens":4608,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=5823 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":5823,"growth":48000,"deficit":0,"free":812166,"maxOutputTokens":32768,"requestBytes":22069,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":5884,"cacheReadInputTokens":5376,"stages":[]}
+[mcp-hub] Вызов консоли: cd /tmp/mcp-ab-y3QleY && cat errors.json && echo '=== checks ===' && python3 -c "
+import json,glob
+d=json.load(open('err
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6331 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6331,"growth":48000,"deficit":0,"free":811658,"maxOutputTokens":32768,"requestBytes":23739,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6389,"cacheReadInputTokens":5632,"stages":[]}
+[mcp-hub] [context] event=decision owner=local reason=none estimate=6653 T=432994 R=240994 stale=0
+[mcp-hub] [context] event=budget {"W":1000000,"Omax":32768,"Oneed":16000,"epsilon":0.11992945326278659,"inputLimit":865989,"estimatedInput":6653,"growth":48000,"deficit":0,"free":811336,"maxOutputTokens":32768,"requestBytes":25500,"byteDeficit":0,"imageViolations":[],"fits":true,"stages":[]}
+[mcp-hub] [context] event=usage {"model":"klio/deepseek/deepseek-v4.1-flash-1017","inputTokens":6742,"cacheReadInputTokens":6144,"stages":[]}
