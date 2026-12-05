@@ -1,0 +1,33 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-klio/X14/X14.runs.json) — запуск с нуля
+{"experiment":"X14","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"long-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"long-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"stress-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"stress-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"stress-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"stress-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"context-revisions","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"context-revisions","arm":"B","rep":0,"success":false,"failureClass":"model"}
+{"experiment":"X14","task":"stress-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"stress-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X14","task":"long-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X14",
+  "status": "нужно больше данных",
+  "stoppedEarly": {
+    "reason": "activation-missing",
+    "atTask": "long-3",
+    "atRep": 0,
+    "detail": "10 измеренных прогонов руки B без срабатывания cheap-summary — методика не срабатывает на этих задачах"
+  }
+}
+Внимание: не найдены строки/блоки для: X14 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X14/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-klio/X14
