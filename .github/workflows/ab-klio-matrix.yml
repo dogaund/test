@@ -21,6 +21,9 @@ on:
       budget:
         description: "потолок расхода на методику, $ (AB_BUDGET_USD; накопительно по звеньям)"
         default: "1.1"
+      reps:
+        description: "повторов на задачу (AB_REPS → --reps основному прогону; пусто — по умолчанию стенда). Готовая методика с меньшим числом повторов добирается --resume от чекпоинта (scripts/ab-reps-reopen.mjs)"
+        default: ""
 permissions:
   contents: write
   actions: write
@@ -51,6 +54,8 @@ env:
   # потолок расхода на методику (накопительно по звеньям): по умолчанию 1.1; X13–X16 (2026-12-05) —
   # input budget (остаток Kilo), штатная остановка — 402/quota провайдера (BUDGET_STOP по n402).
   AB_BUDGET_USD: ${{ inputs.budget || '1.1' }}
+  # добор повторов (2026-12-05): пусто — поведение прежнее
+  AB_REPS: ${{ inputs.reps }}
 jobs:
   ab:
     runs-on: ubuntu-latest
@@ -127,7 +132,7 @@ jobs:
           echo "not done: ${left[*]}"
           if [ ${#left[@]} -gt 0 ] && [ "${{ inputs.chain }}" -lt 40 ]; then
             exps="[$(IFS=,; echo "${left[*]}")]"
-            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" -f budget="${{ inputs.budget || '1.1' }}" --ref main
+            gh workflow run ab-klio-matrix.yml -f chain=$(( ${{ inputs.chain }} + 1 )) -f exps="$exps" -f budget="${{ inputs.budget || '1.1' }}" -f reps="${{ inputs.reps }}" --ref main
           fi
         env:
           GH_TOKEN: ${{ github.token }}

@@ -36,7 +36,7 @@ import {
   effectivePaidInputTokens, effectivePaidInputTokensServed, servedByMismatch,
   experimentRequiresCheck, extractMetric, budgetLoopGuardIndex, mulberry32,
   aaCalibration, classifyRun, isMeasurementRun, NON_MEASUREMENT_CLASSES, continuationCacheStats,
-  expectedContextMode, scopeTaskCountCheck,
+  expectedContextMode, scopeTaskCountCheck, calibrationGateDecision,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -659,6 +659,15 @@ function interimDecisionStop(runs, experiment, providers, primaryProvider) {
   } else {
     stop = true; why = `${statusRc} на интериме: CI уходит от 0 в сторону вреда`
   }
+  // 2026-12-05 (X13 klio): интерим-стоп по «принято»/«удалено» при НЕоткалиброванном
+  // правиле обрывал расписание, а финальный гейт тут же понижал вердикт до
+  // «нужно больше данных» (rule-uncalibrated) — стоп без решения. Теперь
+  // интерим проходит тот же гейт: не откалибровано на этих задачах×повторах —
+  // продолжаем добирать повторы (калибровка с ростом повторов может пройти).
+  if (stop) {
+    const gated = applyCalibrationGate(experiment.id, decision, runs, providers)
+    if (gated.reasonCode === "rule-uncalibrated") { stop = false; why = `${why}; но правило не откалибровано (${gated.reason}) — продолжаем` }
+  }
   const med = decision.economy?.medianPercent ?? Object.values(decision.perGroup ?? {}).map(g => g.medianPercent).find(v => v !== undefined && v !== null)
   return { stop, decision, reasonCode: statusRc, usedTasks, note: `интерим: ${decision.status} (${statusRc}), задач в сравнении ${usedTasks}${med !== undefined && med !== null ? `, мед. ${med.toFixed(1)}%` : ""} — ${stop ? `СТОП: ${why}` : `продолжаем: ${why}` }` }
 }
@@ -839,7 +848,7 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
     aaCalibrationResult = aaCalibration(percentsByPair.filter(p => p !== null), { nTasks, rng: mulberry32(SEED + 2), resamples: 1000 })
   }
   const ctx = { ...agg, resamples: RESAMPLES, rng, extra: { guardViolations: runs.reduce((s, r) => s + (r.metrics.guardViolations ?? 0), 0), secondaryWorsened: agg.secondaryWorsened, continuationCacheHitRate: continuationCacheHitRateB, aaCalibration: aaCalibrationResult, continuationCache: continuationCacheStats(runs, { knownCacheProviders: CACHE_PROVIDERS, rng: mulberry32(SEED + 1) }) } }
-  const ruled = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx))
+  const ruled = applyCalibrationGate(experimentId, decideExperiment(experiment, ctx), runs, providers)
   // --smoke (1 повтор) — проверка стенда, не измерение: вердикт не выносится,
   // иначе X0 c n=2 давал «удалено» и мог попасть в отчёт/калибровку.
   const decision = SMOKE ? { id: ruled.id, methodology: ruled.methodology, status: "нужно больше данных", reasonCode: "smoke", reason: "smoke-прогон (1 повтор): вердикт не выносится", uncalibratedDecision: ruled, quality: ruled.quality } : ruled
@@ -854,14 +863,17 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
  * (исходный вердикт сохраняется в uncalibratedDecision). Обход — флаг
  * --allow-uncalibrated (явный, пишется в решение).
  */
-function applyCalibrationGate(experimentId, decision) {
+function applyCalibrationGate(experimentId, decision, runs = [], providers = null) {
   if (experimentId === "X0" || decision.status === "нужно больше данных") return decision
-  if (flag("--allow-uncalibrated")) return { ...decision, calibration: "bypassed (--allow-uncalibrated)" }
   const file = resolve(option("--calibration", resolve(option("--output", resolve(root, "bench-results", "arch7-ab")), "X0.result.json")))
-  let cal = null
-  try { const x0 = JSON.parse(readFileSync(file, "utf8")); cal = x0.aaCalibration ?? x0.decision?.aaCalibration ?? null } catch {}
-  if (cal?.pass === true && typeof cal.perThreshold === "object") return { ...decision, calibration: { file, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy } }
-  return { status: "нужно больше данных", reasonCode: "rule-uncalibrated", reason: cal ? `X0: правила не откалиброваны (FP=${cal.aaFalsePositiveRateEconomy ?? "?"})` : `нет калибровки X0 (${file})`, uncalibratedDecision: decision, id: decision.id, methodology: decision.methodology, quality: decision.quality }
+  let x0Result = null, x0PairedPercents = null
+  try { x0Result = JSON.parse(readFileSync(file, "utf8")) } catch {}
+  // 2026-12-05: A/A-пары X0 (рядом с X0.result.json) — калибровка под задачи×повторы эксперимента
+  try {
+    const x0Runs = JSON.parse(readFileSync(resolve(dirname(file), "X0.runs.json"), "utf8"))
+    if (providers) x0PairedPercents = Object.values(pairTokenPercents(x0Runs.filter(r => isMeasurementRun(r)), providers))
+  } catch {}
+  return calibrationGateDecision({ experimentId, decision, x0Result, x0PairedPercents, expRuns: runs, rng: mulberry32(SEED + 3), allowUncalibrated: flag("--allow-uncalibrated"), file })
 }
 
 /** S21, Д17: парные проценты A/B по фактическим провайдерам (для X0-калибровки). */

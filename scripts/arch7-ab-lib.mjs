@@ -354,7 +354,14 @@ export function budgetLoopGuardIndex(orderedPairs) {
  * хотя руки одинаковы. > 10 % — правило не используется в раунде
  * (reasonCode: "rule-uncalibrated").
  */
-export function aaCalibration(pairedPercents, { reps = 3, qualityPairs = null, thresholds = AA_DEFAULT_THRESHOLDS, nTasks = null, resamples = 1000, rng = Math.random, maxFalseRate = 0.10 } = {}) {
+// 2026-12-05 (X13 klio, rule-uncalibrated): правило применяется к ПОЗАДАЧНОЙ
+// медиане по повторам (aggregate → perTaskMedian), а калибровка ресэмплировала
+// одиночные пары — шум задачи завышен в √reps раз, поле reps писалось, но не
+// использовалось. perTaskReps (k ≥ 1): значение задачи в A/A-ресэмпле — медиана
+// k пар из пула (как правило видит задачу с k повторами). По умолчанию 1 —
+// прежнее поведение (запись X0.result.json не меняется). Гейт вызывает с
+// фактическими nTasks/reps эксперимента (calibrationForExperiment).
+export function aaCalibration(pairedPercents, { reps = 3, perTaskReps = 1, qualityPairs = null, thresholds = AA_DEFAULT_THRESHOLDS, nTasks = null, resamples = 1000, rng = Math.random, maxFalseRate = 0.10 } = {}) {
   // Ревизия №2: прежняя мера (доля пар с |Δ| > 15 %) — это мера ШУМА, а не
   // частоты ложных вердиктов правила. Теперь FP-rate считается прямо:
   // на A/A-данных (истинный эффект 0) ресэмплируются наборы из nTasks пар
@@ -379,7 +386,13 @@ export function aaCalibration(pairedPercents, { reps = 3, qualityPairs = null, t
       let accepted = 0, harmful = 0
       for (let i = 0; i < resamples; i++) {
         const sample = []
-        for (let j = 0; j < size; j++) sample.push(centered[Math.floor(rng() * centered.length)])
+        const k = Math.max(1, Math.floor(perTaskReps))
+        for (let j = 0; j < size; j++) {
+          if (k === 1) { sample.push(centered[Math.floor(rng() * centered.length)]); continue }
+          const draws = []
+          for (let q = 0; q < k; q++) draws.push(centered[Math.floor(rng() * centered.length)])
+          sample.push(median(draws))
+        }
         const d = economyDecision(sample, threshold, { resamples: 200, rng })
         if (d.reasonCode === "accepted") accepted++
         else if (d.reasonCode === "harmful") harmful++
@@ -392,7 +405,19 @@ export function aaCalibration(pairedPercents, { reps = 3, qualityPairs = null, t
   const aaFalsePositiveRateEconomy = worst
   const pass = aaFalsePositiveRateEconomy !== null && aaFalsePositiveRateEconomy <= maxFalseRate
     && (aaFalsePositiveRateQuality === null || aaFalsePositiveRateQuality <= maxFalseRate)
-  return { pass, aaFalsePositiveRateEconomy, aaFalsePositiveRateQuality, perThreshold, noiseShareOver15, biasPercent, sdLog: sdOf(logs), n: values.length, sampleSize: size, reps }
+  return { pass, aaFalsePositiveRateEconomy, aaFalsePositiveRateQuality, perThreshold, noiseShareOver15, biasPercent, sdLog: sdOf(logs), n: values.length, sampleSize: size, reps, perTaskReps: Math.max(1, Math.floor(perTaskReps)) }
+}
+
+/**
+ * 2026-12-05: калибровка под КОНКРЕТНЫЙ эксперимент — те же A/A-пары X0, но
+ * размер ресэмпла = число задач эксперимента и значение задачи = медиана по
+ * его минимальному числу повторов на задачу. Раньше гейт читал pass X0,
+ * посчитанный для 15 задач × 1 пара, и применял его к 10 задачам × 3–9
+ * повторов (ложный rule-uncalibrated при достаточном числе повторов, и
+ * наоборот — заниженный FP для эксперимента с меньшим числом задач).
+ */
+export function calibrationForExperiment(x0PairedPercents, { nTasks, repsPerTask, rng, resamples = 1000, maxFalseRate = 0.10 } = {}) {
+  return aaCalibration(x0PairedPercents, { nTasks, perTaskReps: repsPerTask, reps: repsPerTask, rng, resamples, maxFalseRate })
 }
 
 function sdOf(values) {
@@ -768,4 +793,55 @@ export function scopeTaskCountCheck(experimentId, tasks, { smoke = false, recomp
   if (longCount >= 6) return null
   const message = `S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе ${longCount}`
   return { level: smoke || recompute ? "warn" : "error", message }
+}
+
+/**
+ * 2026-12-05: гейт калибровки (чистая функция; обёртка в arch7-live-ab.mjs
+ * читает файлы). Вердикт «принято»/«удалено» не-X0 эксперимента остаётся,
+ * только если A/A-правило откалибровано. Если доступны A/A-пары X0
+ * (X0.runs.json), калибровка пересчитывается под ФАКТИЧЕСКИЕ задачи и повторы
+ * эксперимента (calibrationForExperiment); иначе — прежний pass из
+ * X0.result.json. Иначе — «нужно больше данных», reasonCode rule-uncalibrated.
+ */
+export function calibrationGateDecision({ experimentId, decision, x0Result = null, x0PairedPercents = null, expRuns = [], rng = Math.random, allowUncalibrated = false, file = null } = {}) {
+  if (experimentId === "X0" || decision.status === "нужно больше данных") return decision
+  if (allowUncalibrated) return { ...decision, calibration: "bypassed (--allow-uncalibrated)" }
+  const stored = x0Result?.aaCalibration ?? x0Result?.decision?.aaCalibration ?? null
+  let cal = stored, scope = "X0 as recorded"
+  if (Array.isArray(x0PairedPercents) && x0PairedPercents.length >= 4 && expRuns.length) {
+    const per = {}
+    for (const r of expRuns) {
+      if (!isMeasurementRun(r)) continue
+      const t = (per[r.task] ??= { A: 0, B: 0 }); t[r.arm === "A" ? "A" : "B"]++
+    }
+    const used = decision.economy?.usedTasks ?? Object.keys(per)
+    const counts = used.map(t => Math.min(per[t]?.A ?? 0, per[t]?.B ?? 0)).filter(n => n > 0)
+    if (counts.length) {
+      const repsPerTask = Math.min(...counts)
+      cal = calibrationForExperiment(x0PairedPercents, { nTasks: counts.length, repsPerTask, rng })
+      scope = `X0 A/A recomputed for ${counts.length} tasks x ${repsPerTask} reps`
+    }
+  }
+  if (cal?.pass === true && typeof cal.perThreshold === "object") return { ...decision, calibration: { file, scope, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } }
+  return { status: "нужно больше данных", reasonCode: "rule-uncalibrated", reason: cal ? `X0: правила не откалиброваны (FP=${cal.aaFalsePositiveRateEconomy ?? "?"}; ${scope})` : `нет калибровки X0 (${file})`, uncalibratedDecision: decision, id: decision.id, methodology: decision.methodology, quality: decision.quality, calibrationTried: cal ? { scope, aaFalsePositiveRateEconomy: cal.aaFalsePositiveRateEconomy, sampleSize: cal.sampleSize, perTaskReps: cal.perTaskReps ?? 1 } : null }
+}
+
+/**
+ * 2026-12-05: добор повторов (AB_REPS в ab-klio-matrix). Готовый result.json
+ * переоткрывается для --resume, только если в runs.json нет всех слотов
+ * задача×рука×повтор < targetReps И эксперимент не остановлен окончательно.
+ * Окончательные стопы (budget-loop-guard, config-invalid, откалиброванный
+ * decision-early-stop) не переоткрываются — иначе цепочка зациклится.
+ * decision-early-stop с финальным rule-uncalibrated — не решение, переоткрываем.
+ */
+export function repsTopUpNeeded(result, runs, targetReps) {
+  const R = Math.floor(Number(targetReps))
+  if (!Number.isFinite(R) || R < 1 || !result) return false
+  const se = result.stoppedEarly
+  if (se && !(se.reason === "decision-early-stop" && result.decision?.reasonCode === "rule-uncalibrated")) return false
+  const tasks = [...new Set((runs ?? []).map(r => r.task))]
+  if (!tasks.length) return false
+  const have = new Set((runs ?? []).map(r => `${r.task}|${r.arm}|${r.rep}`))
+  for (const t of tasks) for (const arm of ["A", "B"]) for (let rep = 0; rep < R; rep++) if (!have.has(`${t}|${arm}|${rep}`)) return true
+  return false
 }

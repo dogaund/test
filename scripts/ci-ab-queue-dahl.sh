@@ -114,7 +114,15 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
   local cfg="$1" exp="$2" out="$3" extra="${4:-}"
   local dir="$OUT/$out"
   [ -f "$OUT/BUDGET_STOP" ] && { log "$out пропуск: BUDGET_STOP"; return 1; }
+  # AB_REPS (2026-12-05): добор повторов к готовой методике. Готовый result.json
+  # с меньшим числом повторов (и без окончательного стопа) откладывается в
+  # *.result.prev.json — прогон идёт с --resume от чекпоинта runs.json.
+  if [ -n "${AB_REPS:-}" ] && [ -f "$dir/$out.result.json" ]; then
+    local reopen; reopen=$(node scripts/ab-reps-reopen.mjs "$dir/$out.result.json" "$dir/$out.runs.json" "$AB_REPS" 2>>"$QLOG")
+    if [ "$reopen" = "reopen" ]; then mv -f "$dir/$out.result.json" "$dir/$out.result.prev.json"; log "$out добор до $AB_REPS повторов (result → result.prev.json)"; fi
+  fi
   if [ -f "$dir/$out.result.json" ] || [ -f "$dir/$exp.result.json" ]; then log "$out уже готов — пропуск"; return 0; fi
+  local reps_arg=""; [ -n "${AB_REPS:-}" ] && reps_arg="--reps $AB_REPS"
   local cal=""; [ "$exp" != "X0" ] && cal="--calibration $CAL"
   local gate=0 try
   for try in $(seq 1 60); do
@@ -132,8 +140,9 @@ run_exp () { # $1 config $2 experiment $3 outdir $4 extra
     ensure_hub || { sleep 60; continue; }
     unblock
     log "$out старт (попытка $i)"
+    # --reps только основному прогону: смоук health-gate с --reps N прогнал бы N повторов
     node scripts/arch7-live-ab.mjs --config "bench/$cfg" --experiment "$exp" --early-stop \
-      $extra $cal --resume "$dir" --output "$dir" >> "logs/run-$out.log" 2>&1
+      $extra $reps_arg $cal --resume "$dir" --output "$dir" >> "logs/run-$out.log" 2>&1
     rc=$?
     log "$out финиш rc=$rc"
     [ -f "$OUT/BUDGET_STOP" ] && break
