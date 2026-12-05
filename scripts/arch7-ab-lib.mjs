@@ -845,3 +845,74 @@ export function repsTopUpNeeded(result, runs, targetReps) {
   for (const t of tasks) for (const arm of ["A", "B"]) for (let rep = 0; rep < R; rep++) if (!have.has(`${t}|${arm}|${rep}`)) return true
   return false
 }
+
+/* ------------------------------------------------------------------------ *
+ * S22 (X11 тихая проверка): verifyOutputTokens считается по блокам          *
+ * «[хук Post…: команда] вывод», которые хаб дописывает к результату         *
+ * инструмента (lib/mcp-hub/pipeline/hooks.ts, hookOutcomeOf). Пустой вывод  *
+ * при коде 0 хаб НЕ дописывает вовсе — молчащая при успехе команда          *
+ * (`xargs node --check`) давала verifyOutputTokens = 0 у ОБЕИХ рук во всех  *
+ * 60 klio-прогонах X11 при доставленных хуках (effective-config.hooks), и   *
+ * эксперимент «нужно больше данных / insufficient-pairs» ничего не мерил.   *
+ * Предохранитель: до запуска каждая команда Post-хука рук прогоняется в     *
+ * временном git-репозитории с ВАЛИДНОЙ правкой .mjs — вывод обязан быть     *
+ * непустым (иначе метрика недостижима, как в s20 Д4).                       *
+ * ------------------------------------------------------------------------ */
+
+/** Команды Post-хуков (PostToolUse/PostToolBatch) из JSON MCP_BENCH_HOOKS. */
+export function postHookCommands(hooksJson) {
+  if (!hooksJson) return []
+  const hooks = typeof hooksJson === "string" ? JSON.parse(hooksJson) : hooksJson
+  const out = []
+  for (const event of ["PostToolUse", "PostToolBatch"]) {
+    for (const group of hooks?.[event] ?? []) for (const hook of group?.hooks ?? []) if (hook?.type === "command" && typeof hook.command === "string") out.push({ event, command: hook.command })
+  }
+  return out
+}
+
+/**
+ * Прогоняет команду хука так же, как хаб (sh -c, cwd = каталог проекта) в
+ * свежем git-репозитории с закоммиченным a.mjs, изменённым валидно
+ * (broken=false) или с синтаксической ошибкой (broken=true).
+ * Возвращает { stdout, stderr, exitCode } (stdout/stderr — trim, как у хаба).
+ */
+export async function probeHookCommand(command, { broken = false } = {}) {
+  const { mkdtempSync, rmSync, writeFileSync } = await import("node:fs")
+  const { tmpdir } = await import("node:os")
+  const { join } = await import("node:path")
+  const { spawnSync } = await import("node:child_process")
+  const dir = mkdtempSync(join(tmpdir(), "ab-hook-probe-"))
+  try {
+    const git = args => spawnSync("git", args, { cwd: dir, env: { ...process.env, GIT_AUTHOR_NAME: "probe", GIT_AUTHOR_EMAIL: "probe@example.invalid", GIT_COMMITTER_NAME: "probe", GIT_COMMITTER_EMAIL: "probe@example.invalid" }, encoding: "utf8" })
+    writeFileSync(join(dir, "a.mjs"), "export const a = 1\n")
+    for (const args of [["-c", "init.defaultBranch=main", "init", "--quiet"], ["add", "."], ["-c", "core.hooksPath=/dev/null", "-c", "commit.gpgSign=false", "-c", "user.name=probe", "-c", "user.email=probe@example.invalid", "commit", "--no-verify", "-qm", "probe"]]) {
+      const r = git(args)
+      if (r.status !== 0) throw new Error(`probeHookCommand: git ${args.join(" ")}: ${r.stderr}`)
+    }
+    writeFileSync(join(dir, "a.mjs"), broken ? "export const a = (\n" : "export const a = 2\n")
+    const r = spawnSync(command, { shell: true, cwd: dir, encoding: "utf8", timeout: 60_000 })
+    return { stdout: String(r.stdout ?? "").trim(), stderr: String(r.stderr ?? "").trim(), exitCode: r.status }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+/**
+ * Для метрики verifyOutputTokens: у каждой руки должен быть Post-хук, и
+ * каждая его команда должна давать непустой вывод и при успехе, и при
+ * ошибке синтаксиса. Возвращает список проблем ([] — конфиг годен).
+ */
+export async function verifyHookCommandsObservable(config) {
+  const problems = []
+  for (const arm of ["A", "B"]) {
+    const commands = postHookCommands(config?.arms?.[arm]?.env?.MCP_BENCH_HOOKS)
+    if (!commands.length) { problems.push(`рука ${arm}: нет Post-хука в MCP_BENCH_HOOKS`); continue }
+    for (const { event, command } of commands) {
+      for (const broken of [false, true]) {
+        const r = await probeHookCommand(command, { broken })
+        if (!r.stdout && !r.stderr) problems.push(`рука ${arm} (${event}): команда проверки молчит при ${broken ? "синтаксической ошибке" : "успешной правке"} — хаб не допишет вывод хука, verifyOutputTokens будет 0: ${command}`)
+      }
+    }
+  }
+  return problems
+}

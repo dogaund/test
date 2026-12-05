@@ -36,7 +36,7 @@ import {
   effectivePaidInputTokens, effectivePaidInputTokensServed, servedByMismatch,
   experimentRequiresCheck, extractMetric, budgetLoopGuardIndex, mulberry32,
   aaCalibration, classifyRun, isMeasurementRun, NON_MEASUREMENT_CLASSES, continuationCacheStats,
-  expectedContextMode, scopeTaskCountCheck, calibrationGateDecision,
+  expectedContextMode, scopeTaskCountCheck, calibrationGateDecision, verifyHookCommandsObservable,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -690,6 +690,10 @@ async function runLiveExperiment(config, experimentId, tasks, destination) {
         throw new Error(`конфиг руки ${arm} не может дать метрику verifyOutputTokens: у ${arm} нет MCP_BENCH_HOOKS (S21 Д4; рука A обязана быть PostToolUse-хуком с той же командой проверки, что у B)`)
       }
     }
+    // S22: хук доставлен, но команда молчит при успехе → хаб не дописывает
+    // блок «[хук …]», verifyOutputTokens = 0 у обеих рук (klio X11: 60/60).
+    const silent = await verifyHookCommandsObservable(config)
+    if (silent.length) throw new Error(`конфиг X11 не может дать метрику verifyOutputTokens: ${silent.join("; ")}`)
   }
   // S21, Д16 п.3 (manipulation check): если у A и B одинаковая конфигурация
   // методик (env-руки), эксперимент не запускается вовсе — «руки не

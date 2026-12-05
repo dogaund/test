@@ -1,5 +1,5 @@
 {
-  "_note": "dahl-перемер s21+: X11 (methodology: null в scripts/arch7-ab-lib.mjs — НЕ флаг lib/mcp-hub/defaults/experiments.ts). Хук PostToolBatch с линтером против проверки после каждой правки. Обе руки через project.settings.hooks (MCP_BENCH_HOOKS → PATCH /api/agent/projects/:id) и settings.experiments (S21 Д16 — рука доставляется в хаб настройкой проекта, env-переменная клиента до процесса хаба не доходила). S21, Д4: рука A — PostToolUse-хук на apply_patch|edit_file|write_file с ТА ЖЕ командой проверки node --check байт-в-байт, что у B (в s20 у A хука не было → verifyOutputTokens(A)=0, валидных пар 0, метрика не измерялась). Рука B — без изменений (PostToolBatch). Остальные методики ядра 7.6 — DEFAULT_EXPERIMENTS в обеих руках, это НЕ часть исследуемой переменной X11.",
+  "_note": "dahl-перемер s21+: X11 (methodology: null в scripts/arch7-ab-lib.mjs — НЕ флаг lib/mcp-hub/defaults/experiments.ts). Хук PostToolBatch с линтером против проверки после каждой правки. Обе руки через project.settings.hooks (MCP_BENCH_HOOKS → PATCH /api/agent/projects/:id) и settings.experiments (S21 Д16 — рука доставляется в хаб настройкой проекта, env-переменная клиента до процесса хаба не доходила). S21, Д4: рука A — PostToolUse-хук на apply_patch|edit_file|write_file с ТА ЖЕ командой проверки node --check байт-в-байт, что у B (в s20 у A хука не было → verifyOutputTokens(A)=0, валидных пар 0, метрика не измерялась). Рука B — без изменений (PostToolBatch). Остальные методики ядра 7.6 — DEFAULT_EXPERIMENTS в обеих руках, это НЕ часть исследуемой переменной X11. S22 (X11 тихая проверка): node --check молчит при успехе, хаб (hookOutcomeOf) не дописывает пустой вывод хука → в s21/klio verifyOutputTokens=0 у обеих рук во всех 60 прогонах, хотя хуки доставлены (effective-config.hooks). Команда проверки теперь печатает строку на каждый проверенный файл (\"node --check ok: <файл>\", ошибка — через 2>&1 в stdout), одинаково в обеих руках; предохранитель verifyHookCommandsObservable в arch7-live-ab отказывает конфигу с молчащей командой.",
   "providers": [
     {
       "id": "dahl",
@@ -32,7 +32,7 @@
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
         "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
-        "MCP_BENCH_HOOKS": "{\"PostToolUse\": [{\"matcher\": \"apply_patch|edit_file|write_file\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | xargs -r -n1 node --check\", \"timeout\": 60}]}]}",
+        "MCP_BENCH_HOOKS": "{\"PostToolUse\": [{\"matcher\": \"apply_patch|edit_file|write_file\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | while IFS= read -r f; do node --check \\\"$f\\\" 2>&1 && echo \\\"node --check ok: $f\\\"; done\", \"timeout\": 60}]}]}",
         "MCP_BENCH_CACHE_PROVIDERS": "dahl"
       },
       "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
@@ -46,7 +46,7 @@
         "MCP_BENCH_MODE": "quality",
         "MCP_HUB_EXPERIMENT_EXCLUSIVE": "1",
         "MCP_HUB_EXPERIMENT": "bash-filter,loop-guard,lazy-tools,agent-compact-tools,delta-read,mask-batches,lazy-threshold,patch-syntax-check,ttl-continuation",
-        "MCP_BENCH_HOOKS": "{\"PostToolBatch\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | xargs -r -n1 node --check\", \"timeout\": 60}]}]}",
+        "MCP_BENCH_HOOKS": "{\"PostToolBatch\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"git diff --name-only --diff-filter=ACMR 2>/dev/null | grep -E '\\\\.(js|mjs|cjs|ts|tsx)$' | while IFS= read -r f; do node --check \\\"$f\\\" 2>&1 && echo \\\"node --check ok: $f\\\"; done\", \"timeout\": 60}]}]}",
         "MCP_BENCH_CACHE_PROVIDERS": "dahl"
       },
       "model": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731"
