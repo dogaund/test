@@ -36,6 +36,7 @@ import {
   effectivePaidInputTokens, effectivePaidInputTokensServed, servedByMismatch,
   experimentRequiresCheck, extractMetric, budgetLoopGuardIndex, mulberry32,
   aaCalibration, classifyRun, isMeasurementRun, NON_MEASUREMENT_CLASSES, continuationCacheStats,
+  expectedContextMode, scopeTaskCountCheck,
 } from "./arch7-ab-lib.mjs"
 import { applyDecisionsToReport } from "./arch7-ab-report.mjs"
 
@@ -155,14 +156,11 @@ function resolveTasks(idsOpt, experimentId = null) {
   // При --recompute набор диктуют СТАРЫЕ данные (менять его нельзя —
   // сравнивались бы несуществующие пары), поэтому там ≥6 long — предупреждение,
   // а не отказ: пересчёт честно покажет insufficient-pairs, если пар мало.
-  if (experimentId?.startsWith("X9")) {
-    const longCount = tasks.filter(t => t.group === "long").length
-    if (longCount < 6) {
-      const msg = `S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе ${longCount}`
-      if (process.argv.includes("--recompute")) console.warn(`[recompute] ${msg} — продолжаю: набор задан старыми данными`)
-      else throw new Error(msg)
-    }
-  }
+  // --smoke (health-gate очереди) — проверка стенда на 1 задаче, не замер:
+  // Д6 там предупреждение (иначе gate X9 не проходил никогда, 2026-12-05).
+  const scopeCheck = scopeTaskCountCheck(experimentId, tasks, { smoke: process.argv.includes("--smoke"), recompute: process.argv.includes("--recompute") })
+  if (scopeCheck?.level === "error") throw new Error(scopeCheck.message)
+  if (scopeCheck) console.warn(`[${process.argv.includes("--recompute") ? "recompute" : "smoke"}] ${scopeCheck.message} — продолжаю: ${process.argv.includes("--recompute") ? "набор задан старыми данными" : "смоук стенда, не замер"}`)
   return tasks
 }
 
@@ -337,7 +335,10 @@ async function runLive({ task, arm, rep, armConfig, provider, experiment, destin
   // "economy"|"quality"). Расхождение → config-invalid, как у методик.
   const armMode = armConfig.env?.MCP_BENCH_MODE ?? null
   if (armMode && effective && !configMismatch) {
-    const expectedContext = armMode === "E" ? "economy" : "quality"
+    // Правило — как у клиента (hub-agent.mjs: tokenEconomy = MODE !== "quality"),
+    // см. expectedContextMode. Было `armMode === "E"` — конфиги X12 пишут
+    // "economy", рука B ложно ожидала quality (config-invalid, 2026-12-05).
+    const expectedContext = expectedContextMode(armMode)
     if (effective.contextMode !== expectedContext) {
       configMismatch = `рука ${arm} (X12): MCP_BENCH_MODE=${armMode} ожидает контекст «${expectedContext}», ход шёл с «${effective.contextMode ?? "?"}» (Д16)`
     }

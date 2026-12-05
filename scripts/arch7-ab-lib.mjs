@@ -739,3 +739,33 @@ export function decideExperiment(experiment, ctx) {
       return { ...base, status: "нужно больше данных", reason: `неизвестный rule.kind: ${rule.kind}` }
   }
 }
+
+/* ------------------------------------------------------------------------ *
+ * S21, Д16 (X12): ожидаемый режим контекста руки по MCP_BENCH_MODE.        *
+ * Правило ОБЯЗАНО совпадать с переключателем клиента bench/hub-agent.mjs:  *
+ * `tokenEconomy: MCP_BENCH_MODE !== 'quality'` → хаб (policy/mode.ts)      *
+ * даёт context "economy" при tokenEconomy=true, иначе "quality".           *
+ * Баг 2026-12-05 (dahl): стенд ждал economy только при MCP_BENCH_MODE="E", *
+ * а конфиги X12 задают "quality"/"economy" → рука B (economy) ложно        *
+ * считалась «ожидает quality» → config-invalid после 2 прогонов.           *
+ * ------------------------------------------------------------------------ */
+export function expectedContextMode(armMode) {
+  if (armMode == null || armMode === "") return null
+  return armMode === "quality" ? "quality" : "economy"
+}
+
+/* ------------------------------------------------------------------------ *
+ * S21, Д6: у X9 (scope "long") в наборе ≥ 6 long-задач. В основном         *
+ * прогоне — отказ; в --recompute (набор диктуют старые данные) и в         *
+ * --smoke (health-gate: 1 задача, проверка стенда, не замер) —             *
+ * предупреждение. Баг 2026-12-05 (dahl): health-gate X9 (--smoke,          *
+ * context-cache) падал на Д6 каждый раз → очередь крутила gate 60 раз.     *
+ * Возврат: null | { level: "warn"|"error", message }.                      *
+ * ------------------------------------------------------------------------ */
+export function scopeTaskCountCheck(experimentId, tasks, { smoke = false, recompute = false } = {}) {
+  if (!experimentId?.startsWith("X9")) return null
+  const longCount = tasks.filter(t => t.group === "long").length
+  if (longCount >= 6) return null
+  const message = `S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе ${longCount}`
+  return { level: smoke || recompute ? "warn" : "error", message }
+}
