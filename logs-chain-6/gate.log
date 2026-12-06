@@ -1,0 +1,3 @@
+{"experiment":"X8","task":"context-cache","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+[smoke] S21 Д6: X9 требует ≥ 6 long-задач (scope правила), в наборе 0 — продолжаю: смоук стенда, не замер
+{"experiment":"X9","task":"context-cache","arm":"A","rep":0,"success":true,"failureClass":"ok"}

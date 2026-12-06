@@ -1,0 +1,13 @@
+[resume] 56 готовых прогонов загружено из /home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X8/X8.runs.json; осталось выполнить 4
+{"experiment":"X8","task":"long-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X8",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X8 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X8/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X8

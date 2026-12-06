@@ -1,0 +1,10 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X8/X8.runs.json) — запуск с нуля
+{"experiment":"X8","task":"long-1","arm":"B","rep":0,"retry":1,"reason":"infra"}
+{"experiment":"X8","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-2","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X8","task":"long-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}

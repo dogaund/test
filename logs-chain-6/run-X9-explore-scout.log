@@ -1,0 +1,77 @@
+[resume] чекпоинт не найден (/home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X9-explore-scout/X9.runs.json) — запуск с нуля
+{"experiment":"X9","task":"long-2","arm":"A","rep":0,"retry":1,"reason":"infra"}
+{"experiment":"X9","task":"long-2","arm":"A","rep":0,"retry":2,"reason":"infra"}
+{"experiment":"X9","task":"long-2","arm":"A","rep":0,"success":false,"failureClass":"infra"}
+{"experiment":"X9","task":"long-2","arm":"B","rep":0,"retry":1,"reason":"infra"}
+{"experiment":"X9","task":"long-2","arm":"B","rep":0,"retry":2,"reason":"infra"}
+{"experiment":"X9","task":"long-2","arm":"B","rep":0,"success":false,"failureClass":"infra"}
+{"experiment":"X9","task":"long-3","arm":"B","rep":0,"retry":1,"reason":"infra"}
+{"experiment":"X9","task":"long-3","arm":"B","rep":0,"retry":2,"reason":"infra"}
+{"experiment":"X9","task":"long-3","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-3","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-2","arm":"B","rep":0,"success":false,"failureClass":"model"}
+{"experiment":"X9","task":"short-2","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"stress-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"stress-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"B","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"A","rep":0,"success":true,"failureClass":"ok"}
+{"experiment":"X9","interimAfterRep":0,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":5,"stop":false}
+{"experiment":"X9","task":"stress-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"stress-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-2","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-2","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"B","rep":1,"success":false,"failureClass":"harness"}
+{"experiment":"X9","task":"short-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-3","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-3","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"A","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"B","rep":1,"success":true,"failureClass":"ok"}
+{"experiment":"X9","interimAfterRep":1,"status":"нужно больше данных","reasonCode":"inconclusive","usedTasks":6,"stop":false}
+{"experiment":"X9","task":"stress-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"stress-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"cmd-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-2","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-2","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-2","arm":"B","rep":2,"success":false,"failureClass":"model"}
+{"experiment":"X9","task":"long-3","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-3","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-5","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-6","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"long-4","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-1","arm":"B","rep":2,"success":true,"failureClass":"ok"}
+{"experiment":"X9","task":"short-1","arm":"A","rep":2,"success":true,"failureClass":"ok"}
+{
+  "experiment": "X9",
+  "status": "нужно больше данных",
+  "stoppedEarly": null
+}
+Внимание: не найдены строки/блоки для: X9 (отчёт не менялся для них)
+Предпросмотр обновлённого отчёта: /home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X9-explore-scout/REPORT-ARCH7-AB.preview.md (добавьте --update-report, чтобы применить)
+Результаты: /home/runner/work/test/test/reports/arch7-ab/ci-sandbase/X9-explore-scout
